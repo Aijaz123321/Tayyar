@@ -1,0 +1,77 @@
+{
+  "title": "Official Sources",
+  "verifiedOn": "2026-12-20",
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area. This game is not an official service.",
+  "sources": [
+    {
+      "name": "National disaster management authority (NDMA-type)",
+      "type": "national authority",
+      "covers": "National disaster preparedness guidance, flood and earthquake safety, evacuation advice.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Provincial disaster management authorities (PDMA-type)",
+      "type": "provincial authority",
+      "covers": "Province-specific warnings, evacuation routes, shelter information and local guidance. Guidance may depend on your area.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Pakistan Meteorological Department (PMD)",
+      "type": "meteorological department",
+      "covers": "Weather warnings, flood forecasts, heat wave, cold wave, smog and heavy rain alerts.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Pakistan Red Crescent Society",
+      "type": "national Red Crescent society",
+      "covers": "Family preparedness, first aid basics, go-bag and shelter guidance.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Your local rescue service",
+      "type": "emergency service",
+      "covers": "Fire, rescue and medical emergency response in your area. Look up and save its number in your Family Emergency Card.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Local fire service",
+      "type": "emergency service",
+      "covers": "House fire prevention, smoke alarms, escape plans and gas safety.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "IFRC / Red Cross and Red Crescent movement",
+      "type": "international humanitarian guidance",
+      "covers": "Preparedness, heat, flood, earthquake and community resilience guidance.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "World Health Organization (WHO)",
+      "type": "international health guidance",
+      "covers": "Heat, cold, air pollution and basic health protection guidance.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "Recognized civil-protection agencies",
+      "type": "international guidance",
+      "covers": "Drop, Cover and Hold On, flood and landslide safety practices.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    },
+    {
+      "name": "District administration and local authorities",
+      "type": "local authority",
+      "covers": "Local evacuation orders, road closures, shelter locations and all-clear announcements.",
+      "verifiedOn": "2026-12-20",
+      "note": "Check this organization's latest official guidance before launch and during the voting period. No phone numbers are listed here by design — families save their own local numbers."
+    }
+  ]
+}

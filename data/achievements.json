@@ -1,0 +1,191 @@
+{
+  "title": "Achievements",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "achievements": [
+    {
+      "id": "first_steps",
+      "name": "First Steps",
+      "desc": "Complete your first hazard chapter.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "go_bag_pro",
+      "name": "Go-Bag Pro",
+      "desc": "Pack a go-bag with all the essentials and no trap items.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "trap_spotter",
+      "name": "Trap Spotter",
+      "desc": "Reject every trap item in the Go-Bag Challenge.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "drop_cover_hold",
+      "name": "Drop, Cover, Hold",
+      "desc": "Complete the earthquake chapter with safe choices.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "high_and_dry",
+      "name": "High and Dry",
+      "desc": "Reach higher ground early in the river flood chapter.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "city_smart",
+      "name": "City Smart",
+      "desc": "Finish urban flooding without entering floodwater.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "shade_seeker",
+      "name": "Shade Seeker",
+      "desc": "Complete the heat wave chapter checking on every neighbour.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "low_and_slow",
+      "name": "Low and Slow",
+      "desc": "Escape the house fire staying low under smoke.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "slope_reader",
+      "name": "Slope Reader",
+      "desc": "Spot every landslide warning sign.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "clear_breathing",
+      "name": "Clear Breathing",
+      "desc": "Complete the smog chapter protecting Hamza's breathing.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "warm_heart",
+      "name": "Warm Heart",
+      "desc": "Complete the cold wave chapter with safe heating choices.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "good_neighbour",
+      "name": "Good Neighbour",
+      "desc": "Help neighbours in five different chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "myth_buster",
+      "name": "Myth Buster",
+      "desc": "Answer a full round of Myth vs Fact correctly.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "alert_master",
+      "name": "Alert Master",
+      "desc": "Read every practice alert level correctly.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "hazard_hunter",
+      "name": "Hazard Hunter",
+      "desc": "Find and fix every item in the Home Hazard Hunt.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "family_plan",
+      "name": "Family Plan Maker",
+      "desc": "Complete and download the Family Emergency Card.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "calm_and_ready",
+      "name": "Calm and Ready",
+      "desc": "Finish a chapter in Calm Mode.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "challenge_champion",
+      "name": "Challenge Champion",
+      "desc": "Finish a chapter on Challenge difficulty.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "story_complete",
+      "name": "The Rashid Family Year",
+      "desc": "Complete all eight story chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "tayyar_champion",
+      "name": "Tayyar Champion",
+      "desc": "Reach the Tayyar Champion readiness rating.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "document_guardian",
+      "name": "Document Guardian",
+      "desc": "Keep documents safe and dry in three chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "medicine_minder",
+      "name": "Medicine Minder",
+      "desc": "Never forget Dadi's medicine or Hamza's inhaler.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "meeting_point",
+      "name": "Meeting Point Pro",
+      "desc": "Gather everyone at the meeting point in every chapter.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "early_leaver",
+      "name": "Early Leaver",
+      "desc": "Leave early on warnings in both flood chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "water_wise",
+      "name": "Water Wise",
+      "desc": "Choose safe water in every recovery phase.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "fire_wise",
+      "name": "Fire Wise",
+      "desc": "Test alarms and clear exits in the hazard hunt.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "kind_words",
+      "name": "Kind Words",
+      "desc": "Comfort a frightened character in three chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "plan_updater",
+      "name": "Plan Updater",
+      "desc": "Update the family plan after three chapters.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "share_the_ready",
+      "name": "Share the Ready",
+      "desc": "Share your Readiness Score card with family.",
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "ready_for_seasons",
+      "name": "Ready for the Seasons",
+      "desc": "Complete one chapter in each season of the story year.",
+      "verifiedOn": "2026-12-20"
+    }
+  ]
+}

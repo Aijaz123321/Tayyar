@@ -1,0 +1,433 @@
+{
+  "title": "Myth vs Fact",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "World Health Organization guidance — verify before launch"
+  ],
+  "note": "Kind corrections only. Every myth to be re-verified against official sources before launch.",
+  "myths": [
+    {
+      "id": "m01",
+      "myth": "Floodwater that looks shallow is safe to walk through.",
+      "fact": "Even shallow-looking floodwater can hide holes and open drains, and currents can knock people over.",
+      "why": "Waiting or taking a dry route keeps everyone safe.",
+      "hazard": "h01_river_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m02",
+      "myth": "It is best to wait and see how high the river gets before leaving.",
+      "fact": "Leaving early on official warnings, while paths are dry, is safest.",
+      "why": "Early departures avoid cut-off paths and panic.",
+      "hazard": "h01_river_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m03",
+      "myth": "Driving through floodwater is fine in a big vehicle.",
+      "fact": "Vehicles can stall, float or be swept away in floodwater.",
+      "why": "Turning back protects everyone in the vehicle.",
+      "hazard": "h01_river_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m04",
+      "myth": "Floodwater is just rainwater, so it is clean.",
+      "fact": "Floodwater carries germs, sewage and chemicals.",
+      "why": "Safe or treated drinking water prevents illness after floods.",
+      "hazard": "h01_river_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m05",
+      "myth": "Underpasses are the safest place to shelter from city rain.",
+      "fact": "Underpasses flood quickly and can trap people and vehicles.",
+      "why": "Higher, dry ground away from underpasses is safer.",
+      "hazard": "h02_urban_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m06",
+      "myth": "Holding an electric pole helps you cross a flooded street.",
+      "fact": "Poles and cables in floodwater can carry deadly electricity.",
+      "why": "Keeping away from electricity in water saves lives.",
+      "hazard": "h02_urban_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m07",
+      "myth": "Children playing in flooded streets is harmless fun.",
+      "fact": "Flooded streets hide open drains, debris and dirty water.",
+      "why": "Dry ground play keeps children safe.",
+      "hazard": "h02_urban_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m08",
+      "myth": "Once rain stops, flooded streets are immediately safe.",
+      "fact": "Open drains, debris and damaged wiring remain after water falls.",
+      "why": "Careful walking and reporting hazards prevents injuries.",
+      "hazard": "h02_urban_flood",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m09",
+      "myth": "A doorway is the safest place in an earthquake.",
+      "fact": "In modern buildings, Drop, Cover and Hold On under sturdy furniture protects better.",
+      "why": "Cover protects head and neck from falling objects.",
+      "hazard": "h03_earthquake",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m10",
+      "myth": "Run outside as soon as shaking starts.",
+      "fact": "Moving during shaking risks falls and falling objects; take cover first.",
+      "why": "Most injuries come from falling objects, not collapsing buildings.",
+      "hazard": "h03_earthquake",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m11",
+      "myth": "Earthquakes only happen in certain seasons, so other times are safe.",
+      "fact": "Earthquakes can happen at any time without warning.",
+      "why": "Year-round preparation and drills keep families ready.",
+      "hazard": "h03_earthquake",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m12",
+      "myth": "After the main shaking, it is safe to go straight back inside.",
+      "fact": "Aftershocks and hidden damage make early return risky; wait for official clearance.",
+      "why": "Expert checks find dangers untrained eyes miss.",
+      "hazard": "h03_earthquake",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m13",
+      "myth": "Drinking lots of strong tea hydrates you best in a heat wave.",
+      "fact": "Water, and oral rehydration salts when advised, hydrate best in extreme heat.",
+      "why": "Proper hydration prevents heat illness.",
+      "hazard": "h04_heat_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m14",
+      "myth": "If you stop sweating in the heat, your body has adjusted.",
+      "fact": "Stopped sweating with confusion and hot skin can signal heat stroke — seek medical help immediately.",
+      "why": "Fast cooling and medical help save lives.",
+      "hazard": "h04_heat_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m15",
+      "myth": "Leaving a child in a parked car briefly with windows ajar is fine.",
+      "fact": "Parked cars heat up dangerously fast, even with windows slightly open.",
+      "why": "Never leaving anyone in a parked car prevents tragedy.",
+      "hazard": "h04_heat_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m16",
+      "myth": "Only elderly people need care in extreme heat.",
+      "fact": "Children, outdoor workers and people with health conditions are also at high risk.",
+      "why": "Checking on everyone protects the whole lane.",
+      "hazard": "h04_heat_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m17",
+      "myth": "Smoke from a house fire is mostly harmless; flames are the danger.",
+      "fact": "Smoke overcomes people quickly; staying low and getting out fast matters most.",
+      "why": "Low under smoke and out saves lives.",
+      "hazard": "h05_house_fire",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m18",
+      "myth": "Going back inside for valuables is worth it if you are quick.",
+      "fact": "Never go back inside a burning building; tell firefighters what is inside.",
+      "why": "Things can be replaced; people cannot.",
+      "hazard": "h05_house_fire",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m19",
+      "myth": "Opening a hot door quickly lets smoke out safely.",
+      "fact": "A hot door can mean fire beyond it; keep it closed and use another exit.",
+      "why": "Closed doors slow fire and smoke.",
+      "hazard": "h05_house_fire",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m20",
+      "myth": "Fanning flames on clothing puts them out.",
+      "fact": "Stop, drop and roll smothers flames; fanning feeds them.",
+      "why": "Rolling, then medical help for burns, is the safe response.",
+      "hazard": "h05_house_fire",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        [
+          "World Health Organization guidance — verify before launch",
+          "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+          "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+        ],
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m21",
+      "myth": "A road covered in landslide debris is safe to cross slowly.",
+      "fact": "Debris can shift or be followed by more material without warning.",
+      "why": "Turning back or waiting safely prevents burial and injury.",
+      "hazard": "h06_landslide",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m22",
+      "myth": "Cracks and tilted poles on a slope are nothing to worry about.",
+      "fact": "New cracks, tilts, muddy streams and rumbling can warn of sliding ground.",
+      "why": "Moving away and reporting protects many people.",
+      "hazard": "h06_landslide",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m23",
+      "myth": "Running downhill ahead of debris is the fastest escape.",
+      "fact": "Move sideways out of the debris path toward flatter ground.",
+      "why": "Debris follows the fall line; sideways escapes it.",
+      "hazard": "h06_landslide",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m24",
+      "myth": "Landslides only threaten remote mountain villages.",
+      "fact": "Roads, towns and homes below steep slopes anywhere can be at risk in heavy rain.",
+      "why": "Warning signs matter wherever slopes and rain meet.",
+      "hazard": "h06_landslide",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m25",
+      "myth": "Smog is just winter fog and harmless to breathe.",
+      "fact": "Smog carries harmful particles that irritate lungs and hearts.",
+      "why": "Masks and indoor time on poor-air days protect health.",
+      "hazard": "h07_smog",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m26",
+      "myth": "A mask under the chin still protects you.",
+      "fact": "Masks help when they fit well and cover nose and mouth.",
+      "why": "Fit is what makes a mask work.",
+      "hazard": "h07_smog",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m27",
+      "myth": "Exercising hard outdoors clears the lungs on smog days.",
+      "fact": "Exertion in smog makes people breathe in more polluted air.",
+      "why": "Indoor gentle activity protects lungs on poor-air days.",
+      "hazard": "h07_smog",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m28",
+      "myth": "Burning garden waste is fine because it is natural.",
+      "fact": "Burning waste adds smoke and particles to already poor air.",
+      "why": "Bagging waste keeps lane air cleaner for everyone.",
+      "hazard": "h07_smog",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m29",
+      "myth": "Sealing a room tight with a gas heater keeps everyone safest in cold.",
+      "fact": "Gas and coal heaters in closed rooms can fill them with carbon monoxide.",
+      "why": "Ventilation and blankets keep sleepers safe.",
+      "hazard": "h08_cold_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m30",
+      "myth": "Carbon monoxide has a strong smell, so you will notice it.",
+      "fact": "Carbon monoxide is colourless and odourless; ventilation is the protection.",
+      "why": "Knowing it cannot be smelled prevents poisoning.",
+      "hazard": "h08_cold_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m31",
+      "myth": "Very hot water is best for warming frozen hands.",
+      "fact": "Warm gradually with dry layers; very hot water can burn cold skin.",
+      "why": "Gentle warming protects skin and circulation.",
+      "hazard": "h08_cold_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "m32",
+      "myth": "Confusion and sleepiness in extreme cold just mean someone is tired.",
+      "fact": "Confusion and cold skin can signal hypothermia — warm gently and seek medical help immediately.",
+      "why": "Fast recognition saves lives in cold waves.",
+      "hazard": "h08_cold_wave",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ]
+}

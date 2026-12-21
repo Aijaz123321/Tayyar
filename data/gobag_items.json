@@ -1,0 +1,492 @@
+{
+  "title": "Go-Bag Challenge",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch"
+  ],
+  "note": "Weight and space are abstract game units, not real measurements. Pack for your family's needs; check official guidance for your area.",
+  "items": [
+    {
+      "id": "water_bottles",
+      "name": "Safe drinking water",
+      "icon": "water",
+      "weight": 4,
+      "space": 4,
+      "importance": 10,
+      "trap": false,
+      "note": "Safe water is the first essential in almost every emergency.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "ors_packet",
+      "name": "Oral rehydration salts",
+      "icon": "ors",
+      "weight": 1,
+      "space": 1,
+      "importance": 9,
+      "trap": false,
+      "note": "Helps replace fluids and salts, especially in heat and illness.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "torch",
+      "name": "Torch",
+      "icon": "torch",
+      "weight": 1,
+      "space": 1,
+      "importance": 9,
+      "trap": false,
+      "note": "Light without flame; safer than candles.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "spare_batteries",
+      "name": "Spare batteries",
+      "icon": "battery",
+      "weight": 1,
+      "space": 1,
+      "importance": 7,
+      "trap": false,
+      "note": "Keeps torch and radio working.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "Battery-powered radio",
+      "icon": "radio",
+      "weight": 2,
+      "space": 2,
+      "importance": 8,
+      "trap": false,
+      "note": "Official warnings and news when power and phones fail.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "power_bank",
+      "name": "Power bank",
+      "icon": "power_bank",
+      "weight": 2,
+      "space": 1,
+      "importance": 8,
+      "trap": false,
+      "note": "Keeps phones alive for warnings and family contact.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "first_aid_kit",
+      "name": "First-aid kit",
+      "icon": "first_aid",
+      "weight": 2,
+      "space": 2,
+      "importance": 9,
+      "trap": false,
+      "note": "Basic supplies; seek medical help for anything serious.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "medicines_box",
+      "name": "Personal medicines",
+      "icon": "medicines",
+      "weight": 1,
+      "space": 2,
+      "importance": 10,
+      "trap": false,
+      "note": "Dadi's daily medicine and family prescriptions, kept dry.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "inhaler",
+      "name": "Hamza's inhaler",
+      "icon": "inhaler",
+      "weight": 1,
+      "space": 1,
+      "importance": 10,
+      "trap": false,
+      "note": "Use as prescribed by his doctor; seek medical help if breathing trouble continues.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "documents_bag",
+      "name": "Documents in waterproof bag",
+      "icon": "documents",
+      "weight": 1,
+      "space": 2,
+      "importance": 10,
+      "trap": false,
+      "note": "Identity and important papers, protected from water.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "paper_copies",
+      "name": "Copies of important papers",
+      "icon": "copies",
+      "weight": 1,
+      "space": 1,
+      "importance": 7,
+      "trap": false,
+      "note": "Copies help if originals are lost or damaged.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "cash_pouch",
+      "name": "Small cash pouch",
+      "icon": "cash",
+      "weight": 1,
+      "space": 1,
+      "importance": 6,
+      "trap": false,
+      "note": "Useful when card machines and networks are down.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "dry_food",
+      "name": "Dry food (biscuits, dates, nuts)",
+      "icon": "food",
+      "weight": 3,
+      "space": 3,
+      "importance": 8,
+      "trap": false,
+      "note": "Keeps without cooking or refrigeration.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "blanket",
+      "name": "Blanket",
+      "icon": "blanket",
+      "weight": 3,
+      "space": 4,
+      "importance": 8,
+      "trap": false,
+      "note": "Warmth for cold nights and comfort in shelters.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "spare_clothes",
+      "name": "Spare clothes",
+      "icon": "clothes",
+      "weight": 3,
+      "space": 4,
+      "importance": 7,
+      "trap": false,
+      "note": "Dry clothes prevent chilling after rain or flooding.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "whistle",
+      "name": "Whistle",
+      "icon": "whistle",
+      "weight": 1,
+      "space": 1,
+      "importance": 7,
+      "trap": false,
+      "note": "Signals for help without shouting yourself hoarse.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "face_masks",
+      "name": "Face masks",
+      "icon": "mask",
+      "weight": 1,
+      "space": 1,
+      "importance": 8,
+      "trap": false,
+      "note": "Well-fitting masks help on smog and dusty days.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "hand_sanitizer",
+      "name": "Hand sanitizer",
+      "icon": "sanitizer",
+      "weight": 1,
+      "space": 1,
+      "importance": 6,
+      "trap": false,
+      "note": "Clean hands when water is scarce.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "soap",
+      "name": "Soap",
+      "icon": "soap",
+      "weight": 1,
+      "space": 1,
+      "importance": 6,
+      "trap": false,
+      "note": "Handwashing protects health in shelters.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "baby_supplies",
+      "name": "Baby supplies (milk, diapers)",
+      "icon": "baby",
+      "weight": 3,
+      "space": 4,
+      "importance": 9,
+      "trap": false,
+      "note": "Zoya's essentials are hard to improvise.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "backpack",
+      "name": "Sturdy backpack",
+      "icon": "backpack",
+      "weight": 2,
+      "space": 3,
+      "importance": 7,
+      "trap": false,
+      "note": "Carries the kit hands-free; pack it before you need it.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "notebook_pen",
+      "name": "Notebook and pen",
+      "icon": "notebook",
+      "weight": 1,
+      "space": 1,
+      "importance": 5,
+      "trap": false,
+      "note": "Notes, lists and messages when phones die.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "family_photo",
+      "name": "Family photo",
+      "icon": "photo",
+      "weight": 1,
+      "space": 1,
+      "importance": 5,
+      "trap": false,
+      "note": "Helps identify and reunite family members.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "small_toy",
+      "name": "Small toy for Hamza",
+      "icon": "toy",
+      "weight": 1,
+      "space": 2,
+      "importance": 4,
+      "trap": false,
+      "note": "Comfort for a child in a strange place is real preparedness.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "decorative_vase",
+      "name": "Decorative vase",
+      "icon": "vase",
+      "weight": 4,
+      "space": 5,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: heavy, fragile and useless in an emergency. Leave it safe at home.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "brass_lamp",
+      "name": "Heavy brass lamp",
+      "icon": "lamp",
+      "weight": 5,
+      "space": 4,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: very heavy and needs fuel or power. A torch is lighter and safer.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "candle",
+      "name": "Open-flame candle",
+      "icon": "candle",
+      "weight": 1,
+      "space": 1,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: open flames cause fires, especially around bedding and children. Use a torch.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "big_tv",
+      "name": "Big television",
+      "icon": "tv",
+      "weight": 5,
+      "space": 5,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: huge, heavy and needs power. A radio brings the news instead.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "cooked_food",
+      "name": "Perishable cooked food",
+      "icon": "cooked_food",
+      "weight": 3,
+      "space": 3,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: spoils quickly without refrigeration and can cause illness. Pack dry food.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "heavy_pot",
+      "name": "Second heavy pot",
+      "icon": "pot",
+      "weight": 5,
+      "space": 5,
+      "importance": 0,
+      "trap": true,
+      "note": "Trap: heavy and bulky; one small pot is enough, and dry food needs none.",
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ]
+    }
+  ]
+}

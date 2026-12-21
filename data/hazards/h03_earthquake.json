@@ -1,0 +1,710 @@
+{
+  "id": "h03_earthquake",
+  "title": "Earthquake",
+  "tagline": "Drop, Cover and Hold On — then meet outside.",
+  "icon": "quake",
+  "scene": "scene_earthquake_home",
+  "timeOfDay": "morning",
+  "weather": "clear",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "A Calm Morning",
+      "intro": "Breakfast is on the table. Nasreen looks at the tall cupboard in the living room.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "The tall cupboard wobbles when touched. What should the family do?",
+          "choices": [
+            {
+              "text": "Fix it to the wall with a bracket and move heavy items to low shelves",
+              "safe": true,
+              "feedback": "Yes — secured furniture and heavy things down low make shaking far safer.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Put the heaviest books on the very top shelf",
+              "safe": false,
+              "feedback": "Pause and learn: heavy items up high can fall and hurt people. Keep them low.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Lean it against the door so it cannot fall",
+              "safe": false,
+              "feedback": "Pause and learn: blocked doors trap people. Fix the cupboard to the wall instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Securing tall furniture stops it toppling in shaking."
+        },
+        {
+          "id": "s2",
+          "prompt": "Where should the family agree to meet after an earthquake?",
+          "choices": [
+            {
+              "text": "An open spot away from buildings and walls, known to everyone",
+              "safe": true,
+              "feedback": "Right — open ground, away from anything that could fall, and everyone knows it.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Under the balcony, close to home",
+              "safe": false,
+              "feedback": "Pause and learn: balconies and walls can shed debris. Choose open ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Inside the stairwell",
+              "safe": false,
+              "feedback": "Pause and learn: stairwells can be damaged and crowded. Meet outside in the open.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "An open meeting point away from buildings keeps everyone accounted for."
+        },
+        {
+          "id": "s3",
+          "prompt": "Hamza asks what to do if the ground shakes at school. What does Sana teach him?",
+          "choices": [
+            {
+              "text": "Drop down, cover head and neck under a sturdy desk, and hold on",
+              "safe": true,
+              "feedback": "Exactly — Drop, Cover and Hold On, wherever you are.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run outside as fast as you can during shaking",
+              "safe": false,
+              "feedback": "Pause and learn: running during shaking risks falls and falling objects. Drop, cover and hold on first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Stand in a doorway and hold the frame",
+              "safe": false,
+              "feedback": "Pause and learn: doorways are not the safest place in modern buildings. A sturdy desk protects better.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Drop, Cover and Hold On protects head and neck during shaking."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "The First Rumble",
+      "intro": "Cups rattle on the table. The floor begins to tremble.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Shaking starts while the family is in the living room. What do they do?",
+          "choices": [
+            {
+              "text": "Drop, cover under the sturdy table, hold on, away from windows",
+              "safe": true,
+              "feedback": "Yes — low, covered, holding on, away from glass and tall furniture.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run for the front door while objects fall",
+              "safe": false,
+              "feedback": "Pause and learn: most injuries happen from falling objects while moving. Take cover first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Stand by the window to see what is happening",
+              "safe": false,
+              "feedback": "Pause and learn: windows can break. Move away from glass and take cover.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Drop, Cover and Hold On, away from windows and tall furniture."
+        },
+        {
+          "id": "s2",
+          "prompt": "Dadi is in her chair and cannot get under the table quickly. How can Tariq help?",
+          "choices": [
+            {
+              "text": "Help her cover her head and neck with a cushion and stay beside her, low and away from shelves",
+              "safe": true,
+              "feedback": "Right — protect her head and neck, stay low, stay close.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Pull her up and hurry her down the stairs during shaking",
+              "safe": false,
+              "feedback": "Pause and learn: stairs during shaking are dangerous, especially for elders. Cover and wait.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave her and save the documents folder",
+              "safe": false,
+              "feedback": "Pause and learn: people before papers, always. Help Dadi protect herself first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Protecting head and neck matters most for anyone who cannot move quickly."
+        },
+        {
+          "id": "s3",
+          "prompt": "In the kitchen, pots slide off the stove. Nasreen is near the doorway.",
+          "choices": [
+            {
+              "text": "Drop and cover where she is, protecting head and neck, until shaking stops",
+              "safe": true,
+              "feedback": "Yes — cover where you are. Crossing the room risks falling objects.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Dash across the kitchen to turn off the stove",
+              "safe": false,
+              "feedback": "Pause and learn: wait until shaking stops, then deal with the stove if it is safe.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Hold the tall fridge so it does not topple",
+              "safe": false,
+              "feedback": "Pause and learn: never try to hold heavy furniture. Move away from it and take cover.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Staying put under cover beats crossing a room of falling objects."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "The Shaking Stops",
+      "intro": "The trembling eases. Dust hangs in the air and everyone is quiet, listening.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Shaking has stopped. What is the family's next move?",
+          "choices": [
+            {
+              "text": "Check everyone is alright, then leave calmly by the stairs to the meeting point",
+              "safe": true,
+              "feedback": "Yes — check on each other, use stairs not lifts, and gather at the meeting point.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Take the lift down to save time",
+              "safe": false,
+              "feedback": "Pause and learn: lifts can fail or trap people after earthquakes. Use stairs carefully.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Go back to breakfast; it is over now",
+              "safe": false,
+              "feedback": "Pause and learn: aftershocks can follow. Move to the open meeting point first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Leave carefully when shaking stops; expect aftershocks."
+        },
+        {
+          "id": "s2",
+          "prompt": "There is a smell of gas near the kitchen. What should Tariq do?",
+          "choices": [
+            {
+              "text": "Get everyone out, avoid switches and flames, and inform the authorities from outside",
+              "safe": true,
+              "feedback": "Right — out first, no switches or flames, and report it from a safe place.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Light a match to find the leak",
+              "safe": false,
+              "feedback": "Pause and learn: never use a flame near a gas smell. Leave and report it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Open the fridge to check the food first",
+              "safe": false,
+              "feedback": "Pause and learn: a gas smell means leave now. Food can wait.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Gas leaks after earthquakes can cause fires; leave and get help."
+        },
+        {
+          "id": "s3",
+          "prompt": "At the meeting point, a neighbour is crying and shaking with fear. Sana sits with her.",
+          "choices": [
+            {
+              "text": "Sit nearby, speak gently, offer water, and help her contact family",
+              "safe": true,
+              "feedback": "Lovely. Calm presence is real help; seek medical help if she feels unwell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell her to stop crying; it was only small",
+              "safe": false,
+              "feedback": "Pause and learn: fear after shaking is normal. Kindness helps more than dismissal.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Film her for the family group chat",
+              "safe": false,
+              "feedback": "Pause and learn: never film someone in distress. Offer comfort and privacy instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Calm company helps people recover from fright."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Afterwards",
+      "intro": "The family waits in the open. Officials are checking buildings in the street.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "When can the family go back inside?",
+          "choices": [
+            {
+              "text": "When officials have checked and say it is safe to return",
+              "safe": true,
+              "feedback": "Yes — hidden cracks and leaks need expert eyes first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "As soon as they feel bored outside",
+              "safe": false,
+              "feedback": "Pause and learn: aftershocks and hidden damage make early return risky.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "One person at a time, quickly, for valuables",
+              "safe": false,
+              "feedback": "Pause and learn: valuables are not worth the risk. Wait for official clearance.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Re-enter only when officials say the building is safe."
+        },
+        {
+          "id": "s2",
+          "prompt": "An aftershock rumbles while they wait outside. What do they do?",
+          "choices": [
+            {
+              "text": "Stay in the open, crouch and cover head and neck until it passes",
+              "safe": true,
+              "feedback": "Right — open ground and covered heads, every time.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 5,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run back inside where it feels safer",
+              "safe": false,
+              "feedback": "Pause and learn: inside is where things fall. Stay in the open during aftershocks.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Stand under a tree for shade",
+              "safe": false,
+              "feedback": "Pause and learn: branches can fall in aftershocks. Choose truly open ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Aftershocks are normal; stay in the open and protect head and neck."
+        },
+        {
+          "id": "s3",
+          "prompt": "That evening, what helps the family feel steadier?",
+          "choices": [
+            {
+              "text": "Talk about what happened, restock the go-bag, and practise Drop, Cover and Hold On together",
+              "safe": true,
+              "feedback": "Yes — talking, practising and preparing turns fear into readiness.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Never mention it again",
+              "safe": false,
+              "feedback": "Pause and learn: gentle talk helps, especially for children. Silence can grow worry.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Promise the children it will never happen again",
+              "safe": false,
+              "feedback": "Pause and learn: honest calm is kinder than promises nobody can keep. Practise the plan instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Routines, honest talk and an updated plan rebuild confidence."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Secure Tall Furniture",
+      "what": "Fix cupboards and shelves to walls; keep heavy items low.",
+      "why": "Toppling furniture is a leading cause of injury in shaking.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Agree a Meeting Point",
+      "what": "Choose open ground away from buildings and practise reaching it.",
+      "why": "Everyone accounted for, quickly and calmly.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Practise the Drill",
+      "what": "Practise Drop, Cover and Hold On at home and school.",
+      "why": "Practised actions happen automatically under stress.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Drop, Cover, Hold On",
+      "what": "Drop down, cover head and neck under sturdy furniture, hold on until shaking stops.",
+      "why": "Protects you from falling objects, the main danger.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Stay Away From Glass",
+      "what": "Keep away from windows, mirrors and tall furniture during shaking.",
+      "why": "Glass and toppling items cause most injuries.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Help Those Nearby",
+      "what": "Help elders and children cover head and neck where they are.",
+      "why": "Moving during shaking is more dangerous than covering in place.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Leave by Stairs",
+      "what": "When shaking stops, leave calmly by stairs, not lifts, to the meeting point.",
+      "why": "Lifts can fail; aftershocks can follow.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Watch for Gas Leaks",
+      "what": "If you smell gas, leave, avoid switches and flames, and report it from outside.",
+      "why": "Leaks can cause fires after earthquakes.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Wait for Clearance",
+      "what": "Re-enter buildings only when officials say they are safe.",
+      "why": "Hidden structural damage is not visible to untrained eyes.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

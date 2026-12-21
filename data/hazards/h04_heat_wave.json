@@ -1,0 +1,730 @@
+{
+  "id": "h04_heat_wave",
+  "title": "Heat Wave",
+  "tagline": "Shade, water, rest — and check on each other.",
+  "icon": "sun",
+  "scene": "scene_heat_city",
+  "timeOfDay": "midday",
+  "weather": "heat",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "World Health Organization guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Hottest Days",
+      "intro": "The weather office warns of very hot days ahead. The courtyard is already warm by breakfast.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family keep ready at home?",
+          "choices": [
+            {
+              "text": "Plenty of safe drinking water and oral rehydration salts, kept in shade",
+              "safe": true,
+              "feedback": "Yes — water and ORS ready before the hottest days is simple, strong preparation.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only fizzy drinks and strong tea",
+              "safe": false,
+              "feedback": "Pause and learn: water is what the body needs most in heat. Keep safe water ready.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; thirst will remind everyone",
+              "safe": false,
+              "feedback": "Pause and learn: by the time people feel very thirsty, they may already be unwell. Prepare water early.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Safe drinking water and oral rehydration salts help the body cope with heat."
+        },
+        {
+          "id": "s2",
+          "prompt": "How should the family dress and plan the day?",
+          "choices": [
+            {
+              "text": "Loose light clothes, hats in the sun, and errands in cooler hours",
+              "safe": true,
+              "feedback": "Right — light clothing, shade and cooler hours protect everyone.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Dark, tight clothes to look smart at the market",
+              "safe": false,
+              "feedback": "Pause and learn: dark tight clothing traps heat. Loose and light is cooler.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "All errands at midday to finish quickly",
+              "safe": false,
+              "feedback": "Pause and learn: midday heat is the most dangerous. Shift errands to cooler hours.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Loose, light clothing and avoiding the hottest hours reduce heat strain."
+        },
+        {
+          "id": "s3",
+          "prompt": "Chacha Rafiq's shop has no fan. What can the family offer?",
+          "choices": [
+            {
+              "text": "Invite him to rest in their shaded courtyard and share cool water",
+              "safe": true,
+              "feedback": "Lovely — shade, water and company for an elderly neighbour.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him heat is good for the bones",
+              "safe": false,
+              "feedback": "Pause and learn: extreme heat is dangerous for elders. Offer shade and water instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wait until he faints to help",
+              "safe": false,
+              "feedback": "Pause and learn: help early, before someone becomes unwell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Checking on elderly neighbours during heat saves lives."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "The Heat Warning",
+      "intro": "An official warning says extreme heat is expected. The street shimmers at midday.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Sana must go to the market. When and how?",
+          "choices": [
+            {
+              "text": "In a cooler hour, with water, a hat, and shade breaks on the way",
+              "safe": true,
+              "feedback": "Yes — cooler hour, water, hat and shade breaks.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "At midday, running, to get it over with",
+              "safe": false,
+              "feedback": "Pause and learn: running in midday heat can cause collapse. Go in cooler hours and walk gently.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Without water; shops will have some",
+              "safe": false,
+              "feedback": "Pause and learn: carry your own safe water. Do not rely on finding it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Avoiding the hottest hours and carrying water reduces risk."
+        },
+        {
+          "id": "s2",
+          "prompt": "The power goes out and the fan stops. What helps the family cool down?",
+          "choices": [
+            {
+              "text": "Rest in the shadiest room, open windows for airflow when outside air is cooler, use wet cloths",
+              "safe": true,
+              "feedback": "Right — shade, gentle airflow, wet cloths and rest.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Cook a big meal on the stove to pass the time",
+              "safe": false,
+              "feedback": "Pause and learn: stove heat adds to indoor heat. Keep cooking light in extreme heat.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Sit in the parked car with the windows closed",
+              "safe": false,
+              "feedback": "Pause and learn: parked cars become dangerously hot. Never sit or leave anyone in one.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Shade, airflow, wet cloths and rest help when power fails."
+        },
+        {
+          "id": "s3",
+          "prompt": "Hamza is playing outside and looks flushed and tired. What does Nasreen do?",
+          "choices": [
+            {
+              "text": "Bring him into shade, give water, loosen clothing and let him rest",
+              "safe": true,
+              "feedback": "Yes — shade, water, rest. Seek medical help if he seems unwell or does not improve.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him to keep playing; children are tough",
+              "safe": false,
+              "feedback": "Pause and learn: children can become seriously unwell in heat. Shade and water first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Give him a very cold fizzy drink and send him back out",
+              "safe": false,
+              "feedback": "Pause and learn: water and rest in shade are what he needs, not more play in the sun.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Children overheat quickly; shade, water and rest come first."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "The Hottest Afternoon",
+      "intro": "The lane is quiet. Even the birds are resting in the shade of the neem tree.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Dadi feels dizzy and nauseous. What is the safest response?",
+          "choices": [
+            {
+              "text": "Move her to shade, loosen clothing, cool her with wet cloths, give small sips of water if she can drink, and seek medical help",
+              "safe": true,
+              "feedback": "Right — shade, cooling, small sips if able, and seek medical help promptly.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell her to lie in the sun to sweat it out",
+              "safe": false,
+              "feedback": "Pause and learn: more heat makes it worse. Shade and cooling, and seek medical help.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Give her strong tea and wait until evening",
+              "safe": false,
+              "feedback": "Pause and learn: dizziness in heat can become serious. Cool her and seek medical help.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Dizziness and nausea in heat need shade, cooling and medical help."
+        },
+        {
+          "id": "s2",
+          "prompt": "A neighbour has stopped sweating, is confused and very hot to touch. What now?",
+          "choices": [
+            {
+              "text": "Treat it as an emergency: move to shade, cool the body with wet cloths and fanning, and seek medical help immediately",
+              "safe": true,
+              "feedback": "Yes — this can be heat stroke. Cool the person and seek medical help immediately.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wrap him in a blanket to keep him comfortable",
+              "safe": false,
+              "feedback": "Pause and learn: blankets trap heat. Cool the body and seek medical help immediately.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wait and see; confusion passes on its own",
+              "safe": false,
+              "feedback": "Pause and learn: confusion in extreme heat is a danger sign. Seek medical help immediately.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Confusion and very hot skin in heat are emergency signs."
+        },
+        {
+          "id": "s3",
+          "prompt": "Tariq must drive for work. What about Zoya in the car?",
+          "choices": [
+            {
+              "text": "Zoya stays home in the shade with Nasreen; nobody waits in a parked car",
+              "safe": true,
+              "feedback": "Exactly — parked cars heat up fast and can kill. Nobody waits inside.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave her sleeping in the car with windows slightly open",
+              "safe": false,
+              "feedback": "Pause and learn: slightly open windows do not keep a car safe. Never leave a child in a parked car.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave her with Hamza in the car for company",
+              "safe": false,
+              "feedback": "Pause and learn: two children in a hot car are both in danger. Keep them in shade at home.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Never leave a child or anyone in a parked car in heat."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Cooler Evenings",
+      "intro": "A breeze arrives in the evening. The family sits in the courtyard with cool water.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family keep doing while hot days continue?",
+          "choices": [
+            {
+              "text": "Keep drinking water, rest in shade, and check on neighbours each day",
+              "safe": true,
+              "feedback": "Yes — steady habits through the whole hot spell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Stop drinking extra water; the worst is over",
+              "safe": false,
+              "feedback": "Pause and learn: bodies need water through all hot days, not just the first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Celebrate with midday football",
+              "safe": false,
+              "feedback": "Pause and learn: exertion in heat remains risky while warnings continue.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Heat safety continues for as long as extreme heat lasts."
+        },
+        {
+          "id": "s2",
+          "prompt": "What is a good community step after a heat wave?",
+          "choices": [
+            {
+              "text": "Agree a shaded resting spot and water point for the lane, and a neighbour check-in rota",
+              "safe": true,
+              "feedback": "Lovely — shared shade, water and check-ins protect everyone next time.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 3,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Cut down the lane's shade trees for parking",
+              "safe": false,
+              "feedback": "Pause and learn: shade trees cool the whole street. Protect and plant them.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep preparations secret so supplies last",
+              "safe": false,
+              "feedback": "Pause and learn: sharing plans and shade helps everyone stay safe.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Shared shade and water points help whole streets."
+        },
+        {
+          "id": "s3",
+          "prompt": "Sana writes the family heat plan. What belongs in it?",
+          "choices": [
+            {
+              "text": "Water and ORS stored, coolest room noted, neighbour check-ins, and when to seek medical help",
+              "safe": true,
+              "feedback": "Yes — supplies, shade, check-ins and clear danger signs.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only the market shopping list",
+              "safe": false,
+              "feedback": "Pause and learn: a heat plan covers water, shade, people to check on, and danger signs.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A promise that heat will not return",
+              "safe": false,
+              "feedback": "Pause and learn: plans beat promises. Write down what works.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "A written plan makes heat safety automatic."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Store Water and ORS",
+      "what": "Keep safe drinking water and oral rehydration salts ready before hot days.",
+      "why": "Hydration is the body's first defence in heat.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Plan Cooler Hours",
+      "what": "Shift errands and outdoor work to cooler hours where possible.",
+      "why": "Midday heat strains the body most.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Dress Light and Loose",
+      "what": "Wear loose, light clothing and a hat in the sun.",
+      "why": "Loose light fabric lets heat escape.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Drink Before Thirst",
+      "what": "Drink water regularly through the day; use ORS if advised.",
+      "why": "Thirst lags behind the body's need in extreme heat.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Rest in Shade",
+      "what": "Rest in shade or the coolest room; use wet cloths and fanning.",
+      "why": "Shade and cooling lower body temperature.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Never a Parked Car",
+      "what": "Never leave a child, elder or pet in a parked car.",
+      "why": "Cars heat up dangerously fast, even with windows ajar.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Know Danger Signs",
+      "what": "Confusion, very hot skin, vomiting or fainting in heat mean seek medical help immediately.",
+      "why": "These can signal heat stroke, which is an emergency.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Check on Neighbours",
+      "what": "Visit elderly neighbours and anyone living alone during hot spells.",
+      "why": "Elders are at highest risk and may not ask for help.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Write the Heat Plan",
+      "what": "Record water stores, coolest room, check-ins and danger signs.",
+      "why": "A written plan makes the next heat wave calmer.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

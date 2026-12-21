@@ -1,0 +1,121 @@
+{
+ "format": "glTF 2.0 binary (.glb), Y-up, metres, pivot at base centre (feet for character/cat)",
+ "models": {
+  "env/house_mudbrick.glb": {
+   "bytes": 13724,
+   "triangles": 132
+  },
+  "env/house_concrete.glb": {
+   "bytes": 17924,
+   "triangles": 216
+  },
+  "env/school.glb": {
+   "bytes": 39044,
+   "triangles": 486
+  },
+  "env/embankment.glb": {
+   "bytes": 31636,
+   "triangles": 468
+  },
+  "env/bridge.glb": {
+   "bytes": 19300,
+   "triangles": 276
+  },
+  "env/tree_neem.glb": {
+   "bytes": 39060,
+   "triangles": 608
+  },
+  "env/tree_palm.glb": {
+   "bytes": 34272,
+   "triangles": 476
+  },
+  "env/tree_pine.glb": {
+   "bytes": 12740,
+   "triangles": 156
+  },
+  "env/electric_pole.glb": {
+   "bytes": 18096,
+   "triangles": 216
+  },
+  "env/shop_small.glb": {
+   "bytes": 13128,
+   "triangles": 132
+  },
+  "env/rocks.glb": {
+   "bytes": 24204,
+   "triangles": 384
+  },
+  "vehicles/rickshaw.glb": {
+   "bytes": 38024,
+   "triangles": 488
+  },
+  "vehicles/car.glb": {
+   "bytes": 35716,
+   "triangles": 444
+  },
+  "vehicles/boat.glb": {
+   "bytes": 12104,
+   "triangles": 132
+  },
+  "interiors/cupboard.glb": {
+   "bytes": 23332,
+   "triangles": 328
+  },
+  "interiors/sofa.glb": {
+   "bytes": 7964,
+   "triangles": 72
+  },
+  "interiors/table.glb": {
+   "bytes": 7120,
+   "triangles": 72
+  },
+  "interiors/fan.glb": {
+   "bytes": 11068,
+   "triangles": 132
+  },
+  "interiors/charpai.glb": {
+   "bytes": 21692,
+   "triangles": 276
+  },
+  "props/gas_cylinder.glb": {
+   "bytes": 22796,
+   "triangles": 300
+  },
+  "props/heater.glb": {
+   "bytes": 11308,
+   "triangles": 132
+  },
+  "props/gobag_backpack.glb": {
+   "bytes": 8072,
+   "triangles": 60
+  },
+  "props/torch.glb": {
+   "bytes": 13212,
+   "triangles": 144
+  },
+  "props/water_bottle.glb": {
+   "bytes": 17856,
+   "triangles": 208
+  },
+  "props/first_aid_kit.glb": {
+   "bytes": 5736,
+   "triangles": 48
+  },
+  "props/fire_extinguisher.glb": {
+   "bytes": 15128,
+   "triangles": 172
+  },
+  "props/hand_pump.glb": {
+   "bytes": 13928,
+   "triangles": 156
+  },
+  "animals/cat.glb": {
+   "bytes": 56488,
+   "triangles": 852
+  },
+  "characters/character_simple.glb": {
+   "bytes": 53308,
+   "triangles": 788
+  }
+ }
+}

@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tayyar: Disaster-Ready Pakistan — Be ready before it rises.</title>
+<meta name="description" content="A 3D preparedness game and toolkit that teaches Pakistani families what to do in floods, earthquakes, heat waves and more, with a printable family plan.">
+<link rel="icon" href="assets/ui/brand/favicon.png">
+<meta property="og:title" content="Tayyar: Disaster-Ready Pakistan">
+<meta property="og:description" content="Be ready before it rises. Play through eight hazards, build your family's plan, print your Family Emergency Card.">
+<meta property="og:image" content="assets/ui/brand/og_image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<style>
+:root{--sky:#cfe8f3;--sand:#f0d9b5;--sage:#8fae8b;--glow:#ffc872;--amber:#f5a623;--orange:#e8742a;--red:#c0392b;--water:#6fc1c9;--deep:#1d6a8c;--green:#2e9e6b;--shelter:#2f6fb3;--ink:#1b2430;--paper:#fbf7ee;--card:#fffdf7;--shadow:0 10px 30px rgba(27,36,48,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Nunito,"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:.2em 0 .4em}h2{font-size:clamp(28px,4.5vw,44px)}h3{font-size:22px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;font-weight:900;transition:transform .15s,box-shadow .15s,background .15s}
+button:active{transform:translateY(2px) scale(.99)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--shelter);outline-offset:2px}
+.btn{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(46,158,107,.4)}.btn:hover{background:#27895d}
+.btn-warm{background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;box-shadow:0 6px 20px rgba(232,116,42,.45)}
+.btn-ghost{background:rgba(251,247,238,.92);color:var(--ink);border:2px solid rgba(27,36,48,.18)}
+.btn-blue{background:var(--shelter);color:#fff}.btn-small{padding:8px 16px;font-size:15px}
+.pulse{animation:pulse 2.2s infinite}@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(232,116,42,.4)}50%{box-shadow:0 6px 34px rgba(245,166,35,.85)}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-weight:900;color:var(--deep);font-size:13px}
+#riverbar{position:fixed;left:0;top:0;height:6px;width:0;background:linear-gradient(90deg,var(--water),var(--deep));z-index:90;border-radius:0 4px 4px 0}
+#topbar{position:fixed;top:10px;left:12px;right:12px;z-index:80;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#topbar>*{pointer-events:auto}.brand{display:flex;align-items:center;gap:10px;background:rgba(251,247,238,.92);padding:6px 16px 6px 8px;border-radius:999px;box-shadow:var(--shadow);font-family:Fraunces,serif;font-weight:800;font-size:20px}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}.brand small{display:block;font-family:Nunito,sans-serif;font-size:11px;font-weight:800;color:var(--deep);letter-spacing:.06em}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.toggle{background:rgba(251,247,238,.94);border:2px solid rgba(27,36,48,.15);padding:8px 14px;font-size:14px}
+.toggle[aria-pressed="true"]{background:var(--shelter);color:#fff;border-color:var(--shelter)}
+#hero{position:relative;min-height:100svh;padding:0;overflow:hidden;background:linear-gradient(#ffe3b3,var(--sky) 55%,var(--sage))}
+#gl,#lite{position:absolute;inset:0;width:100%;height:100%;display:block}
+#heroArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none}
+.hero-ui{position:relative;z-index:5;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 20px 46px;background:linear-gradient(transparent 40%,rgba(27,36,48,.45))}
+.hero-ui .inner{max-width:1180px;margin:0 auto;width:100%}
+.hero-tag{display:inline-block;background:rgba(251,247,238,.94);border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;color:var(--deep)}
+.hero-ui h1{font-size:clamp(42px,8vw,86px);color:#fff;text-shadow:0 4px 30px rgba(27,36,48,.55);margin:.15em 0 .1em;max-width:12ch}
+.hero-ui p.sub{color:#fff;font-size:clamp(18px,2.6vw,24px);font-weight:700;max-width:34em;text-shadow:0 2px 14px rgba(27,36,48,.6)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.hero-cta button{font-size:19px;padding:16px 30px}
+.hero-foot{margin-top:20px;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero-foot a{color:var(--glow)}
+#skipTurn{position:absolute;right:18px;bottom:18px;z-index:6}
+.notice{background:#fff4d6;border:2px solid var(--amber);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.grid{display:grid;gap:20px}.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px;border:1px solid rgba(27,36,48,.07)}
+.hazard-card{padding:0;overflow:hidden;text-align:left;width:100%;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.hazard-card .art{height:150px;position:relative;overflow:hidden}
+.hazard-card .art img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}
+.hazard-card .art .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;z-index:1}
+.hazard-card .body{padding:16px 20px 20px}.hazard-card h3{margin:0 0 4px}.hazard-card p{margin:0;color:#46536a}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:900;background:var(--sky);color:var(--deep)}
+.chip.done{background:#d8f2e4;color:#17704a}
+.family-card{text-align:center}.family-card .face{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;background:var(--sand)}
+.gauge-wrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:190px;height:190px;flex:0 0 auto}.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:52px;font-family:Fraunces,serif;line-height:1}.ring .num span{font-weight:900;color:var(--deep);font-size:14px}
+.meter{height:16px;background:#e9e0cd;border-radius:999px;overflow:hidden}.meter>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .7s cubic-bezier(.2,1.4,.4,1)}
+.score-rows{display:grid;gap:10px;min-width:min(420px,100%);flex:1}
+.score-row{display:grid;grid-template-columns:110px 1fr 52px;gap:12px;align-items:center;font-weight:800}
+.quiz-q{font-size:21px;font-weight:900;margin:6px 0 14px}
+.choices{display:grid;gap:12px}
+.choice{text-align:left;background:#fff;border:2px solid #e3d9c4;border-radius:16px;padding:15px 18px;font-weight:800;width:100%}
+.choice:hover{border-color:var(--shelter);background:#f2f8fd}
+.choice.safe-picked{border-color:var(--green);background:#e7f7ee}
+.choice.unsafe-picked{border-color:var(--amber);background:#fff6e0}
+.feedback{border-radius:16px;padding:16px 18px;margin-top:16px;font-weight:700}
+.feedback.good{background:#e7f7ee;border:2px solid var(--green)}
+.feedback.learn{background:#fff6e0;border:2px solid var(--amber)}
+.hand{font-family:Caveat,cursive;font-size:24px}
+#app{display:none;background:linear-gradient(#eaf5f9,var(--paper) 320px);min-height:100svh;padding:96px 0 70px}
+#stage-wrap{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:var(--sky);aspect-ratio:16/9;max-height:62svh;width:100%}
+#stage,#stage-lite{position:absolute;inset:0;width:100%;height:100%}
+.stage-hud{position:absolute;z-index:6;display:flex;gap:8px}
+.stage-hud.tl{top:12px;left:12px}.stage-hud.tr{top:12px;right:12px}
+.hud-chip{background:rgba(27,36,48,.72);color:#fff;border-radius:999px;padding:7px 15px;font-weight:900;font-size:14px}
+.stage-hud button{background:rgba(251,247,238,.95);padding:8px 16px;font-size:14px}
+#subtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:6;background:rgba(27,36,48,.82);color:#fff;border-radius:12px;padding:8px 18px;font-weight:800;max-width:92%;text-align:center}
+.phase-track{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.phase-pill{flex:1;min-width:120px;text-align:center;border-radius:14px;padding:10px;background:#eee4cf;font-weight:900;color:#6b5f45}
+.phase-pill.now{background:var(--shelter);color:#fff}.phase-pill.done{background:var(--green);color:#fff}
+.diff-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.diff-row button{background:#fff;border:2px solid #e3d9c4}.diff-row button[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:#fff;border:2px solid #e3d9c4;border-radius:16px;padding:14px;text-align:left;font-weight:800}
+.item .ic{font-size:34px;display:block}.item small{color:#5a6a82;font-weight:700}
+.item.in-bag{border-color:var(--green);background:#e7f7ee}
+input,select,textarea{font:inherit;width:100%;padding:12px 14px;border:2px solid #ddd0b4;border-radius:12px;background:#fff;margin:4px 0 14px}
+label{font-weight:900}
+.alert-banner{border-radius:18px;padding:18px 20px;color:#fff;font-weight:800}
+.alert-green{background:var(--green)}.alert-yellow{background:#c9930a}.alert-orange{background:var(--orange)}.alert-red{background:var(--red)}
+.learn-card{border-left:8px solid var(--shelter)}
+details{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;margin-bottom:12px}
+summary{font-weight:900;cursor:pointer;font-size:18px}
+footer{background:var(--ink);color:#e8eef5;padding:54px 0}footer a{color:var(--glow)}
+#debug{position:fixed;left:12px;bottom:12px;z-index:99;background:rgba(27,36,48,.92);color:#b7f0cf;font:13px monospace;padding:12px 16px;border-radius:12px;display:none;white-space:pre}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:95;background:var(--ink);color:#fff;border-radius:999px;padding:13px 24px;font-weight:900;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.cine-grade{position:absolute;inset:0;z-index:3;pointer-events:none;backdrop-filter:saturate(1.38) contrast(1.07);-webkit-backdrop-filter:saturate(1.38) contrast(1.07);--heat:0;--dark:0;
+ background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(20,26,38,.34) 100%),
+ linear-gradient(rgba(255,170,70,calc(var(--heat)*.14)),rgba(255,120,40,calc(var(--heat)*.08))),
+ linear-gradient(rgba(24,34,54,calc(var(--dark)*.20)),transparent 55%)}
+.cine-grade::after{content:"";position:absolute;inset:-40px;opacity:.05;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+ animation:grain 1.1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-13px)}75%{transform:translate(-7px,-6px)}100%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.cine-grade::after{animation:none}}
+.intro-art{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px;background:var(--sky)}
+.intro-art img{width:100%;height:min(46svh,430px);object-fit:cover;display:block}
+.intro-art figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 22px 16px;color:#fff;font-weight:900;
+ background:linear-gradient(transparent,rgba(27,36,48,.72));text-shadow:0 2px 10px rgba(0,0,0,.5)}
+@media(max-width:640px){body{font-size:16px}section{padding:44px 0}.hero-cta button{width:100%}#stage-wrap{aspect-ratio:4/5;max-height:70svh}.score-row{grid-template-columns:92px 1fr 46px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="riverbar" aria-hidden="true"></div>
+<header id="topbar">
+  <div class="brand"><img src="assets/ui/brand/logo_tayyar.png" alt="" onerror="this.style.display='none'"><span>Tayyar<small>DISASTER-READY PAKISTAN</small></span></div>
+  <nav class="toggles" aria-label="Settings">
+    <button class="toggle" id="calmToggle" aria-pressed="false">🌿 Calm Mode</button>
+    <button class="toggle" id="soundToggle" aria-pressed="true">🔊 Sound</button>
+    <button class="toggle" id="liteToggle" aria-pressed="false">🪶 Lite</button>
+  </nav>
+</header>
+<main id="landing">
+  <section id="hero" aria-label="A riverside village at golden hour">
+    <canvas id="gl"></canvas><canvas id="lite" style="display:none"></canvas>
+    <img id="heroArt" src="assets/ui/brand/hero_village.webp" alt="" onerror="this.remove()">
+    <div class="hero-ui"><div class="inner">
+      <span class="hero-tag">🇵🇰 Made for my people: Pakistan</span>
+      <h1>Be ready before it rises.</h1>
+      <p class="sub">Play through floods, earthquakes, heat waves and more. Guide the Rashid family, pack the go-bag, and build your family's plan in minutes.</p>
+      <div class="hero-cta">
+        <button class="btn-warm pulse" id="startBtn">▶ Start Your Readiness Journey</button>
+        <button class="btn-ghost" id="checkBtn">⏱ Take the 60-second check</button>
+      </div>
+      <p class="hero-foot">Educational guide. Follow official warnings and instructions from authorities. · <a href="#faq">How Tayyar works</a></p>
+    </div></div>
+    <button id="skipTurn" class="btn-ghost btn-small">Skip scene ⏭</button>
+  </section>
+  <section><div class="wrap">
+    <div class="notice" role="note"><span style="font-size:28px">💛</span><div><strong>A gentle note before we begin.</strong>
+    This game includes simulated emergencies — floods, shaking, smoke, storms — shown calmly, with no harm depicted. You can skip any scene, pause at any time, or switch on <strong>Calm Mode</strong> (top right) to remove timers and soften shaking and sound. Guidance here is educational; always follow official warnings and instructions from authorities, and verify details with official sources.</div></div>
+  </div></section>
+  <section id="check"><div class="wrap">
+    <p class="eyebrow">60-second readiness check</p><h2>How ready is your family today?</h2>
+    <div class="card" id="checkCard"></div>
+  </div></section>
+  <section id="hazards" style="background:#eef6ee"><div class="wrap">
+    <p class="eyebrow">Eight hazards, eight worlds</p><h2>Practice the year, one season at a time</h2>
+    <p>Follow the Rashid family through a full year in Story Mode, or jump into any Quick Drill. Every hazard moves through <strong>Prepare → Warning → Event → Recovery</strong>. There are no fail screens — a risky choice simply pauses so you can learn and try again.</p>
+    <div class="grid g4" id="hazardGrid"></div>
+  </div></section>
+  <section id="family"><div class="wrap">
+    <p class="eyebrow">Meet the Rashids</p><h2>One family. Every kind of need.</h2>
+    <p>Preparedness includes everyone — a grandmother's medicine, a child's inhaler, a baby's blanket, and a cat who hides in the worst place.</p>
+    <img src="assets/ui/brand/family_keyart.webp" alt="The Rashid family" style="width:100%;border-radius:24px;box-shadow:var(--shadow);margin-bottom:22px" onerror="this.remove()">
+    <div class="grid g4" id="familyGrid"></div>
+  </div></section>
+  <section id="modules" style="background:#fdf3e0"><div class="wrap">
+    <p class="eyebrow">Practice modules</p><h2>Small drills, real habits</h2>
+    <div class="grid g3" id="moduleGrid"></div>
+  </div></section>
+  <section id="scoreSec"><div class="wrap">
+    <p class="eyebrow">Your Readiness Score</p><h2>Watch your readiness grow</h2>
+    <div class="card"><div class="gauge-wrap">
+      <div class="ring" aria-label="Readiness score ring">
+        <svg width="190" height="190"><circle cx="95" cy="95" r="82" fill="none" stroke="#eee4cf" stroke-width="17"/><circle id="ringArc" cx="95" cy="95" r="82" fill="none" stroke="#2e9e6b" stroke-width="17" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515"/></svg>
+        <div class="num"><b id="ringNum">0</b><span id="ringRating">Getting Started</span></div>
+      </div>
+      <div class="score-rows" id="scoreRows"></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+      <button class="btn" id="certBtn">🏅 Download certificate</button>
+      <button class="btn-blue" id="shareBtn">📤 Share my score</button>
+      <button class="btn-ghost" id="passportBtn">🔑 Save / restore passport code</button>
+    </div>
+    <div id="achievements" style="margin-top:18px"></div>
+    </div>
+  </div></section>
+  <section id="how" style="background:#eaf3fa"><div class="wrap">
+    <p class="eyebrow">How it works</p><h2>Prepare. Practice. Protect.</h2>
+    <div class="grid g3">
+      <div class="card"><div style="font-size:44px">🎒</div><h3>1 · Prepare</h3><p>Pack the go-bag, fix home hazards, and write your Family Emergency Card before anything happens.</p></div>
+      <div class="card"><div style="font-size:44px">🎮</div><h3>2 · Practice</h3><p>Rehearse eight hazards in calm, animated 3D — reading alerts, choosing safe actions, helping neighbours.</p></div>
+      <div class="card"><div style="font-size:44px">🏠</div><h3>3 · Protect</h3><p>Print the card, share your score with your family group, and keep the habits warm all year.</p></div>
+    </div>
+    <div class="card" style="margin-top:22px"><h3>Why Tayyar exists</h3>
+    <p>Pakistan lives with floods, earthquakes, heat waves, fires, landslides, smog and cold waves. Most families know the danger but have never practiced what to do. Tayyar turns scattered safety guidance into something you can see, feel and rehearse — calmly, hopefully, together.</p>
+    <p>Built by <strong>Aijaz Shaikh</strong> with VibeFlow for the SkyCastle “For My People” hackathon. Content is structured to be verified against official sources (disaster management authorities, the meteorological department, Red Crescent and rescue services) — see the Learn Library for the sources list.</p>
+    <p><strong>Educational guide. Follow official warnings and instructions from authorities.</strong></p></div>
+  </div></section>
+  <section id="faq"><div class="wrap">
+    <p class="eyebrow">Questions</p><h2>Good questions, calm answers</h2>
+    <details><summary>Is this an official service?</summary><p>No. Tayyar is an educational game. Always follow official warnings and instructions from authorities, and verify details with official sources before acting.</p></details>
+    <details><summary>Is it free? Does it save my data?</summary><p>Yes, free. Nothing is uploaded: your score and Family Card stay on your device (localStorage and a passport code you copy yourself). The game never asks for real addresses, phone numbers or ID numbers — emergency-number fields on the card are left blank for you to fill in by hand.</p></details>
+    <details><summary>What if emergencies are hard for me to watch?</summary><p>Turn on Calm Mode: no timers, gentler shaking and sound, guidance shown up front. Every scene has Skip and Pause. Nothing graphic is ever shown, and nobody is depicted harmed.</p></details>
+    <details><summary>Can I print the Family Emergency Card?</summary><p>Yes — the Family Plan Builder produces a printable PNG card with meeting points, roles, medical needs and blank spaces for your local emergency numbers.</p></details>
+    <details><summary>How accurate is the guidance?</summary><p>Guidance is written generically and structured for verification against official sources; every hazard carries a “verified on” date and source names in its data file. Numbers and quantities are deliberately not invented — look up and save your local emergency numbers.</p></details>
+    <div style="text-align:center;margin-top:34px">
+      <h2>Your family, ready together.</h2>
+      <button class="btn-warm pulse" id="startBtn2" style="font-size:20px;padding:17px 34px">▶ Start Your Readiness Journey</button>
+      <p class="hand" style="margin-top:14px">“Do you have a go-bag?” — Hamza, age 8</p>
+    </div>
+  </div></section>
+</main>
+<main id="app" aria-label="Tayyar game">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <button class="btn-ghost btn-small" id="homeBtn">← Home</button>
+      <div id="appScore" class="chip" style="font-size:15px;padding:8px 16px"></div>
+    </div>
+    <div id="appBody" style="margin-top:18px"></div>
+    <p style="color:#5a6a82;font-weight:700;margin-top:26px">Educational guide. Follow official warnings and instructions from authorities. Verify details with official sources.</p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <h3 style="color:#fff">Tayyar — Disaster-Ready Pakistan</h3>
+  <p>Be ready before it rises. Built by Aijaz Shaikh with VibeFlow for the SkyCastle “For My People” hackathon.</p>
+  <p>Educational guide. Follow official warnings and instructions from authorities. All characters and places are fictional. Nothing you type leaves your device.</p>
+</div></footer>
+<div id="debug"></div><div id="toast" role="status"></div>
+<div class="sr-only" aria-live="polite" id="live"></div>
+<script>
+"use strict";
+/* Tayyar: Disaster-Ready Pakistan — single-file game. Content loads from data/*.json when served over HTTP; embedded fallback content below keeps it playable from file://. Guidance is generic and educational; verify with official sources. */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DEBUG=new URLSearchParams(location.search).has("debug");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");$("#live").textContent=m;clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+function subtitle(m){const s=$("#subtitle");if(s)s.textContent=m;$("#live").textContent=m}
+/* ---------- state & save ---------- */
+const CAPS={prepared:30,informed:20,acted:30,cared:10,recovered:10};
+const LABELS={prepared:"Prepared",informed:"Informed",acted:"Acted",cared:"Cared",recovered:"Recovered"};
+let S={score:{prepared:0,informed:0,acted:0,cared:0,recovered:0},done:{},ach:{},calm:false,sound:true,lite:false,check:null,plan:{},gobag:null,hunt:{}};
+try{const raw=localStorage.getItem("tayyar-save");if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem("tayyar-save",JSON.stringify(S))}catch(e){}renderScore()}
+function totalScore(){return Math.round(Object.keys(CAPS).reduce((a,k)=>a+clamp(S.score[k]||0,0,CAPS[k]),0))}
+function rating(t){return t>=85?"Tayyar Champion":t>=65?"Ready":t>=40?"Prepared":"Getting Started"}
+function addScore(cat,pts){if(!CAPS[cat]||!pts)return;S.score[cat]=clamp((S.score[cat]||0)+pts,0,CAPS[cat])}
+function unlock(id,name){if(S.ach[id])return;S.ach[id]=1;toast("🏅 Achievement: "+name);save()}
+/* ---------- audio (synthesized, optional mp3) ---------- */
+let AC=null,musicEl=null;
+function audio(){if(!S.sound)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,d,type,g,slide){const ac=audio();if(!ac)return;const o=ac.createOscillator(),gn=ac.createGain();o.type=type||"sine";o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);gn.gain.setValueAtTime(g||.08,ac.currentTime);gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(gn).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+const sfx={click:()=>tone(660,.08,"triangle",.05),good:()=>{tone(523,.14,"triangle",.07);setTimeout(()=>tone(784,.2,"triangle",.07),110)},learn:()=>tone(392,.25,"sine",.06,330),stamp:()=>tone(120,.18,"sine",.16,55),chime:()=>tone(1046,.35,"sine",.05),rumble:()=>tone(52,1.4,"sawtooth",S.calm?.015:.04,38),rain:()=>tone(1800,.5,"triangle",.012,900)};
+function startMusic(){if(!S.sound||musicEl)return;musicEl=new Audio("assets/audio/music/music_title.mp3");musicEl.loop=true;musicEl.volume=.35;musicEl.play().catch(()=>{musicEl=null})}
+/* ---------- embedded fallback content ---------- */
+/* step format: [prompt, safeChoice, unsafeChoice, learn] — choices are shuffled at runtime */
+const PHASES=[["prepare","Prepare","🧰"],["warning","Warning","📣"],["event","Event","🌦️"],["recovery","Recovery","🌱"]];
+function hz(id,title,tagline,icon,scene,weather,steps,cards){return{id,title,tagline,icon,scene,timeOfDay:"day",weather,verifiedOn:"2026-12-20",sources:["Official disaster-management and meteorological guidance — verify before launch"],difficulty:{calm:{timers:false,shake:.35},standard:{timers:true,shake:1},challenge:{timers:true,shake:1,extraTwists:true}},phases:PHASES.map((p,i)=>({id:p[0],title:p[1],intro:cards[i][1],steps:steps[i].map((s,j)=>({id:p[0]+(j+1),prompt:s[0],learn:s[3],choices:[{text:s[1],safe:true,feedback:"Yes — that is the safer choice. "+s[3],score:{[p[0]==="prepare"?"prepared":p[0]==="warning"?"informed":p[0]==="event"?"acted":"recovered"]:2,cared:s[4]?1:0}},{text:s[2],safe:false,feedback:"Pause and learn: "+s[3],score:{}}]}))})),learnCards:cards.map((c,i)=>({phase:PHASES[i][0],title:c[0],what:c[1],why:c[2]})),scoring:{prepared:30,informed:20,acted:30,cared:10,recovered:10}}}
+const FB_HAZARDS=[
+hz("h01_river_flood","River Flood","The river is rising — move early, move together.","🌊","flood","rain",[
+[["Monsoon season is coming. What does the family do first?","Pack a go-bag and keep documents and medicines in a waterproof folder, up high","Wait and see — packing can happen later","Preparing early means leaving calmly later, with documents and medicine safe."],
+["Dadi needs daily medicine and Hamza has an inhaler. Where do they belong?","In the go-bag, checked regularly so nothing is expired","In a low cupboard near the door","Essential medicine travels with the family, not with the house."]],
+[["Sana's phone shows an official flood warning for your area. What now?","Believe it, tell the family and neighbours, and start moving to higher ground","Wait until you can see water in the lane","Warnings give you time. Using that time early is the whole point.",1],
+["The river gauge board is climbing and rain is heavy. The bridge path is still dry. Do you…","Leave now by the dry path to the embankment and school shelter","Stay for one more meal — the water looks slow","Floodwater can rise faster than it looks. Early movement keeps every option open."]],
+[["Water covers the lane. You cannot see the road surface. What do you do?","Do not walk through it — take the raised path, even if it is longer","Wade through quickly; it is probably shallow","Hidden drains, currents and debris make floodwater dangerous even when it looks shallow."],
+["Chacha Rafiq, who lives alone, is still at home. The family is safe on high ground.","Tell rescuers or community helpers exactly where he is, and help only if it is safe","Go back alone through the water to fetch him","Helping is right — but through rescuers and safe routes, never by re-entering floodwater.",1]],
+[["The water has gone down and the family returns. First step at home?","Wait for official all-clear, then check for damage and keep away from floodwater and fallen wires","Rush in and switch everything back on","Aftermath hazards — electricity, contamination, weak walls — need official clearance first."],
+["Drinking water at home may be contaminated. What does Ammi do?","Use safe stored water and follow official guidance on treating water","Drink from the tap as usual","Floodwater can contaminate supplies; safe water prevents illness after the flood."]]],
+[["Before the rains","Pack a go-bag; store documents and medicine up high in waterproof covers; know your high-ground route.","Preparation turns a warning into a calm walk, not a scramble."],
+["When a warning comes","Act on official warnings early; tell neighbours; move people, medicine and documents first.","Early movement is the safest movement.",],
+["During the flood","Never walk or drive through floodwater; stay on raised paths and at the shelter.","You cannot see depth, current or hidden hazards."],
+["After the water","Wait for the all-clear; avoid floodwater and fallen wires; use safe drinking water.","Recovery has its own hazards — patience prevents them."]]),
+hz("h02_urban_flood","Urban Flooding","City lanes fill fast — know your safe route.","🏙️","urban","rain",[
+[["Before monsoon, what does the family check around their city home?","That drains near the home are clear and valuables can be moved upstairs quickly","Nothing — city water always drains away","Clear drains and a move-up plan buy precious minutes."],
+["Where do the family's documents and electronics live in rainy season?","Up high, in waterproof covers, away from the floor","On the floor near sockets, easy to grab","Water reaches the floor first; height is protection."]],
+[["Heavy rain is forecast and the underpass on your route often fills. Plan?","Choose a higher route and avoid the underpass entirely","Use the underpass but drive fast through any water","Underpasses fill quickly and trap vehicles; a longer dry route is the safe route."],
+["Sana gets an official heavy-rain alert while at school. She should…","Follow school instructions and wait for a safe pickup plan","Walk home alone through flooded streets","Schools coordinate safe dismissal; flooded streets hide open drains."]],
+[["Street water is rising around electric poles and cables. What do you do?","Keep well away from poles and cables and move to higher, dry ground","Hold the pole to steady yourself while wading","Water and electricity are a deadly mix; distance keeps you safe."],
+["A car is stalled in water ahead and people are pushing it. You…","Stay out of the water and call for help from dry ground","Join in pushing through the water","Moving water can knock people down and hide open drains."]],
+[["Rain stops; the street is muddy with debris. Walking home, you…","Watch for open drains and debris, wash hands and feet well at home","Let the children splash and play in leftover water","Leftover floodwater carries germs and hides sharp debris."],
+["A neighbour's ground floor flooded. The kind, safe help is…","Help them move things up and dry out, once water and power are safe","Wade in while sockets are still wet and live","Help after making sure electricity and water are safe.",1]]],
+[["Before monsoon","Clear drains, move valuables up, agree a high route that avoids underpasses.","City water rises in minutes; a plan beats improvisation."],
+["Heavy-rain warning","Avoid underpasses and low roads; keep phones charged; follow official alerts.","The safest route is the dry one."],
+["Water in the street","Keep away from poles, cables and open drains; never wade or drive through floodwater.","Hidden hazards are the real danger."],
+["After the rain","Beware debris and contamination; wash well; help neighbours once it is safe.","Clean-up safely prevents illness and injury."]]),
+hz("h03_earthquake","Earthquake","Drop, cover, hold on — then regroup together.","🏠","quake","clear",[
+[["At home, what makes the living room safer before any shaking?","Fix tall cupboards to the wall and keep heavy items low","Stack heavy boxes on top of the cupboard","Secured furniture cannot topple onto people."],
+["The family agrees a meeting point. Where?","An open spot away from buildings and wires, everyone knows it","Inside the stairwell","An open meeting point makes head-counts fast and safe."]],
+[["A low rumble builds and the hanging lamp starts to swing. What is happening?","Shaking may be starting — get ready to drop, cover and hold on","It is only a truck passing; ignore it","Early seconds matter; be ready to protect head and neck."],
+["Hamza asks where to go during shaking. Ammi teaches…","Under a sturdy table, away from windows — drop, cover, hold on","Stand in a doorway","Sturdy cover protects from falling objects; doorways are not safer."]],
+[["The ground is shaking strongly and objects are falling. You…","Drop, cover your head and neck, hold on until it stops","Run down the stairs and outside during the shaking","Most injuries come from falling objects; moving during shaking is risky."],
+["Dadi is seated nearby and cannot get under the table quickly.","Help her cover her head and neck where she is, away from glass","Pull her across the room through falling items","Protect in place first; move only when shaking stops.",1]],
+[["Shaking stops. The family…","Checks everyone, expects aftershocks, and leaves calmly if the building is damaged","Goes straight back to cooking on the gas stove","Aftershocks follow; check people, gas and damage first."],
+["You smell gas after the quake. What do you do?","Leave, avoid switches and flames, and report it from outside","Light a match to see where the leak is","Gas plus a spark is fire; report from a safe place."]]],
+[["Before","Secure tall furniture, keep heavy items low, agree an open meeting point.","Falling objects cause most injuries."],
+["First rumble","Be ready: drop, cover, hold on, away from windows and glass.","Seconds of readiness protect heads and necks."],
+["During shaking","Drop, cover, hold on until it fully stops. Do not run outside mid-shake.","Cover beats movement while the ground moves."],
+["After","Expect aftershocks, check people and gas, regroup at the meeting point.","Calm checks prevent second accidents."]]),
+hz("h04_heat_wave","Heat Wave","Shade, water, rest — look after each other.","☀️","heat","heat",[
+[["A heat wave is forecast. How does the family prepare the home?","Shade windows, store drinking water, plan cool resting spots","Seal every window shut all day with no airflow","Shade and stored water keep the home survivable in a power cut."],
+["What clothing does Ammi lay out for the children?","Loose, light-coloured clothes and hats for outside","Dark, tight clothes to look smart","Loose light clothing helps the body shed heat."]],
+[["An official heat alert arrives. The family plans the day to…","Do outdoor tasks in cooler hours and rest in shade at midday","Finish all errands at noon to get them done","Avoiding the hottest hours prevents heat illness."],
+["Dadi says she is fine and does not need water. You…","Gently offer water often and keep an eye on her","Leave her alone; elders know best","Older people feel thirst less; regular sips protect them.",1]],
+[["Hamza is dizzy, very hot and stops sweating after playing outside. This could be…","A heat emergency — move him to shade, cool him, and seek medical help","Normal tiredness — send him back out after a minute","Hot, dry skin and dizziness can signal heat stroke; act fast."],
+["The power cuts out at the hottest hour. The family…","Moves to the shadiest, airiest spot, sips water, fans each other","Waits in a parked car with the windows up","Shade, airflow and water; never wait in a parked car."]],
+[["Evening comes and it cools a little. What does the family do?","Check on neighbours, refill water, rest and recover","Forget the day and skip water at dinner","Recovery and neighbour checks prevent next-day illness.",1],
+["A neighbour felt unwell in the heat. The helpful step is…","Encourage rest, fluids and medical advice if symptoms continue","Tell them tea alone will fix everything","Fluids and rest help; continuing symptoms need medical care.",1]]],
+[["Before the heat","Shade the home, store water, plan cool spots and light clothing.","Preparation keeps indoor heat manageable."],
+["Heat alert","Shift work to cooler hours; check elders and children often.","Timing and attention prevent emergencies."],
+["Hottest hours","Shade, water, rest. Know heat-stroke signs and seek help fast.","Early cooling saves lives."],
+["After","Refill water, rest, check neighbours, prepare for tomorrow.","Heat waves last days; recovery matters."]]),
+hz("h05_house_fire","House Fire","Get low, get out, stay out — meet and count.","🔥","fire","night",[
+[["What does the family practice on a calm weekend?","Two ways out of every room and the outside meeting point","How to carry furniture out quickly","A practiced escape plan works in the dark and smoke."],
+["Where do smoke alarms belong, and how are they kept working?","Near sleeping areas, tested regularly","In a drawer, to avoid beeping","Alarms wake people early, when escape is easiest."]],
+[["A smoke alarm sounds at night and the hallway smells of smoke. First move?","Wake everyone, feel doors for heat, use the safest exit, get low under smoke","Open every door wide to let smoke out","Smoke rises; low air is cleaner, and hot doors mean fire beyond."],
+["The usual door feels hot to the touch. You…","Do not open it — use the second way out","Open it quickly and run through flames","A hot door warns of fire on the other side; use another exit."]],
+[["Smoke is thick in the hallway. How do you move?","Crawl low under the smoke, close doors behind you","Stand tall and run through the thickest smoke","Cleaner air is near the floor; closed doors slow fire."],
+["Mitho the cat is hiding inside and everyone else is out. You…","Stay out, tell firefighters where Mitho hides","Go back in alone to search","Never re-enter a burning building; tell rescuers instead."]],
+[["Everyone is at the meeting point. What happens next?","Count heads, call emergency services from outside, keep everyone back","Go back in for documents and phones","Head-count and a call from safety protect everyone."],
+["Clothes catch fire on someone outside. The taught response is…","Stop, drop and roll to smother flames","Run to fan the flames out","Rolling smothers fire; running feeds it."]]],
+[["Before","Working smoke alarms, two ways out, a practiced meeting point.","Practice makes escape automatic."],
+["Alarm sounds","Wake everyone, feel doors, choose the safe exit.","Early warning plus a plan saves minutes."],
+["Escaping","Get low under smoke, close doors, never go back inside.","Smoke is the main danger; low and out is safest."],
+["Outside","Meet, count heads, call for help from outside.","Knowing everyone is out guides rescuers."]]),
+hz("h06_landslide","Landslide","Read the slope's warnings — move away early.","⛰️","slide","rain",[
+[["The family home is below a steep slope. Before monsoon they…","Learn the warning signs and agree a route away from the slope","Dig into the slope to make a shortcut","Knowing signs and a safe route enables early movement."],
+["What do they keep ready during heavy rain?","Go-bag by the door and a plan to stay with relatives on safer ground","Extra furniture against the slope-side wall","Readiness to leave beats trying to hold back a slope."]],
+[["After days of rain: new cracks in the ground, a leaning pole, muddy stream. This means…","Possible landslide signs — move away from the slope and alert authorities","The ground is just wet; carry on as normal","Cracks, tilting and muddy water can precede a slide."],
+["An official warning advises leaving the slope area. The family…","Leaves early by the agreed safe route, helping Dadi","Waits to see if anything actually moves","Early movement is the only reliable protection.",1]],
+[["A rumble comes from the slope and small stones roll. You…","Move quickly away from the path of debris, to the side and higher ground","Run downhill along the road in front of the slope","Debris follows the slope's path; move out of that path."],
+["Debris now covers the road ahead. Do you cross it?","No — keep back, warn others, report it and reroute","Climb over quickly before more comes","More debris can follow; covered roads are unsafe."]],
+[["Rain eases and officials say the area is being checked. The family…","Waits for official all-clear before returning near the slope","Returns immediately to check the house alone","Slopes can move again; official checks come first."],
+["A neighbour wants to clear the road by hand. You suggest…","Waiting for authorities with equipment and safety checks","Everyone dig together under the slope","Unstable slopes endanger rescuers too.",1]]],
+[["Before monsoon","Know warning signs; agree a route away from slopes.","Recognition enables early action."],
+["Warning signs","Cracks, leaning trees or poles, muddy streams: move away and alert authorities.","The slope announces itself — listen."],
+["During","Move out of the debris path; never cross debris-covered roads.","Distance is protection."],
+["After","Wait for official all-clear; report hazards; reroute.","Second slides are a real risk."]]),
+hz("h07_smog","Smog","Cleaner air choices, especially for little lungs.","🌫️","smog","smog",[
+[["Winter smog season approaches. The family prepares by…","Checking how to follow air-quality updates and keeping well-fitting masks ready","Planning more outdoor bonfires","Knowing air quality helps plan safer days."],
+["Hamza has mild asthma. His smog kit includes…","His inhaler, kept handy and in date, and a well-fitting mask","Nothing special; smog is just fog","Asthma plus smog needs preparation and medicine at hand."]],
+[["Air quality is reported very poor today and school is deciding on outdoor games. Safer choice?","Move activities indoors and limit outdoor exertion","Play the full match outside as planned","Exertion in smog pulls more pollution deep into lungs."],
+["Sana must go out on an errand. She…","Wears a well-fitting protective mask and keeps the trip short","Goes without a mask to save time","A well-fitting mask reduces exposure; shorter trips help too."]],
+[["At home during the worst smog, windows are…","Kept closed, with indoor air kept as clean as possible","Opened wide all day to 'air out' the smog","Closed windows reduce indoor pollution peaks."],
+["A neighbour is burning waste in the lane, adding smoke. The kind approach?","Politely share why it harms everyone's breathing and suggest alternatives","Add your own waste to the fire","Burning waste worsens the air for the whole street.",1]],
+[["Air improves after rain and wind. The family…","Ventilates the home, checks on Dadi and Hamza, restocks masks","Assumes smog season is over forever","Use clear days to reset the home and supplies."],
+["Hamza coughs more than usual after smog days. Ammi…","Follows his asthma plan and seeks medical advice if it continues","Ignores it; coughs always pass","Breathing changes in asthma deserve prompt attention."]]],
+[["Before smog season","Follow air-quality updates; keep masks and inhalers ready.","Preparation protects sensitive lungs."],
+["Poor air days","Limit outdoor exertion; mask up for necessary trips.","Less exposure, less harm."],
+["At home","Windows closed at peaks; no waste burning.","Indoor air can be protected."],
+["After","Ventilate on clear days; check family health; restock.","Recovery and readiness go together."]]),
+hz("h08_cold_wave","Cold Wave","Warm, dry, ventilated — and check next door.","❄️","cold","snow",[
+[["A cold wave is forecast. The family prepares…","Layers of clothing, blankets, and a safe heating plan with ventilation","Sealing the room completely around a gas heater","Warmth must come with fresh air; sealed rooms plus heaters are dangerous."],
+["What do they check on the heater before winter?","That it works safely and the room has ventilation","That it can run all night in a closed room","Carbon monoxide is colourless and odourless; ventilation saves lives."]],
+[["An official cold-wave warning arrives. The family…","Dresses in layers, keeps dry, and plans to check on neighbours","Sends children out in thin clothes to toughen them","Layers and dryness prevent hypothermia.",1],
+["Power goes out on a freezing night. Heating choice?","Use safe heating with ventilation; never burn fuel in a sealed room","Light a coal stove in the closed bedroom all night","Burning fuel without ventilation can poison the air."]],
+[["Dadi is shivering, confused and very cold. This may be…","Hypothermia — warm her gently, dry clothes, seek medical help","Normal winter tiredness; leave her to sleep it off","Confusion plus cold is an emergency sign."],
+["Children want to play outside in bitter wind. Safer plan?","Short, layered, dry play with warm breaks inside","Hours outside in wet clothes","Wet plus wind strips body heat fast."]],
+[["Morning: the cold eases. The family…","Checks neighbours, especially elders living alone, and shares warmth and food","Stays in and forgets the street","Neighbour checks catch people struggling quietly.",1],
+["A neighbour felt dizzy and headachy near a heater. You advise…","Fresh air immediately and medical help; do not use that heater until checked","Lie down in the same room to rest","Dizziness near heaters can mean carbon monoxide — get out and get help.",1]]],
+[["Before the cold","Layers, blankets, safe ventilated heating.","Warm and ventilated, never sealed."],
+["Cold warning","Dress in layers, stay dry, check neighbours.","Small checks prevent big emergencies."],
+["Bitter cold","Know hypothermia signs; warm gently and seek help.","Confusion plus cold means act now."],
+["After","Neighbour checks, restock, service heaters safely.","Care extends beyond your door."]])
+];
+const FB={
+story:{family:[
+{id:"tariq",name:"Abbu (Tariq)",role:"Driver",emoji:"🧔",desc:"Practical and optimistic — sometimes overconfident.",need:"Learns to act on warnings early."},
+{id:"nasreen",name:"Ammi (Nasreen)",role:"School teacher",emoji:"👩🏽‍🏫",desc:"Organised keeper of the family documents folder.",need:"Teaches the plan to everyone."},
+{id:"dadi",name:"Dadi",role:"Grandmother",emoji:"👵🏽",desc:"Wise, funny, uses a cane and daily medicine.",need:"Mobility help and medicine in the go-bag."},
+{id:"sana",name:"Sana, 16",role:"Alert reader",emoji:"👧🏽",desc:"Tech-savvy; reads official alerts on her phone.",need:"A charged phone and power bank."},
+{id:"hamza",name:"Hamza, 8",role:"Question asker",emoji:"👦🏽",desc:"Curious, with mild asthma.",need:"Inhaler handy; clean-air choices."},
+{id:"zoya",name:"Zoya",role:"Baby",emoji:"👶🏽",desc:"Smallest Rashid, biggest packing list.",need:"Milk, diapers and a warm blanket."},
+{id:"mitho",name:"Mitho",role:"The cat",emoji:"🐱",desc:"Comic relief; hides in the worst place.",need:"A carrier and a plan — never re-enter for pets."},
+{id:"rafiq",name:"Chacha Rafiq",role:"Neighbour",emoji:"👴🏽",desc:"Elderly shopkeeper living alone nearby.",need:"A neighbour check in every hazard."}],
+chapters:FB_HAZARDS.map(h=>({hazard:h.id,title:h.title,intro:h.tagline}))},
+gobag:[
+["water","Drinking water","💧",3,3,10,0,"Essential for everyone, including baby Zoya."],
+["food","Dry food & snacks","🍪",2,2,9,0,"Energy that needs no cooking."],
+["meds","Medicines & inhaler","💊",1,1,10,0,"Dadi's medicine and Hamza's inhaler — life-critical."],
+["docs","Documents folder (waterproof)","🗂️",1,1,9,0,"Copies of important papers, kept dry."],
+["torch","Torch + spare batteries","🔦",1,1,8,0,"Light when power fails."],
+["powerbank","Charged power bank","🔋",1,1,8,0,"Keeps Sana's alert phone alive."],
+["firstaid","First-aid kit","🩹",1,2,8,0,"Bandages and basics for small injuries."],
+["blanket","Warm blanket","🧣",2,3,7,0,"Warmth for Dadi and Zoya."],
+["baby","Baby supplies","🍼",2,2,9,0,"Milk and diapers for Zoya."],
+["clothes","Change of dry clothes","👕",2,3,6,0,"Dry clothes prevent chilling after water."],
+["whistle","Whistle","📣",0,0,6,0,"Signal for help without shouting."],
+["cash","Small cash","💵",0,0,6,0,"For transport and essentials if cards fail."],
+["mask","Well-fitting masks","😷",0,1,6,0,"Smog and dust protection."],
+["radio","Battery radio","📻",1,1,6,0,"Official updates when networks are down."],
+["vase","Heavy decorative vase","🏺",6,5,0,1,"Trap: heavy, fragile, and helps nobody. Leave it."],
+["candle","Loose candles & matches","🕯️",1,1,0,1,"Trap: open flame near bedding and gas is a fire risk. A torch is safer."],
+["tv","Small television","📺",7,6,0,1,"Trap: heavy, needs power, and crowds out essentials."],
+["shoes","Party shoes","👠",2,2,1,1,"Trap: pretty, impractical in mud and water."]].map(a=>({id:a[0],name:a[1],icon:a[2],weight:a[3],space:a[4],importance:a[5],trap:!!a[6],note:a[7]})),
+hunt:[
+["cupboard","Living room","Tall cupboard not fixed to the wall","Fix it to the wall so it cannot topple",2],
+["exit","Hallway","Exit blocked by stored boxes","Clear a wide, always-open escape path",2],
+["wiring","Kitchen","Exposed wiring near water","Get it repaired by a qualified electrician",2],
+["heater","Bedroom","Gas heater with no ventilation","Ensure ventilation; never seal the room",2],
+["meds","Bathroom","Medicines within children's reach","Store up high, locked away from children",1],
+["alarm","Hallway","No smoke alarm near bedrooms","Install and test smoke alarms regularly",2],
+["cylinder","Kitchen","Gas cylinder beside the stove flame","Keep cylinders upright, away from heat, checked for leaks",2],
+["heavy","Bedroom","Heavy items stored above the bed","Move heavy items low so they cannot fall on sleepers",1],
+["cords","Living room","Cords across the walking path","Route cords along walls to prevent trips in the dark",1],
+["waterstore","Store","No stored drinking water","Keep safe stored water, refreshed regularly",1]].map(a=>({id:a[0],name:a[2],room:a[1],hazard:a[2],fix:a[3],points:a[4]})),
+myths:[
+["Doorways are the safest place in an earthquake.","Fact: sturdy cover away from glass protects better.","Doorways in modern homes are not stronger, and doors swing."],
+["Floodwater that looks shallow is safe to walk through.","Fact: never walk through floodwater.","Depth, current, drains and debris are hidden."],
+["Drinking lots of tea alone hydrates you in a heat wave.","Fact: water and oral rehydration are what the body needs.","Tea is not a substitute for water and salts in heat illness."],
+["Opening windows during peak smog freshens indoor air.","Fact: closed windows reduce indoor pollution peaks.","Ventilate when outdoor air improves."],
+["A sealed room keeps heater warmth in safely.","Fact: heaters need ventilation — carbon monoxide kills silently.","Fresh air is part of safe heating."],
+["Running outside during earthquake shaking is safest.","Fact: drop, cover and hold on until shaking stops.","Falling objects injure people who move."],
+["Smog is just harmless fog.","Fact: smog carries harmful particles, especially for asthma.","Limit exertion and mask up on poor-air days."],
+["Going back inside for belongings after a fire escape is fine if quick.","Fact: never re-enter a burning building.","Smoke can incapacitate in moments; tell firefighters instead."]].map((a,i)=>({id:"m"+i,myth:a[0],fact:a[1],why:a[2],hazard:""})),
+alerts:[
+["green","Green — Stay aware","No immediate danger expected. A good day to prepare.","Check your go-bag and family plan."],
+["yellow","Yellow — Be prepared","Hazardous weather is possible. Conditions may worsen.","Charge phones, review routes, watch official updates."],
+["orange","Orange — Act early","Dangerous conditions are likely. Prepare to move.","Pack essentials, help vulnerable neighbours prepare, be ready to leave."],
+["red","Red — Act now","Severe danger is occurring or imminent.","Follow official instructions immediately; move to safety."]].map((a,i)=>({id:"a"+i,hazard:"",level:a[0],title:a[1],message:a[2],action:a[3],choices:[{text:a[3],safe:true,feedback:"Yes — matching your action to the alert level keeps you ahead of the hazard."},{text:"Ignore it; alerts are always exaggerated",safe:false,feedback:"Pause and learn: alerts exist to give you time. Using that time is the safest choice."},{text:"Wait and watch from the most exposed spot",safe:false,feedback:"Pause and learn: watch from safety, and act at the level the alert asks for."}]})),
+glossary:[["Alert level","A colour-coded warning scale: green, yellow, orange, red — each asks for a stronger action."],
+["Evacuation","Moving people from danger to a safer place, ideally early and calmly."],
+["Aftershock","Smaller shaking after a main earthquake; expect several."],
+["ORS","Oral rehydration salts — a drink that replaces water and salts lost in heat or illness."],
+["Heat stroke","A life-threatening overheating: hot skin, confusion, collapse. Cool the person and seek help fast."],
+["Carbon monoxide","A colourless, odourless poisonous gas from burning fuel without ventilation."],
+["AQI","Air Quality Index — a scale describing how polluted the air is."],
+["Embankment","A raised bank, often beside a river, that can offer higher ground."],
+["Go-bag","A packed bag of essentials ready to grab when leaving quickly."],
+["Meeting point","An agreed safe place where family regroups and counts heads."],
+["Drop, Cover, Hold On","Earthquake action: drop down, cover head and neck under sturdy furniture, hold on."],
+["Hypothermia","Dangerously low body temperature; confusion and shivering are warning signs."]].map(a=>({term:a[0],definition:a[1]})),
+achievements:[["first_drill","First Drill","Complete any hazard scenario."],["gobag_pro","Go-Bag Pro","Pack a strong go-bag with no traps."],["hazard_hunter","Hazard Hunter","Fix every home hazard."],["plan_maker","Plan Maker","Create your Family Emergency Card."],["myth_buster","Myth Buster","Finish Myth vs Fact."],["alert_reader","Alert Reader","Finish the Alert Reader."],["kind_neighbour","Kind Neighbour","Complete Neighborhood Hero tasks."],["champion","Tayyar Champion","Reach a Readiness Score of 85+."]].map(a=>({id:a[0],name:a[1],desc:a[2]})),
+sources:[{name:"National and provincial disaster management authorities",what:"Official warnings, evacuation instructions and preparedness guidance."},
+{name:"Pakistan Meteorological Department",what:"Weather forecasts, flood and heat alerts."},
+{name:"Pakistan Red Crescent Society",what:"First aid and community preparedness guidance."},
+{name:"Recognised rescue services",what:"Emergency response and safety instructions."},
+{name:"International guidance (Red Cross / WHO)",what:"Heat, flood, earthquake and health preparedness basics."}]
+};
+FB_HAZARDS.forEach(h=>{h.theme=h.scene;h.emoji=h.icon});
+let DATA={hazards:FB_HAZARDS,story:FB.story,gobag:FB.gobag,hunt:FB.hunt,myths:FB.myths,alerts:FB.alerts,glossary:FB.glossary,achievements:FB.achievements,sources:FB.sources,learn:[]};
+const SCENE_THEME={scene_flood_village:"flood",scene_urban_flood:"urban",scene_earthquake_home:"quake",scene_heat_city:"heat",scene_fire_home:"fire",scene_landslide_road:"slide",scene_smog_city:"smog",scene_cold_home:"cold"};
+const HAZARD_EMOJI={h01_river_flood:"🌊",h02_urban_flood:"🏙️",h03_earthquake:"🏠",h04_heat_wave:"☀️",h05_house_fire:"🔥",h06_landslide:"⛰️",h07_smog:"🌫️",h08_cold_wave:"❄️"};
+const ITEM_EMOJI={water:"💧",ors:"🧂",torch:"🔦",battery:"🔋",radio:"📻",power_bank:"🔋",first_aid:"🩹",medicines:"💊",documents:"🗂️",food:"🍪",blanket:"🧣",baby_supplies:"🍼",spare_clothes:"👕",whistle:"📣",cash:"💵",mask:"😷",masks:"😷"};
+function itemIcon(it){return /\p{Extended_Pictographic}/u.test(it.icon||"")?it.icon:(ITEM_EMOJI[it.icon]||ITEM_EMOJI[it.id]||"📦")}
+const HAZARD_FILES=["h01_river_flood","h02_urban_flood","h03_earthquake","h04_heat_wave","h05_house_fire","h06_landslide","h07_smog","h08_cold_wave"];
+async function loadJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p);return r.json()}
+async function loadData(){
+  try{
+    const hz=await Promise.all(HAZARD_FILES.map(f=>loadJSON("data/hazards/"+f+".json").catch(()=>null)));
+    const good=hz.filter(h=>h&&h.phases&&h.phases.length);
+    if(good.length===8)DATA.hazards=good;
+    const jobs=[["story","data/story.json",null],["gobag","data/gobag_items.json","items"],["hunt","data/hazard_hunt.json","items"],["myths","data/myths.json","myths"],["alerts","data/alerts.json","alerts"],["glossary","data/glossary.json","terms"],["achievements","data/achievements.json","achievements"],["sources","data/sources.json","sources"],["learn","data/learn_cards.json","cards"]];
+    await Promise.all(jobs.map(async([k,p,wrap])=>{try{let v=await loadJSON(p);if(wrap&&v&&!Array.isArray(v))v=v[wrap];if(v&&(Array.isArray(v)?v.length:Object.keys(v).length))DATA[k]=v}catch(e){}}));
+    DATA.sources=DATA.sources.map(x=>({name:x.name,what:x.what||x.covers||x.note||"",url:x.url}));
+    DATA.hazards.forEach(h=>{h.theme=SCENE_THEME[h.scene]||h.scene;h.emoji=HAZARD_EMOJI[h.id]||"🌦️"});
+  }catch(e){/* file:// fallback stays */}
+  renderLanding();
+}
+/* ---------- landing renders ---------- */
+const CHECK_Q=[["Do you have a packed go-bag ready to grab?","A go-bag turns leaving into a calm grab-and-go."],
+["Does your family have an agreed meeting point?","A meeting point makes head-counts fast and calm."],
+["Have you looked up and saved your local emergency numbers?","Save them in phones and on the Family Card — do not guess them."],
+["Is there a plan for elders, babies or anyone needing medicine?","Preparedness includes everyone's specific needs."],
+["Are important documents stored up high in waterproof covers?","Height and waterproofing protect papers from floodwater."]];
+let checkState={i:0,yes:0};
+function renderCheck(){
+  const c=$("#checkCard");if(!c)return;
+  if(checkState.i>=CHECK_Q.length){
+    const pct=checkState.yes*20;
+    c.innerHTML=`<div class="gauge-wrap"><div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="82" fill="none" stroke="#eee4cf" stroke-width="17"/><circle cx="95" cy="95" r="82" fill="none" stroke="#f5a623" stroke-width="17" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="${515-515*pct/100}"/></svg><div class="num"><b>${pct}</b><span>starter score</span></div></div>
+    <div style="flex:1;min-width:min(380px,100%)"><h3>${pct>=80?"A strong start, mashallah.":pct>=40?"A good foundation — let's build on it.":"Every champion starts somewhere."}</h3>
+    <p>Your starter score is <strong>${pct}/100</strong>. Play the drills, pack the go-bag and make your Family Card to grow your full Readiness Score.</p>
+    <button class="btn-warm" onclick="openApp('menu')">▶ Improve my score</button> <button class="btn-ghost" onclick="checkState={i:0,yes:0};renderCheck()">↻ Retake</button></div></div>`;
+    if(!S.check){S.check=pct;addScore("informed",2);save()}
+    return;
+  }
+  const q=CHECK_Q[checkState.i];
+  c.innerHTML=`<p class="chip">Question ${checkState.i+1} of 5</p><p class="quiz-q">${esc(q[0])}</p>
+  <div class="choices"><button class="choice" onclick="answerCheck(true)">✅ Yes, we do</button>
+  <button class="choice" onclick="answerCheck(false)">🌱 Not yet</button></div>
+  <p style="color:#5a6a82;font-weight:700">${esc(q[1])}</p>`;
+}
+function answerCheck(yes){sfx.click();if(yes)checkState.yes++;checkState.i++;renderCheck()}
+const MODULES=[["story","📖 Story Mode","The Rashid Family Year — eight chapters, choices carry over."],
+["gobag","🎒 Go-Bag Challenge","Pack within weight and space limits. Beware the traps!"],
+["hunt","🔍 Home Hazard Hunt","Find and fix the dangers hiding at home."],
+["plan","🪪 Family Plan Builder","Make your printable Family Emergency Card."],
+["myths","🧠 Myth vs Fact","Kind corrections to common safety myths."],
+["alerts","🚦 Alert Reader","Read colour-coded warnings and river gauges."],
+["hero","🤝 Neighborhood Hero","Small helping tasks that save the day."],
+["learn","📚 Learn Library","Before, during and after cards, glossary and sources."]];
+function renderLanding(){
+  renderCheck();renderScore();
+  $("#hazardGrid").innerHTML=DATA.hazards.map((h,i)=>`<button class="hazard-card" onclick="openApp('hazard','${h.id}')" aria-label="Play ${esc(h.title)}">
+    <div class="art" style="background:linear-gradient(135deg,${["#bfe3ee,#6fc1c9","#cfd8dc,#90a4ae","#f0d9b5,#d8b98a","#ffe0b2,#f5a623","#3a2e39,#e8742a","#cfd8c3,#8fae8b","#e0e0d8,#b0a89a","#e3f2fd,#90caf9"][i%8]})"><div class="fallback">${h.emoji||"🌦️"}</div><img src="assets/ui/cards/hazard_${h.id}.png" alt="" onerror="this.remove()"></div>
+    <div class="body"><h3>${h.emoji||""} ${esc(h.title)}</h3><p>${esc(h.tagline||"")}</p>
+    <p style="margin-top:10px"><span class="chip ${S.done[h.id]?"done":""}">${S.done[h.id]?"✓ Completed":"▶ Quick Drill"}</span></p></div></button>`).join("");
+  const fam=(DATA.story&&DATA.story.family)||FB.story.family;
+  $("#familyGrid").innerHTML=fam.map(f=>`<div class="card family-card"><div class="face">${f.emoji||"🙂"}</div><h3>${esc(f.name)}</h3><p><span class="chip">${esc(f.role||"")}</span></p><p>${esc(f.desc||"")}</p><p class="hand">${esc(f.need||"")}</p></div>`).join("");
+  $("#moduleGrid").innerHTML=MODULES.map(m=>`<div class="card"><h3>${m[1]}</h3><p>${m[2]}</p><button class="btn btn-small" onclick="openApp('${m[0]}')">Open</button></div>`).join("");
+}
+function renderScore(){
+  const t=totalScore(),arc=$("#ringArc");
+  if(arc){arc.style.strokeDashoffset=515-515*t/100;$("#ringNum").textContent=t;$("#ringRating").textContent=rating(t)}
+  const rows=$("#scoreRows");
+  if(rows)rows.innerHTML=Object.keys(CAPS).map(k=>`<div class="score-row"><span>${LABELS[k]}</span><div class="meter"><i style="width:${clamp((S.score[k]||0)/CAPS[k]*100,0,100)}%"></i></div><span>${Math.round(S.score[k]||0)}/${CAPS[k]}</span></div>`).join("");
+  const ach=$("#achievements");
+  if(ach)ach.innerHTML="<strong>Achievements:</strong> "+DATA.achievements.map(a=>`<span class="chip ${S.ach[a.id]?"done":""}" title="${esc(a.desc)}" style="margin:3px">${S.ach[a.id]?"🏅":"🔒"} ${esc(a.name)}</span>`).join("");
+  const as=$("#appScore");if(as)as.textContent=`Readiness ${t}/100 · ${rating(t)}`;
+  if(t>=85)unlock("champion","Tayyar Champion");
+}
+/* ---------- Cinematic 3D motion-graphic engine (Three.js r128) + Lite 2.5D fallback ----------
+   Stylized real-time diorama: ACES tone mapping, soft shadows, gradient sky dome,
+   procedural detailed sets, articulated characters, particle weather, camera rails,
+   GLB kit dressing with primitive fallback. Not an offline Blender render. */
+const SCENES=[];
+const GEO_CACHE={},MAT_CACHE={};
+function mat(c,r,e){const k=c+"|"+(r==null?.85:r)+"|"+(e||0);if(!MAT_CACHE[k])MAT_CACHE[k]=new THREE.MeshStandardMaterial({color:c,roughness:r==null?.85:r,metalness:.03,emissive:e||0x000000,emissiveIntensity:e?.65:0});return MAT_CACHE[k]}
+function geoBox(w,h,d){const k="b"+w+","+h+","+d;return GEO_CACHE[k]||(GEO_CACHE[k]=new THREE.BoxGeometry(w,h,d))}
+function box(w,h,d,c,x,y,z,parent,r){const m=new THREE.Mesh(geoBox(w,h,d),mat(c,r));m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+function cyl(rt,rb,h,c,x,y,z,parent,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||10),mat(c));m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+function sph(r,c,x,y,z,parent,sx,sy,sz){const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,11),mat(c,.92));m.position.set(x||0,y||0,z||0);m.scale.set(sx||1,sy||1,sz||1);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+function cone(r,h,c,x,y,z,parent,seg){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,seg||10),mat(c,.95));m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+let sceneRoot=null;
+function softTexture(inner,outer){const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,inner);g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t}
+let TEX_SOFT=null,TEX_FLAME=null;
+function flameTexture(){const c=document.createElement("canvas");c.width=128;c.height=192;const x=c.getContext("2d");
+  const drop=(cx,cy,w,h,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(cx,cy-h);x.bezierCurveTo(cx+w,cy-h*.35,cx+w*.75,cy+h*.25,cx,cy+h*.42);x.bezierCurveTo(cx-w*.75,cy+h*.25,cx-w,cy-h*.35,cx,cy-h);x.fill()};
+  drop(64,120,46,105,"rgba(255,110,25,.92)");drop(64,132,30,76,"rgba(255,170,45,.95)");drop(64,146,16,46,"rgba(255,230,150,.98)");
+  return new THREE.CanvasTexture(c)}
+/* ---- articulated character ---- */
+function limb(r1,r2,len,c){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,9),mat(c,.9));m.position.y=-len/2;m.castShadow=true;g.add(m);return g}
+function makePerson(cfg){
+  const g=new THREE.Group();const skin=cfg.skin||0xc68863;
+  const hips=new THREE.Group();hips.position.y=.92;g.add(hips);
+  const torso=new THREE.Group();hips.add(torso);
+  const chest=new THREE.Mesh(new THREE.CylinderGeometry(.20,.26,.66,12),mat(cfg.shirt,.92));chest.position.y=.34;chest.scale.z=.78;chest.castShadow=true;torso.add(chest);
+  if(cfg.skirt){const sk=new THREE.Mesh(new THREE.CylinderGeometry(.24,.42,.78,12,1,true),mat(cfg.pants,.95));sk.position.y=-.28;sk.castShadow=true;hips.add(sk)}
+  if(cfg.shawl){const sh=new THREE.Mesh(new THREE.CylinderGeometry(.30,.40,.62,12,1,true),mat(cfg.shawl,.98));sh.position.y=.30;sh.castShadow=true;torso.add(sh)}
+  const headG=new THREE.Group();headG.position.y=.82;torso.add(headG);
+  const head=sph(.205,skin,0,.14,0,headG,.92,1.05,.96);
+  [-1,1].forEach(s=>{const eye=sph(.022,0x241a12,.075*s,.17,.185,headG);eye.castShadow=false});
+  sph(.035,skin,0,.10,.20,headG,.7,1,.7).castShadow=false;
+  if(cfg.hair!=="none"){const hair=new THREE.Mesh(new THREE.SphereGeometry(.215,14,10,0,Math.PI*2,0,Math.PI*.58),mat(cfg.hairColor||0x2b2118,.98));hair.position.set(0,.17,-.015);hair.castShadow=true;headG.add(hair)}
+  if(cfg.bun)sph(.10,cfg.hairColor||0xd8d8d8,0,.34,-.14,headG);
+  if(cfg.braid){for(let i=0;i<4;i++)sph(.055,0x2b2118,.16,.05-i*.14,-.16,headG)}
+  if(cfg.cap){const cap=cyl(.22,.23,.10,cfg.cap,0,.33,0,headG,12);box(.24,.035,.20,cfg.cap,0,.29,.24,headG)}
+  if(cfg.beard){const b=new THREE.Mesh(new THREE.SphereGeometry(.17,12,9,0,Math.PI*2,Math.PI*.45,Math.PI*.55),mat(0x3a2c20,.98));b.position.set(0,.10,.03);headG.add(b)}
+  if(cfg.scarf){const sc=new THREE.Mesh(new THREE.CylinderGeometry(.24,.34,.55,12,1,true),mat(cfg.scarf,.98));sc.position.set(0,.02,-.04);headG.add(sc)}
+  const arms=[],legs=[];
+  [-1,1].forEach(s=>{
+    const sh=new THREE.Group();sh.position.set(.27*s,.60,0);torso.add(sh);
+    const up=limb(.065,.055,.34,cfg.shirt);sh.add(up);
+    const el=new THREE.Group();el.position.y=-.34;up.add(el);
+    const fo=limb(.05,.042,.30,skin);el.add(fo);sph(.055,skin,0,-.33,0,fo);
+    arms.push({sh,el});
+    const hip=new THREE.Group();hip.position.set(.11*s,-.02,0);hips.add(hip);
+    const th=limb(.085,.065,.44,cfg.pants);hip.add(th);
+    const kn=new THREE.Group();kn.position.y=-.44;th.add(kn);
+    const sn=limb(.06,.045,.42,cfg.skirt?skin:cfg.pants);kn.add(sn);
+    box(.10,.06,.24,0x4a3626,0,-.44,.05,sn);
+    legs.push({hip,kn});
+  });
+  if(cfg.cane){const cane=cyl(.02,.02,.95,0x7a5c3e,.06,-.55,.10,arms[1].el,7);cane.rotation.x=.12}
+  if(cfg.bag){box(.42,.55,.22,0xe8742a,0,.34,-.30,torso);box(.34,.16,.06,0xf5a623,0,.55,-.42,torso)}
+  if(cfg.baby){const b=new THREE.Group();b.position.set(-.10,.28,.34);torso.add(b);
+    const wrap=sph(.20,0xf6d9e8,0,0,0,b,1.15,.8,.8);sph(.11,0xd9a077,.16,.10,.05,b);sph(.07,0x2b2118,.16,.17,.02,b)}
+  g.scale.setScalar(cfg.scale||1);
+  g.userData={hips,torso,headG,arms,legs,phase:Math.random()*6,walkPhase:Math.random()*6,walkAmt:0,crouch:0,cfg};
+  return g;
+}
+const FAMILY_CFG=[
+ {shirt:0x2f6fb3,pants:0x33404f,scale:1.02,cap:0x1d4e79,beard:true,bag:true},
+ {shirt:0x9b4d8f,pants:0x6e3a63,scale:.96,skirt:true,scarf:0xf2c9dd,baby:true},
+ {shirt:0x8fae8b,pants:0x7a6a52,scale:.88,skirt:true,shawl:0xe8dcc4,bun:true,hairColor:0xd8d8d8,cane:true},
+ {shirt:0xe8742a,pants:0x2f4a6b,scale:.84,braid:true,bag:true},
+ {shirt:0xf5a623,pants:0x2e9e6b,scale:.62}];
+function makeCat(){const g=new THREE.Group();
+  sph(.24,0xe8a33d,0,.30,0,g,1.3,.82,.82);sph(.17,0xe8a33d,.32,.48,0,g);
+  [-1,1].forEach(s=>{cone(.06,.14,0xe8a33d,.28,.64,.09*s,g,6);
+    cyl(.035,.03,.30,0xd98f2e,.20,.15,.11*s,g,7);cyl(.035,.03,.30,0xd98f2e,-.22,.15,.11*s,g,7)});
+  const tail=new THREE.Group();tail.position.set(-.30,.38,0);g.add(tail);
+  const tm=cyl(.03,.02,.5,0xe8a33d,-.18,.12,0,tail,7);tm.rotation.z=1.1;g.userData.tail=tail;return g}
+/* ---- set dressing builders ---- */
+function windowGlow(parent,x,y,z,w,h,c){const m=box(w||.62,h||.72,.06,c||0xffc872,x,y,z,parent);m.material=new THREE.MeshStandardMaterial({color:c||0xffc872,emissive:0xff9d3c,emissiveIntensity:.85,roughness:.4});box((w||.62)+.1,.07,.09,0x6d4c2f,x,y+(h||.72)/2,z,parent);box(.05,h||.72,.08,0x6d4c2f,x,y,z+.01,parent);return m}
+function makeHouse(x,z,w,d,h,wall,roofC,parent,opts){
+  opts=opts||{};const g=new THREE.Group();g.position.set(x,opts.y||0,z);if(opts.ry)g.rotation.y=opts.ry;parent.add(g);
+  box(w,h,d,wall,0,h/2,0,g,1);
+  box(w+.24,.22,d+.24,roofC,0,h+.11,0,g,1); /* flat roof slab */
+  [[0,d/2+.06,w+.24,.12],[0,-d/2-.06,w+.24,.12]].forEach(p=>box(p[2],.42,p[3],wall,p[0],h+.32,p[1],g,1));
+  [[w/2+.06,0],[-w/2-.06,0]].forEach(p=>box(.12,.42,d+.24,wall,p[0],h+.32,p[1],g,1));
+  box(.78,1.5,.09,opts.door||0x2e7d74,-w/4,.75,d/2+.04,g);
+  sph(.045,0xf5a623,-w/4+.28,.78,d/2+.10,g).castShadow=false;
+  windowGlow(g,w/4,h*.60,d/2+.04);if(w>4.4)windowGlow(g,-w/2+.75,h*.62,d/2+.04,.55,.65);
+  if(opts.tank){cyl(.42,.42,.8,0x2b2b2b,w/4,h+.62,-d/5,g,12)}
+  if(opts.stairs){for(let i=0;i<6;i++)box(1.0,.16,.42,0xcbb894,w/2+.55,.12+i*.34,d/2-.3-i*.42,g)}
+  if(opts.courtyard){box(w+.9,.75,.16,wall,0,.37,d/2+1.1,g,1);box(.16,.75,2.2,wall,-(w/2+.45),.37,d/2,g,1);box(.16,.75,2.2,wall,w/2+.45,.37,d/2,g,1)}
+  if(opts.wash){const y=h-.25;const pts=[new THREE.Vector3(-w/2,y,d/2+.5),new THREE.Vector3(0,y-.22,d/2+.62),new THREE.Vector3(w/2,y,d/2+.5)];
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.CatmullRomCurve3(pts).getPoints(16)),new THREE.LineBasicMaterial({color:0x55483a}));g.add(line);
+    [0xe8742a,0xfbf7ee,0x2f6fb3,0xf5a623].forEach((c,i)=>box(.55,.72,.03,c,-w/3+i*(w/4.4),y-.55,d/2+.58,g))}
+  if(opts.awning){const a=box(w*.8,.07,1.15,opts.awning,0,2.05,d/2+.62,g);a.rotation.x=.32}
+  if(opts.sign)box(w*.72,.62,.08,0xfbf7ee,0,h-.45,d/2+.10,g);
+  return g;
+}
+function makeTree(x,z,s,parent,kind,y){
+  const g=new THREE.Group();g.position.set(x,y||0,z);g.scale.setScalar(s||1);parent.add(g);
+  if(kind==="palm"){let px=0;for(let i=0;i<5;i++){const seg=cyl(.11-i*.012,.13-i*.012,.85,0x8a6f4e,px,.42+i*.8,0,g,8);seg.rotation.z=-.10;px+=.085}
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const f=box(1.7,.05,.34,0x4e8a4e,px+Math.cos(a)*.8,4.35,Math.sin(a)*.8,g);f.rotation.y=-a;f.rotation.z=-.42}}
+  else if(kind==="pine"){cyl(.13,.19,1.5,0x5d4630,0,.75,0,g,8);
+    cone(1.15,2.0,0x3e6b4a,0,2.1,0,g,9);cone(.88,1.7,0x477a54,0,3.1,0,g,9);cone(.58,1.4,0x52875e,0,4.0,0,g,9)}
+  else{cyl(.13,.20,1.55,0x6d4c2f,0,.78,0,g,8);
+    const branch=cyl(.05,.08,1.15,0x6d4c2f,.42,1.75,0,g,7);branch.rotation.z=-.8;
+    const cols=[0x5d8a5a,0x6d9a62,0x4e7d4e,0x7fae6b];
+    [[0,2.45,0,1.05],[.68,2.0,.22,.72],[-.62,2.12,-.18,.78],[.15,3.05,-.3,.7],[-.2,2.0,.5,.6]].forEach((p,i)=>sph(p[3],cols[i%4],p[0],p[1],p[2],g,1,.86,1))}
+  return g;
+}
+function makePole(x,z,parent,y){const g=new THREE.Group();g.position.set(x,y||0,z);parent.add(g);
+  cyl(.07,.09,5.6,0x5a4a3a,0,2.8,0,g,8);box(1.7,.11,.11,0x5a4a3a,0,5.25,0,g);box(1.3,.11,.11,0x5a4a3a,0,4.75,0,g);
+  cyl(.16,.16,.5,0x7a7f8a,.45,4.35,0,g,10);return g}
+function cable(parent,a,b,sag){const mid=a.clone().add(b).multiplyScalar(.5);mid.y-=sag||.55;
+  const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(20)),new THREE.LineBasicMaterial({color:0x2b2b2b,transparent:true,opacity:.75}));parent.add(line);return line}
+function makeVehicle(kind,x,z,parent,ry,y){const g=new THREE.Group();g.position.set(x,y||0,z);g.rotation.y=ry||0;parent.add(g);
+  const wheel=(wx,wz,r)=>{const w=cyl(r,r,.14,0x22262c,wx,r,wz,g,14);w.rotation.x=Math.PI/2;const hub=cyl(r*.45,r*.45,.16,0xb8bcc2,wx,r,wz,g,10);hub.rotation.x=Math.PI/2};
+  if(kind==="rickshaw"){box(1.25,.75,2.0,0x2e9e6b,0,.72,0,g);const cab=box(1.2,.85,1.15,0x22262c,0,1.45,-.32,g);
+    box(1.05,.62,.06,0xbfe3ef,0,1.5,.28,g);box(1.3,.09,1.35,0x1f7a52,0,1.94,-.3,g);
+    wheel(0,.95,.30);wheel(-.62,-.72,.32);wheel(.62,-.72,.32);box(.9,.3,.08,0xf5a623,0,.62,1.03,g)}
+  else if(kind==="bike"){box(.22,.3,1.15,0xc0392b,0,.62,0,g);box(.34,.12,.55,0x22262c,0,.86,-.18,g);
+    wheel(0,.62,.34);wheel(0,-.62,.34);const bar=cyl(.03,.03,.55,0x888888,0,1.02,.5,g,7);bar.rotation.z=Math.PI/2}
+  else{box(1.7,.62,3.6,0xe8e2d4,0,.62,0,g);box(1.5,.58,1.9,0x9fc6d8,0,1.18,-.15,g);box(1.56,.1,2.0,0xd8d0bc,0,1.5,-.15,g);
+    wheel(-.78,1.25,.36);wheel(.78,1.25,.36);wheel(-.78,-1.25,.36);wheel(.78,-1.25,.36);
+    box(1.5,.22,.07,0xffc872,0,.66,1.82,g)}
+  return g}
+const SKY_STOPS={
+  dawn:{top:0x4f9fd8,mid:0xf2b879,bot:0xffd9a0,sun:0xffb45e,sunI:1.35,hemi:.75,fog:0xf2d9b8},
+  noon:{top:0x6db9e8,mid:0xcfe8f3,bot:0xfbf7ee,sun:0xfff3d0,sunI:1.6,hemi:.95,fog:0xd8ecf3},
+  dusk:{top:0x5d6fa8,mid:0xe88a5a,bot:0xffc98b,sun:0xff8a4d,sunI:1.05,hemi:.6,fog:0xe8b48f},
+  storm:{top:0x3d526e,mid:0x6f8aa3,bot:0xa9bcc4,sun:0xc9d4dd,sunI:.55,hemi:.55,fog:0x9fb0ba},
+  smog:{top:0xb8a888,mid:0xd8c8a8,bot:0xe8dcc0,sun:0xf2d9a0,sunI:.7,hemi:.65,fog:0xd8c8a8},
+  snow:{top:0xa8c4de,mid:0xdceaf4,bot:0xf4f8fb,sun:0xffe8c9,sunI:1.0,hemi:.85,fog:0xe2edf4},
+  night:{top:0x1d2a44,mid:0x3a4a6b,bot:0x6b5a6e,sun:0x9fb6dd,sunI:.35,hemi:.4,fog:0x3a4258}};
+class TayyarScene{
+  constructor(canvas,theme){
+    this.canvas=canvas;this.theme=theme||"flood";this.t=Math.random()*10;this.paused=false;this.trauma=0;this.mouseX=0;
+    this.params={water:.12,rain:0,snow:0,fog:0,smoke:0,heat:0,dark:0,familyX:-3,walk:0,shakeAmp:1,turn:-1};
+    this.targets=Object.assign({},this.params);
+    this.quality=1;this.frameAcc=0;this.frameN=0;this.rail=null;this.camDist=25;this.camDistT=25;this.orbitA=0;
+    this.lite=S.lite||typeof THREE==="undefined";
+    if(!this.lite){try{this.initGL()}catch(e){this.lite=true}}
+    if(this.lite)this.initLite();
+    SCENES.push(this);
+  }
+  initGL(){
+    const r=new THREE.WebGLRenderer({canvas:this.canvas,antialias:true,powerPreference:"high-performance"});
+    r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+    r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.88;
+    this.renderer=r;
+    this.camera=new THREE.PerspectiveCamera(44,16/9,.1,320);
+    this.camera.position.set(0,8,25);
+    this.setupScene();
+    this.canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();this.lite=true;this.initLite()});
+    /* cinematic grade overlay (vignette + grain + heat shimmer tint) */
+    const parent=this.canvas.parentElement;
+    if(parent&&!parent.querySelector(".cine-grade")){
+      const g=document.createElement("div");g.className="cine-grade";g.setAttribute("aria-hidden","true");
+      parent.insertBefore(g,this.canvas.nextSibling);this.gradeEl=g;
+    }else if(parent)this.gradeEl=parent.querySelector(".cine-grade");
+  }
+  setupScene(){
+    const sc=new THREE.Scene();this.scene=sc;sceneRoot=sc;
+    sc.fog=new THREE.FogExp2(0xf2d9b8,0.0035);
+    /* gradient sky dome */
+    this.skyUni={top:{value:new THREE.Color(0x8fc3e8)},mid:{value:new THREE.Color(0xf6c98b)},bot:{value:new THREE.Color(0xffe3b3)}};
+    const sky=new THREE.Mesh(new THREE.SphereGeometry(150,24,14),new THREE.ShaderMaterial({
+      uniforms:this.skyUni,side:THREE.BackSide,depthWrite:false,fog:false,
+      vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+      fragmentShader:"uniform vec3 top;uniform vec3 mid;uniform vec3 bot;varying vec3 vP;void main(){float h=normalize(vP).y;vec3 c=h>0.12?mix(mid,top,smoothstep(0.04,0.36,h)):mix(bot,mid,smoothstep(-0.08,0.12,h));gl_FragColor=vec4(c,1.0);}"}));
+    sc.add(sky);this.sky=sky;
+    this.hemi=new THREE.HemisphereLight(0xfff2d8,0x8fae8b,.78);sc.add(this.hemi);
+    const sun=new THREE.DirectionalLight(0xffb45e,1.35);sun.position.set(-20,24,14);sun.castShadow=true;
+    sun.shadow.mapSize.set(2048,2048);
+    Object.assign(sun.shadow.camera,{left:-30,right:30,top:24,bottom:-16,near:2,far:80});
+    sun.shadow.bias=-0.0006;sun.shadow.radius=3;sc.add(sun);sc.add(sun.target);this.sun=sun;
+    const fill=new THREE.DirectionalLight(0xbfe0f2,.28);fill.position.set(18,12,20);sc.add(fill);
+    this.glow=new THREE.PointLight(0xffc872,.85,22,1.6);this.glow.position.set(-6,3.2,4);sc.add(this.glow);
+    this.build();
+    this.startRail(this.theme==="flood"?11:7);
+  }
+  setTheme(theme){if(this.theme===theme&&this.scene)return;this.theme=theme;
+    if(!this.lite)this.setupScene()}
+  phasePush(){if(this.lite||REDUCED||S.calm)return;this.camDistT=21;setTimeout(()=>{this.camDistT=25},2600)}
+  startRail(dur){
+    if(REDUCED||S.calm){this.rail=null;return}
+    const th=this.theme;
+    const pts=th==="quake"||th==="fire"
+      ?[[-13,5.5,17],[-6,4.2,13],[2,3.6,11.5],[7,4.6,14]]
+      :[[-19,11,30],[-11,7.5,24],[0,6.2,21.5],[9,7.8,24.5],[15,10,29]];
+    const looks=[[0,2.2,-2],[0,2.0,-1],[1,1.8,0],[2,2.2,-1]];
+    this.rail={t:0,dur:dur||8,
+      curve:new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]))),
+      look:new THREE.CatmullRomCurve3(looks.map(p=>new THREE.Vector3(p[0],p[1],p[2])))};
+  }
+  /* ---------- world builders ---------- */
+  build(){
+    const sc=this.scene,th=this.theme;sceneRoot=sc;
+    this.anim={boats:[],fans:[],steam:[],shafts:[],books:[],rocks:[],flames:[],embers:null,smoke:[],splash:[],dust:null};
+    this.familyBaseY=2.62;
+    if(th==="quake"||th==="fire")this.buildInterior();
+    else if(th==="urban"||th==="heat"||th==="smog")this.buildCity();
+    else if(th==="slide")this.buildMountain();
+    else this.buildVillage();
+    this.buildCommon();
+    this.buildFamily();
+    this.buildWeather();
+    this.loadGLBDressing();
+    this.resize();
+  }
+  groundPlane(w,d,c,x,z,y){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(c,1));m.rotation.x=-Math.PI/2;m.position.set(x||0,y||0,z||0);m.receiveShadow=true;this.scene.add(m);return m}
+  buildVillage(){
+    const sc=this.scene,th=this.theme,snow=th==="cold";
+    this.groundPlane(130,80,snow?0xe8f0f6:0x639253,0,-6);
+    /* field patches */
+    const fieldCols=snow?[0xdce8f0,0xe4eef4,0xd2e2ec]:[0x5f9e46,0xd9ae2e,0x7fae5e,0xa9824e,0x6da653];
+    for(let i=0;i<14;i++){const fx=-34+(i%7)*11,fz=-19+Math.floor(i/7)*7;
+      const f=this.groundPlane(10.4,6.4,fieldCols[i%fieldCols.length],fx,fz,.015);
+      for(let rI=0;rI<4;rI++)box(10.4,.05,.16,0x000000,0,0,0,null).visible=false}
+    /* river basin + animated water */
+    const basin=box(130,1.1,17,snow?0xc9d9e6:0x8a7a5e,0,-.55,15.5,sc,1);
+    this.makeWater(130,16,0,15.5);
+    /* embankment: sloped grass bank + path + shelter school on high ground */
+    const bank=new THREE.Mesh(new THREE.BoxGeometry(58,3.4,7.5),mat(snow?0xe2ecf4:0x5f9a4a,1));
+    bank.position.set(0,1.15,5.2);bank.rotation.x=.34;bank.castShadow=true;bank.receiveShadow=true;sc.add(bank);
+    box(58,2.7,13,snow?0xe8f0f6:0x5f9a4a,0,1.32,-3.5,sc,1);
+    const path=box(46,.08,2.0,0xd9c49c,0,2.70,.6,sc,1);path.receiveShadow=true;
+    for(let i=0;i<16;i++)box(.12,.5,.12,0x7a5c3e,-22+i*3,2.95,1.85,sc);
+    const rail=cyl(.035,.035,46,0x8a6f4e,0,3.18,1.85,sc,7);rail.rotation.z=Math.PI/2;
+    /* school shelter */
+    const school=makeHouse(11.5,-6.5,8.5,5,3.7,0xfbf7ee,0x2f6fb3,sc,{y:2.66,sign:true,awning:0x2f6fb3});
+    box(8.9,.14,1.7,0x2f6fb3,11.5,5.35,-3.6,sc);
+    [-3.6,-1.2,1.2,3.6].forEach(dx=>cyl(.07,.07,2.55,0xfbf7ee,11.5+dx,3.95,-3.0,sc,8));
+    const pole=cyl(.04,.05,4.6,0x8a8f96,16.6,4.95,-6,sc,8);
+    const flag=box(1.25,.78,.03,0x8fae8b,17.25,6.9,-6,sc);this.anim.flag=flag;
+    /* village houses */
+    makeHouse(-13.5,-2.5,4.8,4.2,3.0,0xe6c9a0,0xb56545,sc,{courtyard:true,wash:true,tank:true,door:0x2e7d74});
+    makeHouse(-7.8,-5.5,4.2,3.8,2.8,0xf3e2c2,0x8a6f4e,sc,{wash:true,door:0x8a4a3a});
+    makeHouse(-2.5,-7.5,4.6,4,3.2,0xf6ead2,0xa8573f,sc,{y:2.66,stairs:true,tank:true});
+    makeHouse(3.5,-6,4.0,3.6,2.7,0xeaddc2,0x7a9a82,sc,{y:2.66,courtyard:true});
+    makeHouse(-19,-6,4.4,4,2.9,0xdfc49c,0x9a6a4a,sc,{awning:0xe8742a,sign:true});
+    makeHouse(19.5,-3,4.6,4.2,3.1,0xf0e0c4,0xb56545,sc,{y:2.66,wash:true,tank:true});
+    /* generic mosque silhouette, distant */
+    const mq=new THREE.Group();mq.position.set(-26,0,-17);sc.add(mq);
+    box(5,3.4,4.4,0xfbf7ee,0,1.7,0,mq,1);sph(1.55,0x7a9a82,0,3.9,0,mq,1,.95,1);
+    cyl(.32,.42,6.4,0xfbf7ee,3.1,3.2,0,mq,10);cone(.5,1.3,0x7a9a82,3.1,7.0,0,mq,10);
+    /* bridge + boats */
+    const bridge=new THREE.Group();bridge.position.set(15,0,15.5);sc.add(bridge);
+    const deck=box(3.2,.35,17,0xcbb894,0,1.55,0,bridge,1);
+    [-1.45,1.45].forEach(dx=>{box(.12,.12,17,0x8a6f4e,dx,2.35,0,bridge);
+      for(let i=0;i<7;i++)box(.1,.85,.1,0x8a6f4e,dx,1.95,-7.5+i*2.5,bridge)});
+    [-5,0,5].forEach(dz=>box(2.6,1.6,.7,0xb8a888,0,.75,dz,bridge,1));
+    [[-9,17.5,.4],[6,13.8,-.3]].forEach((p,i)=>{
+      const boat=new THREE.Group();boat.position.set(p[0],.22,p[1]);boat.rotation.y=p[2];sc.add(boat);
+      const hull=box(2.9,.5,.95,0x8a5a3a,0,.25,0,boat);hull.scale.z=1;
+      cone(.48,1.0,0x8a5a3a,1.85,.28,0,boat,4).rotation.z=-Math.PI/2;
+      box(2.5,.1,.75,0xa8764e,0,.52,0,boat);cyl(.035,.035,1.7,0x6d4c2f,-.3,.9,0,boat,7).rotation.z=.7;
+      this.anim.boats.push({g:boat,ph:i*2.1,baseY:.22})});
+    /* trees, fences, haystack, cart, hand pump, charpai */
+    [[-17,1.5,1.25],[-10.5,3.4,.95],[13.5,2.6,1.15],[19,.5,1.3],[6.5,4.6,.85],[-4,-11,1.1],[22,-8,1.2],[-23,-3,1.05]].forEach((p,i)=>makeTree(p[0],p[1],p[2],sc,i%4===3?"palm":"neem",p[1]<2&&p[0]>-8?2.66:0));
+    cone(1.15,1.9,0xe3c34e,-16.5,3.6,-8.5,sc,11);cyl(.05,.05,1.1,0x8a6f4e,-16.5,5.0,-8.5,sc,7);
+    const cart=new THREE.Group();cart.position.set(-9.5,2.66,2.2);cart.rotation.y=.5;sc.add(cart);
+    box(1.9,.16,1.25,0xa8764e,0,.78,0,cart);[-1,1].forEach(s=>{const w=cyl(.48,.48,.1,0x6d4c2f,.0,.48,.68*s,cart,14);w.rotation.x=Math.PI/2});
+    box(1.5,.55,.9,0xe3c34e,0,1.15,0,cart);
+    const pump=new THREE.Group();pump.position.set(-5.6,2.66,1.9);sc.add(pump);
+    cyl(.09,.11,.95,0x2e7d74,0,.48,0,pump,9);const sp=cyl(.045,.045,.55,0x2e7d74,.28,.82,0,pump,8);sp.rotation.z=1.15;
+    const hd=cyl(.03,.03,.85,0x555b66,-.42,.95,0,pump,7);hd.rotation.z=-.6;
+    const ch=new THREE.Group();ch.position.set(-12.8,2.66,1.6);ch.rotation.y=-.4;sc.add(ch);
+    box(1.9,.09,.95,0xc94f6d,0,.48,0,ch);[[-.85,-.4],[.85,-.4],[-.85,.4],[.85,.4]].forEach(p=>box(.09,.48,.09,0x6d4c2f,p[0],.24,p[1],ch));
+    if(snow){this.familyBaseY=2.66;
+      const heater=new THREE.Group();heater.position.set(1.5,2.66,2.6);sc.add(heater);
+      box(.95,1.15,.75,0x8a4a3a,0,.58,0,heater);windowGlow(heater,0,.62,.40,.55,.6,0xff9d3c);
+      cyl(.09,.09,1.5,0x6b7280,0,1.85,0,heater,9);
+      this.heaterGlow=new THREE.PointLight(0xff9d3c,1.15,11,1.7);this.heaterGlow.position.set(1.5,3.6,3.4);sc.add(this.heaterGlow);
+      box(2.6,.5,1.4,0x9a4a5e,-3.5,2.92,2.4,sc);box(2.3,.34,1.15,0xc94f6d,-3.5,3.3,2.4,sc)}
+  }
+  buildCity(){
+    const sc=this.scene,th=this.theme;this.familyBaseY=.02;
+    this.groundPlane(130,80,th==="smog"?0xb5ad9c:0xbdb5a8,0,-6);
+    /* street with markings + drains */
+    const street=box(72,.07,11,0x5d6068,0,.035,6.5,sc,1);street.receiveShadow=true;
+    for(let i=0;i<11;i++)box(2.6,.03,.28,0xfbf7ee,-30+i*6,.09,6.5,sc);
+    box(72,.16,1.1,0x9a958a,0,.08,12.4,sc,1);box(72,.16,1.1,0x9a958a,0,.08,.6,sc,1);
+    for(let i=0;i<9;i++){const grate=box(1.1,.05,.7,0x3a3f47,-28+i*7,.10,11.6,sc);grate.castShadow=false}
+    this.makeWater(72,10.6,0,6.5);this.water.position.y=-.35;
+    /* underpass dip at right */
+    const up=new THREE.Group();up.position.set(17,0,6.5);sc.add(up);
+    box(7,.5,12.5,0x8a8f96,0,3.6,0,up,1);box(7,3.4,.7,0x9a958a,0,1.7,-6,up,1);box(7,3.4,.7,0x9a958a,0,1.7,6,up,1);
+    box(7.4,.55,.5,0xf5a623,0,3.95,0,up);
+    /* buildings with balconies, AC, signboards */
+    const bCols=[0xe4d8c8,0xd9d2c4,0xefe6d2,0xdcc7ae,0xe8dcc4,0xd2c8b8];
+    for(let i=0;i<6;i++){const bx=-26+i*10.4,bh=6.5+(i%3)*2.2;
+      const b=makeHouse(bx,-6.5,8.6,6,bh,bCols[i],0x7a7f8a,sc,{sign:i%2===0,awning:i%2?[0x2e7d74,0xe8742a,0x2f6fb3][i%3]:null,tank:true});
+      for(let f=0;f<Math.floor(bh/2.4);f++){box(7.6,.14,1.0,0xcbb894,bx,2.5+f*2.4,-2.9,sc);
+        box(7.6,.5,.07,0x8a8f96,bx,2.95+f*2.4,-2.45,sc);
+        windowGlow(sc,bx-2.4,3.35+f*2.4,-3.44,.8,.95);windowGlow(sc,bx+2.2,3.35+f*2.4,-3.44,.8,.95);
+        box(.85,.62,.42,0xd8dde2,bx+3.4,2.95+f*2.4,-3.2,sc)}}
+    /* poles + catenary cables */
+    const poleTops=[];
+    for(let i=0;i<7;i++){const px=-27+i*9;makePole(px,12.6,sc);poleTops.push(new THREE.Vector3(px,5.25,12.6));
+      makePole(px+4.5,.2,sc)}
+    for(let i=0;i<poleTops.length-1;i++){cable(sc,poleTops[i].clone().add(new THREE.Vector3(-.8,0,0)),poleTops[i+1].clone().add(new THREE.Vector3(-.8,0,0)),.7);
+      cable(sc,poleTops[i].clone().add(new THREE.Vector3(.8,0,0)),poleTops[i+1].clone().add(new THREE.Vector3(.8,0,0)),.85)}
+    /* vehicles + bus stop + chai stall */
+    makeVehicle("rickshaw",-11,4.2,sc,Math.PI/2);makeVehicle("car",-3,8.6,sc,-Math.PI/2);
+    makeVehicle("bike",4.5,3.6,sc,Math.PI/2+.2);makeVehicle("rickshaw",10.5,8.8,sc,-Math.PI/2);
+    const bs=new THREE.Group();bs.position.set(-16,0,1.2);sc.add(bs);
+    [-1.6,1.6].forEach(dx=>cyl(.06,.06,2.5,0x2f6fb3,dx,1.25,0,bs,8));
+    box(4.0,.12,1.5,0x2f6fb3,0,2.58,0,bs);box(3.4,.12,.55,0x8a6f4e,0,.62,0,bs);
+    const stall=new THREE.Group();stall.position.set(14.5,0,1.0);sc.add(stall);
+    box(2.6,1.05,1.3,0xa8764e,0,.55,0,stall);box(3.0,.09,1.9,0xe8742a,0,2.25,0,stall);
+    [-1.35,1.35].forEach(dx=>cyl(.05,.05,2.25,0x6d4c2f,dx,1.12,.8,stall,7));
+    cyl(.34,.28,.55,0xb8bcc2,-.7,1.36,0,stall,12);cyl(.26,.22,.45,0x9aa0a8,.25,1.31,.1,stall,12);
+    this.anim.steam.push({x:13.8,y:1.75,z:1.0});
+    [[-21,-1.5,1.0],[-6,-1.8,.9],[7,-1.6,1.05],[21,-2,1.15]].forEach(p=>makeTree(p[0],p[1],p[2],sc,"neem",0));
+    if(th==="heat"){const shade=box(7,.1,4.5,0x7a9a82,-8,3.1,-1,sc);shade.rotation.z=.06;
+      [-11.2,-4.8].forEach(dx=>cyl(.06,.06,3.1,0x6d4c2f,dx,1.55,-2.9,sc,8));
+      cyl(.5,.42,1.0,0x2f6fb3,-8,.5,-.6,sc,12)}
+  }
+  buildMountain(){
+    const sc=this.scene;this.familyBaseY=.02;
+    this.groundPlane(130,80,0x8a9a7b,0,-6);
+    /* steep slope */
+    const slope=new THREE.Mesh(new THREE.ConeGeometry(24,17,9),mat(0x7d8f6d,1));
+    slope.position.set(-15,7.2,-17);slope.scale.set(1.25,1,.85);slope.castShadow=true;slope.receiveShadow=true;sc.add(slope);
+    const scar=new THREE.Mesh(new THREE.ConeGeometry(7,11,7),mat(0x9a7a58,1));
+    scar.position.set(-8.5,4.6,-10.5);scar.rotation.z=.28;scar.castShadow=true;sc.add(scar);
+    const hill2=new THREE.Mesh(new THREE.ConeGeometry(18,12,8),mat(0x86987a,1));
+    hill2.position.set(24,5,-20);hill2.castShadow=true;sc.add(hill2);
+    /* winding road */
+    for(let i=0;i<9;i++){const seg=box(7.4,.08,4.6,0x5d6068,-26+i*6.6,.05,5.5+Math.sin(i*.8)*2.4,sc,1);
+      seg.rotation.y=Math.cos(i*.8)*.32;seg.receiveShadow=true;
+      const dash=box(1.8,.03,.26,0xfbf7ee,-26+i*6.6,.11,5.5+Math.sin(i*.8)*2.4,sc);dash.rotation.y=seg.rotation.y}
+    box(60,.5,.8,0x9a958a,0,.25,10.6,sc,1);
+    /* village below + stream */
+    makeHouse(13,-4,4.6,4,2.9,0xf3e2c2,0x8a4a3a,sc,{wash:true,tank:true});
+    makeHouse(18.5,-6.5,4.2,3.8,2.7,0xeaddc2,0x7a9a82,sc,{courtyard:true});
+    makeHouse(8,-7,4.0,3.6,2.6,0xe6c9a0,0xb56545,sc,{awning:0x2e7d74});
+    this.makeWater(46,4.2,4,13.5);
+    /* pines + rocks + tilted pole/tree warning signs */
+    [[-24,-6,1.2],[-19,-9,1.4],[-2,-12,1.25],[4,-10,1.1],[22,-11,1.35],[-28,1,1.0],[26,-3,1.1]].forEach(p=>makeTree(p[0],p[1],p[2],sc,"pine",0));
+    const lean=makeTree(-4.5,-3.5,1.05,sc,"pine",0);lean.rotation.z=.22;
+    const tp=makePole(2.5,1.5,sc);tp.rotation.z=.14;
+    for(let i=0;i<30;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.26+Math.random()*.55),mat(i%3?0x8a7a66:0x9a7a58,1));
+      r.position.set(-11+Math.random()*9,1+Math.random()*8,-8+Math.random()*4.5);
+      r.castShadow=true;sc.add(r);this.anim.rocks.push({m:r,home:r.position.clone(),ph:Math.random()*6})}
+    for(let i=0;i<10;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.3+Math.random()*.5),mat(0x8a7a66,1));
+      r.position.set(-14+Math.random()*16,.3,2.5+Math.random()*3);r.castShadow=true;sc.add(r)}
+    makeVehicle("car",9,7.8,sc,-Math.PI/2+.25);
+    const sign=new THREE.Group();sign.position.set(5.5,0,10.2);sc.add(sign);
+    cyl(.05,.05,2.2,0x6d4c2f,0,1.1,0,sign,8);box(1.15,.8,.07,0xf5a623,0,2.15,0,sign);
+  }
+  buildInterior(){
+    const sc=this.scene,th=this.theme;this.familyBaseY=.16;
+    this.groundPlane(130,80,0x6b7a68,0,-14);
+    /* cutaway house shell */
+    const shell=new THREE.Group();sc.add(shell);
+    box(19,.32,12.5,0xd8b98f,0,0,-2,shell,1);
+    box(19,6.4,.38,0xf3e8d2,0,3.2,-8.1,shell,1);
+    box(.38,6.4,12.5,0xeaddc2,-9.4,3.2,-2,shell,1);
+    box(19,.3,12.5,0xb56545,0,6.55,-2,shell,1);
+    box(9.5,.24,12.5,0xe8dcc4,-4.6,3.25,-2,shell,1); /* upper floor slab left */
+    windowGlow(shell,-5.5,4.9,-7.86,1.15,1.35);windowGlow(shell,3.5,4.9,-7.86,1.15,1.35);
+    windowGlow(shell,-5.5,1.85,-7.86,1.15,1.35);
+    box(1.05,2.25,.12,0x2e7d74,7.6,1.28,-7.86,shell); /* exit door */
+    box(1.3,.34,.08,0x2e9e6b,7.6,2.62,-7.84,shell);
+    /* stairs */
+    for(let i=0;i<8;i++)box(1.5,.17,.62,0xcbb894,-8.2,.32+i*.4,2.6-i*.62,shell);
+    /* living room: sofa, table, rug, TV, fan, lamp, books, cupboard */
+    const rug=box(5.6,.05,3.6,0xc94f6d,-2.5,.19,.8,shell,1);rug.receiveShadow=true;
+    box(5.0,.04,3.1,0xe88aa0,-2.5,.22,.8,shell,1);
+    const sofa=new THREE.Group();sofa.position.set(-4.6,.16,-1.2);shell.add(sofa);
+    box(3.2,.65,1.25,0x2f6fb3,0,.45,0,sofa);box(3.2,1.05,.35,0x2a639e,0,.95,-.5,sofa);
+    [-1.75,1.75].forEach(dx=>box(.42,.85,1.25,0x2a639e,dx,.62,0,sofa));
+    [-.8,.8].forEach(dx=>box(1.35,.22,1.05,0x4a90c4,dx,.82,.05,sofa));
+    box(2.2,.14,1.15,0x8a6f4e,-2.2,.62,.9,shell);[[-3.15,.42],[-1.25,.42],[-3.15,1.38],[-1.25,1.38]].forEach(p=>box(.12,.55,.12,0x6d4c2f,p[0],.36,p[1],shell));
+    cyl(.16,.13,.3,0xfbf7ee,-2.7,.85,.9,shell,10);box(.7,.09,.5,0xc0392b,-1.8,.74,.95,shell);
+    box(2.3,1.35,.14,0x22262c,-4.6,1.75,-7.7,shell);
+    const tv=box(2.05,1.12,.05,0x9fd4e8,-4.6,1.75,-7.6,shell);tv.material=new THREE.MeshStandardMaterial({color:0x9fd4e8,emissive:0x5aa8c9,emissiveIntensity:.5});
+    this.cupboard=new THREE.Group();this.cupboard.position.set(4.6,.16,-6.9);shell.add(this.cupboard);
+    box(1.9,3.7,.85,0x7a5c3e,0,1.85,0,this.cupboard);
+    box(.82,3.3,.06,0x8a6a48,-.46,1.85,.45,this.cupboard);box(.82,3.3,.06,0x8a6a48,.46,1.85,.45,this.cupboard);
+    box(1.7,.1,.07,0x555b66,0,3.55,.5,this.cupboard); /* wall strap */
+    for(let i=0;i<8;i++){const bk=box(.34,.5,.24,[0xc0392b,0x2f6fb3,0x2e9e6b,0xf5a623][i%4],1.6+i*.42,2.95,-7.55,shell);
+      this.anim.books.push({m:bk,home:bk.position.clone(),ph:i*1.3})}
+    box(3.9,.12,.5,0x8a6f4e,3.05,2.66,-7.55,shell);
+    /* ceiling fan (spinning) + swinging lamp */
+    const fan=new THREE.Group();fan.position.set(-2.5,5.9,-1);shell.add(fan);
+    cyl(.035,.035,.7,0x555b66,0,.35,0,fan,8);
+    const blades=new THREE.Group();blades.position.y=0;fan.add(blades);
+    for(let i=0;i<3;i++){const bl=box(1.55,.035,.34,0xd8dde2,.85,0,0,blades);const holder=new THREE.Group();holder.rotation.y=i*Math.PI*2/3;blades.add(holder);holder.add(bl);bl.position.set(.85,0,0)}
+    sph(.17,0x9aa0a8,0,0,0,blades);
+    this.anim.fans.push(blades);
+    this.lamp=new THREE.Group();this.lamp.position.set(2.5,6.35,-2);shell.add(this.lamp);
+    cyl(.025,.025,1.5,0x333333,0,-.75,0,this.lamp,7);
+    cone(.58,.62,0xf5a623,0,-1.72,0,this.lamp,14);
+    const bulb=new THREE.PointLight(0xffc872,1.0,16,1.6);bulb.position.y=-1.95;this.lamp.add(bulb);
+    sph(.11,0xffe3a8,0,-1.95,0,this.lamp).material=new THREE.MeshBasicMaterial({color:0xffe3a8});
+    /* kitchen right: counter, stove, cylinder, fridge, shelves */
+    box(3.6,1.05,1.15,0xd8c8a8,6.9,.68,-6.9,shell);box(3.8,.1,1.3,0x8a8f96,6.9,1.25,-6.9,shell);
+    const stove=box(1.25,1.02,1.0,0x555b66,5.6,.67,-5.2,shell);
+    [[-.3,-.25],[.3,-.25],[-.3,.25],[.3,.25]].forEach(p=>cyl(.17,.17,.05,0x22262c,5.6+p[0],1.21,-5.2+p[1],shell,12));
+    cyl(.30,.30,.24,0xb8bcc2,5.35,1.36,-5.45,shell,14);
+    const cylG=new THREE.Group();cylG.position.set(6.9,.16,-4.9);shell.add(cylG);
+    cyl(.34,.36,1.05,0xc0392b,0,.53,0,cylG,14);cyl(.12,.2,.22,0xa93226,0,1.16,0,cylG,10);
+    box(1.15,2.3,1.0,0xdde6ea,8.35,1.31,-6.8,shell);box(.06,.8,.08,0x9aa0a8,7.85,1.6,-6.25,shell);
+    box(2.6,.1,.55,0x8a6f4e,6.9,2.75,-7.6,shell);
+    for(let i=0;i<5;i++)cyl(.13,.11,.3,[0xfbf7ee,0xf5a623,0x2e9e6b,0xc94f6d,0x2f6fb3][i],6.0+i*.45,2.96,-7.6,shell,10);
+    /* bedroom hints upstairs + cot */
+    box(2.6,.55,1.5,0x9b4d8f,-6.2,3.68,-5.5,shell);box(.9,.22,1.1,0xfbf7ee,-7.1,4.05,-5.5,shell);
+    box(1.5,.75,.85,0xf6d9e8,-3.2,3.78,-5.6,shell);
+    [-.7,.7].forEach(dx=>box(.08,.95,.85,0xd8a8c0,-3.2+dx,3.85,-5.6,shell));
+    /* go-bag by door + extinguisher + alarm */
+    box(.62,.8,.4,0xe8742a,6.4,.56,-7.3,shell);box(.5,.2,.08,0xf5a623,6.4,.85,-7.06,shell);
+    cyl(.13,.15,.55,0xc0392b,8.55,.44,-7.4,shell,12);
+    const alarm=cyl(.16,.16,.09,0xfbf7ee,.5,5.6,-7.85,shell,14);alarm.rotation.x=Math.PI/2;
+    this.alarmLight=new THREE.PointLight(0xff5a4d,0,9,1.8);this.alarmLight.position.set(.5,5.4,-6.8);shell.add(this.alarmLight);
+    if(th==="fire"){
+      this.flames=[];
+      for(let i=0;i<12;i++){const sm=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_FLAME||(TEX_FLAME=flameTexture()),transparent:true,opacity:.92,depthWrite:false}));
+        sm.position.set(5.15+Math.random()*.95,1.75+Math.random()*.55,-5.55+Math.random()*.75);
+        sm.scale.set(.85,1.45,1);shell.add(sm);this.flames.push({s:sm,ph:Math.random()*6,base:sm.position.y})}
+      this.fireLight=new THREE.PointLight(0xff8a2b,1.5,15,1.6);this.fireLight.position.set(5.6,2.3,-4.6);shell.add(this.fireLight);
+      const emberN=140,eg=new THREE.BufferGeometry(),ep=new Float32Array(emberN*3);
+      for(let i=0;i<emberN;i++){ep[i*3]=5.6+(Math.random()-.5)*1.4;ep[i*3+1]=1.4+Math.random()*3.4;ep[i*3+2]=-5.2+(Math.random()-.5)*1.2}
+      eg.setAttribute("position",new THREE.BufferAttribute(ep,3));
+      this.anim.embers=new THREE.Points(eg,new THREE.PointsMaterial({color:0xffb45e,size:.07,transparent:true,opacity:.9,depthWrite:false}));
+      shell.add(this.anim.embers);
+    }
+    /* light shafts + dust motes */
+    if(!TEX_SOFT)TEX_SOFT=softTexture("rgba(255,240,210,1)","rgba(255,240,210,0)");
+    [[-5.5,3.4,-5.4],[3.5,3.4,-5.4]].forEach(p=>{
+      const shaft=new THREE.Mesh(new THREE.PlaneGeometry(2.6,6.5),
+        new THREE.MeshBasicMaterial({map:TEX_SOFT,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      shaft.position.set(p[0],p[1],p[2]);shaft.rotation.set(.5,0,.35);shell.add(shaft);this.anim.shafts.push(shaft)});
+  }
+  makeWater(w,d,x,z){
+    const uni={uT:{value:0},uDeep:{value:new THREE.Color(0x1d6a8c)},uShallow:{value:new THREE.Color(0x6fc1c9)},uFoam:{value:new THREE.Color(0xf4fbfd)},uRise:{value:0}};
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d,72,14),new THREE.ShaderMaterial({
+      uniforms:uni,transparent:true,depthWrite:false,
+      vertexShader:"uniform float uT;varying vec2 vUv;varying float vW;void main(){vUv=uv;vec3 p=position;float w=sin(p.x*.55+uT*1.7)*.055+cos(p.y*.9+uT*1.25)*.045+sin((p.x+p.y)*.32+uT*.8)*.03;p.z+=w;vW=w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}",
+      fragmentShader:"uniform vec3 uDeep;uniform vec3 uShallow;uniform vec3 uFoam;uniform float uT;uniform float uRise;varying vec2 vUv;varying float vW;void main(){vec3 c=mix(uShallow,uDeep,smoothstep(.05,.95,vUv.y));float sparkle=smoothstep(.75,1.0,sin(vUv.x*260.0+uT*2.2)*sin(vUv.y*90.0-uT*1.6));c+=sparkle*.16;float foam=smoothstep(.035,.0,abs(vUv.y-.035-sin(vUv.x*40.0+uT*1.4)*.012))*(.45+uRise*.55);c=mix(c,uFoam,clamp(foam,0.0,.85));gl_FragColor=vec4(c,.86);}"}));
+    m.rotation.x=-Math.PI/2;m.position.set(x,.12,z);this.scene.add(m);
+    this.water=m;this.waterUni=uni;return m;
+  }
+  buildCommon(){
+    const sc=this.scene,th=this.theme;
+    if(!TEX_SOFT)TEX_SOFT=softTexture("rgba(255,255,255,1)","rgba(255,255,255,0)");
+    /* sun glow sprite + disc */
+    this.sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_SOFT,color:0xffd76a,transparent:true,opacity:.95,depthWrite:false}));
+    this.sunSprite.scale.set(26,26,1);this.sunSprite.position.set(-34,26,-70);sc.add(this.sunSprite);
+    /* clouds: soft sprite puffs */
+    this.clouds=[];
+    for(let i=0;i<9;i++){const c=new THREE.Group();
+      for(let j=0;j<5;j++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_SOFT,color:0xffffff,transparent:true,opacity:.55,depthWrite:false}));
+        s.position.set(j*2.2-4.4,Math.random()*.9,Math.random()*1.4);s.scale.set(7+Math.random()*4,3.2+Math.random()*1.4,1);c.add(s)}
+      c.position.set(-42+i*10.5,17+Math.random()*5,-34-Math.random()*16);sc.add(c);this.clouds.push(c)}
+    /* distant hills silhouette */
+    [[-38,-46,26,11],[2,-52,34,13],[40,-44,24,9]].forEach(p=>{
+      const h=new THREE.Mesh(new THREE.ConeGeometry(p[2],p[3],7),mat(0x4e7a63,1));
+      h.position.set(p[0],p[3]/2-1,p[1]);sc.add(h)});
+    /* birds */
+    this.birds=[];
+    for(let i=0;i<8;i++){const b=new THREE.Group();
+      [-1,1].forEach(s=>{const w=box(.62,.035,.22,0x3a4656,.32*s,0,0,b);w.castShadow=false});
+      b.position.set(-26+i*6,10.5+Math.random()*3.5,-13-Math.random()*7);sc.add(b);this.birds.push(b)}
+    /* chimney smoke + chai steam emitters (sprite pools) */
+    this.smokePuffs=[];
+    const emitters=th==="quake"||th==="fire"?[]:[[-13.5,4.6,-2.5],[-2.5,6.3,-7.5]];
+    (this.anim.steam||[]).forEach(s=>emitters.push([s.x,s.y,s.z]));
+    emitters.forEach(e=>{for(let i=0;i<10;i++){
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_SOFT,color:0xf4efe6,transparent:true,opacity:.3,depthWrite:false}));
+      s.position.set(e[0],e[1],e[2]);s.scale.set(.7,.7,1);sc.add(s);
+      this.smokePuffs.push({s,e,ph:Math.random()})}});
+    /* dust motes */
+    const dn=260,dg=new THREE.BufferGeometry(),dp=new Float32Array(dn*3);
+    for(let i=0;i<dn;i++){dp[i*3]=(Math.random()-.5)*44;dp[i*3+1]=.5+Math.random()*8;dp[i*3+2]=-10+Math.random()*20}
+    dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
+    this.anim.dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xffe9c4,size:.055,transparent:true,opacity:.5,depthWrite:false}));
+    sc.add(this.anim.dust);
+  }
+  buildFamily(){
+    const sc=this.scene,th=this.theme;
+    this.family=FAMILY_CFG.map((cfg,i)=>{const p=makePerson(cfg);
+      p.position.set(-3+i*1.18,this.familyBaseY,th==="quake"||th==="fire"?.4:.6);sc.add(p);return p});
+    this.cat=makeCat();this.cat.position.set(2.7,this.familyBaseY,1.5);sc.add(this.cat);
+    /* soft contact shadow blobs */
+    this.blobs=this.family.map(()=>{const b=new THREE.Mesh(new THREE.CircleGeometry(.42,18),
+      new THREE.MeshBasicMaterial({color:0x1b2430,transparent:true,opacity:.22,depthWrite:false}));
+      b.rotation.x=-Math.PI/2;sc.add(b);return b});
+  }
+  buildWeather(){
+    const sc=this.scene;
+    /* rain streaks (line segments) */
+    const rn=650,rp=new Float32Array(rn*6);this.rainVel=new Float32Array(rn);
+    for(let i=0;i<rn;i++){const x=(Math.random()-.5)*58,y=Math.random()*17,z=-12+Math.random()*30;
+      rp.set([x,y,z,x-.14,y-.62,z],i*6);this.rainVel[i]=11+Math.random()*5}
+    const rg=new THREE.BufferGeometry();rg.setAttribute("position",new THREE.BufferAttribute(rp,3));
+    this.rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xbfe0f2,transparent:true,opacity:0}));
+    this.rain.visible=false;sc.add(this.rain);
+    /* splash rings */
+    this.anim.splash=[];
+    for(let i=0;i<42;i++){const r=new THREE.Mesh(new THREE.RingGeometry(.09,.13,16),
+      new THREE.MeshBasicMaterial({color:0xeaf7fb,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+      r.rotation.x=-Math.PI/2;r.position.set((Math.random()-.5)*40,.16,2+Math.random()*15);sc.add(r);
+      this.anim.splash.push({m:r,ph:Math.random()})}
+    /* snow points */
+    const sn=800,sp=new Float32Array(sn*3);
+    for(let i=0;i<sn;i++){sp[i*3]=(Math.random()-.5)*58;sp[i*3+1]=Math.random()*17;sp[i*3+2]=-12+Math.random()*30}
+    const sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+    this.snow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.17,transparent:true,opacity:0,depthWrite:false}));
+    this.snow.visible=false;sc.add(this.snow);
+    /* smoke layer sprites */
+    this.smoke=[];
+    for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX_SOFT,color:0x5d554c,transparent:true,opacity:0,depthWrite:false}));
+      s.position.set(-2+Math.random()*11,5.2,-7+Math.random()*7);s.scale.set(4.6,2.6,1);sc.add(s);this.smoke.push({s,ph:Math.random()*6})}
+  }
+  loadGLBDressing(){
+    if(typeof THREE.GLTFLoader==="undefined")return;
+    const th=this.theme;
+    const sets={
+      flood:[["assets/models/vehicles/boat.glb",-13,17.8,.5,3.4],["assets/models/env/tree_palm.glb",21,3,0,5.2],["assets/models/props/gobag_backpack.glb",-4.6,1.9,.6,.95]],
+      urban:[["assets/models/vehicles/rickshaw.glb",-15.5,8.4,Math.PI/2,2.2],["assets/models/env/electric_pole.glb",13.5,12.6,0,5.6]],
+      heat:[["assets/models/vehicles/car.glb",12,4.0,Math.PI/2,1.9],["assets/models/env/tree_neem.glb",-20,-1,0,5.4]],
+      smog:[["assets/models/vehicles/rickshaw.glb",15,4.2,Math.PI/2,2.2]],
+      quake:[["assets/models/interiors/cupboard.glb",-7.6,-6.6,0,3.6],["assets/models/props/gobag_backpack.glb",6.4,-6.4,.4,.95]],
+      fire:[["assets/models/props/fire_extinguisher.glb",8.1,-6.6,0,.62]],
+      slide:[["assets/models/env/rocks.glb",-6,1.8,.7,2.4],["assets/models/env/tree_pine.glb",24,-6,0,6]],
+      cold:[["assets/models/props/heater.glb",4.6,2.4,-.5,1.15],["assets/models/animals/cat.glb",3.6,2.2,.8,.62]]};
+    const list=sets[th]||sets.flood;
+    const loader=new THREE.GLTFLoader();
+    list.forEach(item=>{
+      loader.load(item[0],gltf=>{
+        const obj=gltf.scene;
+        const bb=new THREE.Box3().setFromObject(obj);const size=new THREE.Vector3();bb.getSize(size);
+        const s=item[4]/Math.max(size.y,.001);obj.scale.setScalar(s);
+        const bb2=new THREE.Box3().setFromObject(obj);
+        obj.position.set(item[1],(this.familyBaseY||0)-bb2.min.y,item[2]);obj.rotation.y=item[3];
+        obj.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+        if(this.scene)this.scene.add(obj);
+      },undefined,()=>{/* primitive fallback already in scene */});
+    });
+  }
+  initLite(){this.lite=true;const c=this.canvas;c.style.display="none";
+    let lc=c.parentElement.querySelector("canvas.lite-canvas");
+    if(!lc){lc=document.createElement("canvas");lc.className="lite-canvas";lc.style.cssText="position:absolute;inset:0;width:100%;height:100%";c.parentElement.insertBefore(lc,c.nextSibling)}
+    this.liteCanvas=lc}
+  resize(){const w=this.canvas.clientWidth||innerWidth,h=this.canvas.clientHeight||innerHeight;
+    if(this.renderer){this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
+    if(this.liteCanvas){this.liteCanvas.width=w;this.liteCanvas.height=h}}
+  set(p){Object.assign(this.targets,p)}
+  skyFor(P,th){
+    let key=th==="smog"?"smog":th==="cold"?"snow":th==="fire"?"night":th==="heat"?"noon":"dawn";
+    if(P.dark>.42&&th!=="fire")key="storm";else if(P.dark>.18&&th!=="fire"&&th!=="heat")key="dusk";
+    if(P.heat>.5)key="noon";
+    return SKY_STOPS[key];
+  }
+  update(dt){
+    if(this.paused)return;this.t+=dt;const P=this.params,T=this.targets;
+    for(const k in T)if(typeof T[k]==="number"&&k!=="turn")P[k]+=(T[k]-P[k])*Math.min(1,dt*.75);
+    if(T.turn>=0)P.turn+=dt;
+    if(this.lite)return this.drawLite();
+    const th=this.theme,t=this.t;
+    /* hero turn timeline */
+    if(P.turn>=0){const tt=P.turn;
+      P.rain=tt>1&&tt<9?clamp((tt-1)/2,0,1):tt>=9?Math.max(0,1-(tt-9)/3):0;
+      P.water=.12+(tt>2?clamp((tt-2)/7,0,1)*1.2:0)-(tt>10.5?clamp((tt-10.5)/4,0,1)*.55:0);
+      P.dark=tt>1&&tt<9?clamp((tt-1)/3,0,1)*.6:Math.max(0,.6-(tt-9)*.22);
+      P.walk=tt>3.5&&tt<10.5?1:0;P.familyX=-4+(tt>3.5?clamp((tt-3.5)/6.5,0,1)*10:0);
+      if(tt>15.5){P.turn=-1;T.turn=-1;P.rain=0;P.dark=0}}
+    /* sky / light grade */
+    const sky=this.skyFor(P,th),lerpC=(uni,hex)=>uni.value.lerp(new THREE.Color(hex),Math.min(1,dt*1.6));
+    lerpC(this.skyUni.top,sky.top);lerpC(this.skyUni.mid,sky.mid);lerpC(this.skyUni.bot,sky.bot);
+    this.scene.fog.color.lerp(new THREE.Color(sky.fog),Math.min(1,dt*1.6));
+    this.scene.fog.density=.0032+P.fog*.030+P.smoke*.008+P.dark*.004;
+    this.sun.intensity+=(sky.sunI*(1-P.dark*.35)+P.heat*.35-this.sun.intensity)*Math.min(1,dt*1.6);
+    this.sun.color.lerp(new THREE.Color(sky.sun),Math.min(1,dt*1.6));
+    this.hemi.intensity=sky.hemi;
+    this.glow.intensity=.55+P.dark*1.05+(th==="fire"?.5:0);
+    if(this.sunSprite){this.sunSprite.material.opacity=th==="fire"?.12:.55+P.heat*.45-P.dark*.5;
+      const ss=24+P.heat*16;this.sunSprite.scale.set(ss,ss,1)}
+    if(this.gradeEl){this.gradeEl.style.setProperty("--heat",P.heat.toFixed(2));
+      this.gradeEl.style.setProperty("--dark",P.dark.toFixed(2))}
+    /* water */
+    if(this.water){this.water.position.y=P.water;this.waterUni.uT.value=t;
+      this.waterUni.uRise.value=clamp(P.water,0,1.4);
+      this.waterUni.uDeep.value.setHSL(.55,.62,.30-clamp(P.water,0,1.2)*.05)}
+    this.anim.boats.forEach(b=>{b.g.position.y=b.baseY+Math.max(0,P.water-.12)*.75+Math.sin(t*1.5+b.ph)*.05;
+      b.g.rotation.z=Math.sin(t*1.2+b.ph)*.045;b.g.rotation.x=Math.cos(t*.9+b.ph)*.03});
+    if(this.anim.flag){this.anim.flag.rotation.y=Math.sin(t*2.6)*.22;this.anim.flag.scale.x=1+Math.sin(t*5.2)*.06}
+    /* rain + splashes */
+    if(this.rain){this.rain.visible=P.rain>.03;this.rain.material.opacity=P.rain*.62;
+      if(this.rain.visible){const pos=this.rain.geometry.attributes.position,arr=pos.array;
+        for(let i=0;i<this.rainVel.length;i++){let y=arr[i*6+1]-this.rainVel[i]*dt;
+          if(y<0){y=16+Math.random()*2;arr[i*6]=(Math.random()-.5)*58;arr[i*6+2]=-12+Math.random()*30}
+          arr[i*6+1]=y;arr[i*6+4]=y-.62;arr[i*6+3]=arr[i*6]-.14;arr[i*6+5]=arr[i*6+2]}
+        pos.needsUpdate=true}}
+    this.anim.splash.forEach(s=>{const cyc=(t*.9+s.ph)%1;
+      s.m.scale.setScalar(.5+cyc*2.6);s.m.material.opacity=P.rain*(1-cyc)*.5;
+      s.m.position.y=Math.max(.16,P.water+.03)});
+    /* snow */
+    if(this.snow){this.snow.visible=P.snow>.03;this.snow.material.opacity=P.snow*.95;
+      if(this.snow.visible){const pos=this.snow.geometry.attributes.position;
+        for(let i=0;i<pos.count;i++){let y=pos.getY(i)-dt*(1.1+(i%5)*.22);if(y<0)y=17;
+          pos.setY(i,y);pos.setX(i,pos.getX(i)+Math.sin(t*1.3+i)*dt*.55)}
+        pos.needsUpdate=true}}
+    /* smoke layer + flames + embers */
+    this.smoke.forEach(o=>{o.s.material.opacity=P.smoke*.34;
+      o.s.position.y=5.35-P.smoke*2.35+Math.sin(t*.55+o.ph)*.16;
+      o.s.position.x+=Math.sin(t*.35+o.ph)*dt*.3});
+    if(this.flames)this.flames.forEach(f=>{const fl=1+Math.sin(t*11+f.ph)*.24+Math.sin(t*23+f.ph*2)*.1;
+      f.s.scale.set(.85*fl,1.45*fl,1);f.s.position.y=f.base+Math.sin(t*7+f.ph)*.06;
+      f.s.material.opacity=.55+P.smoke*.45});
+    if(this.fireLight)this.fireLight.intensity=1.25+Math.sin(t*9.3)*.35+Math.sin(t*23)*.18;
+    if(this.alarmLight)this.alarmLight.intensity=P.smoke>.15?(Math.sin(t*7)>0?1.1:.08):0;
+    if(this.anim.embers){const pos=this.anim.embers.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){let y=pos.getY(i)+dt*(.7+(i%4)*.25);if(y>5.2)y=1.4;pos.setY(i,y);
+        pos.setX(i,pos.getX(i)+Math.sin(t*3+i)*dt*.22)}pos.needsUpdate=true;
+      this.anim.embers.material.opacity=.35+P.smoke*.6}
+    if(this.heaterGlow)this.heaterGlow.intensity=1.0+Math.sin(t*3.1)*.28;
+    /* quake props */
+    if(this.lamp)this.lamp.rotation.z=Math.sin(t*3.6)*this.trauma*.5;this.lamp&& (this.lamp.rotation.x=Math.cos(t*2.9)*this.trauma*.3);
+    if(this.cupboard)this.cupboard.rotation.z=this.trauma>.5?-.15*this.trauma:Math.sin(t*14)*this.trauma*.012;
+    this.anim.books.forEach(b=>{if(this.trauma>.45){b.m.position.y=Math.max(.35,b.m.position.y-dt*2.2);
+        b.m.rotation.x+=dt*2.4;b.m.position.z+=dt*.8}
+      else{b.m.position.lerp(b.home,Math.min(1,dt*1.4));b.m.rotation.x*=.92}});
+    this.anim.fans.forEach(f=>{f.rotation.y+=dt*(this.trauma>.3?2.2:9.5)});
+    /* landslide rocks */
+    this.anim.rocks.forEach(r=>{if(this.trauma>.22){r.m.position.y=Math.max(.35,r.m.position.y-dt*(1.6+r.ph));
+        r.m.position.x+=dt*1.5;r.m.rotation.x+=dt*3.2;r.m.rotation.z+=dt*2.1}
+      else r.m.position.lerp(r.home,Math.min(1,dt*.8))});
+    /* chimney smoke / steam */
+    this.smokePuffs.forEach(o=>{const cyc=(t*.14+o.ph)%1;
+      o.s.position.set(o.e[0]+cyc*1.5+Math.sin(t+o.ph*7)*.14,o.e[1]+cyc*2.6,o.e[2]);
+      const sc=.55+cyc*1.9;o.s.scale.set(sc,sc,1);o.s.material.opacity=.34*(1-cyc)*(1-P.rain*.55)});
+    if(this.anim.dust){this.anim.dust.rotation.y=t*.008;this.anim.dust.material.opacity=.28+P.heat*.3}
+    this.anim.shafts.forEach((s,i)=>{s.material.opacity=.10+P.dark*.10+Math.sin(t*.7+i)*.025});
+    /* family animation */
+    const walking=P.walk>.12;
+    this.family.forEach((p,i)=>{const u=p.userData;
+      u.walkAmt+=((walking?1:0)-u.walkAmt)*Math.min(1,dt*3.2);
+      const speed=u.cfg.scale<.7?8.6:6.9;
+      u.walkPhase+=dt*speed*u.walkAmt;
+      const ph=u.walkPhase,wa=u.walkAmt;
+      const crouchT=(th==="quake"&&this.trauma>.28)?1:(th==="fire"&&P.smoke>.3)?.72:0;
+      u.crouch+=(crouchT-u.crouch)*Math.min(1,dt*4.5);
+      const cr=u.crouch;
+      p.position.x=P.familyX+i*1.18+Math.sin(t*.8+i*2)*.02;
+      p.position.y=this.familyBaseY+Math.abs(Math.sin(ph))*.075*wa+Math.sin(t*1.7+u.phase)*.012;
+      p.rotation.y=(walking?.42:Math.sin(t*.45+i)*.16)*(1-cr)+cr*.15;
+      u.hips.position.y=.92-cr*.42;
+      u.torso.rotation.x=wa*.10+cr*.52+Math.sin(t*1.7+u.phase)*.018;
+      u.headG.rotation.x=-cr*.34+Math.sin(t*.9+u.phase)*.05;
+      u.headG.rotation.y=Math.sin(t*.55+u.phase*2)*.14*(1-wa);
+      const swing=Math.sin(ph)*.68*wa,swing2=Math.sin(ph+Math.PI)*.68*wa;
+      u.legs[0].hip.rotation.x=swing-cr*1.15;u.legs[1].hip.rotation.x=swing2-cr*.85;
+      u.legs[0].kn.rotation.x=Math.max(0,-Math.sin(ph-.6))*.85*wa+cr*1.7;
+      u.legs[1].kn.rotation.x=Math.max(0,-Math.sin(ph+Math.PI-.6))*.85*wa+cr*1.45;
+      const carry=i===0||i===3,help=i===1,wave=i===3&&!walking&&th!=="quake"&&th!=="fire";
+      u.arms[0].sh.rotation.x=-swing*.85*(carry?.25:1)-cr*2.45;
+      u.arms[1].sh.rotation.x=(wave?-2.75:swing2*.85*(carry?.25:1))-cr*2.45;
+      u.arms[0].sh.rotation.z=.10+cr*.5+(help?.55*wa:0);
+      u.arms[1].sh.rotation.z=-.10-cr*.5+(wave?Math.sin(t*7)*.4:0);
+      u.arms[0].el.rotation.x=-.28-Math.max(0,Math.sin(ph))*.4*wa-cr*.7-(carry?.75:0);
+      u.arms[1].el.rotation.x=-.28-Math.max(0,-Math.sin(ph))*.4*wa-cr*.7-(carry?.75:0);
+      const blob=this.blobs[i];blob.position.set(p.position.x,this.familyBaseY+.035,p.position.z);
+      blob.material.opacity=.20-wa*.04;
+    });
+    if(this.cat){this.cat.position.x=P.familyX+5.9;this.cat.position.z=1.5;
+      this.cat.position.y=this.familyBaseY+Math.abs(Math.sin(t*8.5))*.055*(walking?1:.25);
+      this.cat.rotation.y=walking?.5:Math.sin(t*.8)*.3;
+      if(this.cat.userData.tail)this.cat.userData.tail.rotation.y=Math.sin(t*3.4)*.55}
+    this.birds.forEach((b,i)=>{b.position.x+=dt*(1.7+i*.14);if(b.position.x>34)b.position.x=-34;
+      b.position.y+=Math.sin(t*2.6+i)*dt*.55;
+      b.children.forEach((w,j)=>w.rotation.z=(j?1:-1)*(.30+Math.sin(t*9.5+i*1.7)*.5))});
+    this.clouds.forEach((c,i)=>{c.position.x+=dt*(.4+P.rain*1.5+P.dark*.5);if(c.position.x>48)c.position.x=-48;
+      c.children.forEach(s=>{s.material.color.setScalar(1-P.dark*.52-P.fog*.18);s.material.opacity=.42+P.dark*.3})});
+    /* camera: rail → orbit drift + parallax + trauma shake */
+    this.trauma=Math.max(0,this.trauma-dt*.5);
+    const shakeAmp=this.trauma*this.trauma*(S.calm?.32:1)*(REDUCED?.22:1);
+    const sway=(REDUCED||S.calm)?0:1;
+    let camPos,lookAt;
+    if(this.rail){this.rail.t+=dt;const k=clamp(this.rail.t/this.rail.dur,0,1);
+      const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      camPos=this.rail.curve.getPoint(e);lookAt=this.rail.look.getPoint(e);
+      if(k>=1)this.rail=null;
+    }else{
+      this.camDist+=(this.camDistT-this.camDist)*Math.min(1,dt*1.5);
+      this.orbitA+=dt*.022*sway;
+      const baseA=Math.sin(this.orbitA)*.16+(this.mouseX||0)*.10;
+      const cy=(th==="quake"||th==="fire")?4.9:7.6;
+      camPos=new THREE.Vector3(Math.sin(baseA)*this.camDist,cy+Math.sin(t*.21)*.35*sway,Math.cos(baseA)*this.camDist);
+      lookAt=new THREE.Vector3(P.familyX*.22,2.0,-1.5);
+    }
+    camPos.x+=(Math.random()-.5)*shakeAmp*.6+Math.sin(t*.4)*.05*sway;
+    camPos.y+=(Math.random()-.5)*shakeAmp*.45+Math.cos(t*.53)*.04*sway;
+    this.camera.position.copy(camPos);this.camera.lookAt(lookAt);
+    this.camera.rotation.z+=(Math.random()-.5)*shakeAmp*.04+Math.sin(t*.31)*.0035*sway;
+    /* dynamic quality */
+    this.frameAcc+=dt;this.frameN++;
+    if(this.frameN>=90){const avg=this.frameAcc/this.frameN;this.frameAcc=0;this.frameN=0;
+      if(avg>.026&&this.quality>.45){this.quality-=.22;
+        this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)*this.quality);
+        this.sun.shadow.mapSize.set(1024,1024);if(this.sun.shadow.map){this.sun.shadow.map.dispose();this.sun.shadow.map=null}}
+      else if(avg<.013&&this.quality<1){this.quality=Math.min(1,this.quality+.15);
+        this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)*this.quality)}}
+    this.renderer.render(this.scene,this.camera);
+  }
+  drawLite(){
+    const c=this.liteCanvas;if(!c)return;const x=c.getContext("2d"),W=c.width,H=c.height,P=this.params,th=this.theme;
+    const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,P.dark>.3?"#8da7d6":th==="heat"?"#ffe6b8":"#cfe8f3");sky.addColorStop(1,"#fbf7ee");x.fillStyle=sky;x.fillRect(0,0,W,H);
+    x.fillStyle=th==="cold"?"#eaf2f8":"#9db98a";x.fillRect(0,H*.62,W,H*.38);
+    x.fillStyle="#c9b18c";x.beginPath();x.moveTo(0,H*.72);x.lineTo(W,H*.6);x.lineTo(W,H*.72);x.lineTo(0,H*.84);x.fill();
+    const house=(hx,hy,s,wall,roof)=>{x.fillStyle=wall;x.fillRect(hx,hy,90*s,70*s);x.fillStyle=roof;x.beginPath();x.moveTo(hx-8*s,hy);x.lineTo(hx+45*s,hy-42*s);x.lineTo(hx+98*s,hy);x.fill();x.fillStyle="#ffc872";x.fillRect(hx+14*s,hy+22*s,18*s,18*s);x.fillRect(hx+56*s,hy+22*s,18*s,18*s)};
+    house(W*.08,H*.42,1.15,"#f3e2c2","#b56545");house(W*.68,H*.36,1.3,"#fbf7ee","#2f6fb3");house(W*.42,H*.46,.9,"#e8dcc4","#8a6f4e");
+    const wl=H*.86-P.water*H*.1;x.fillStyle="rgba(46,143,181,.85)";x.beginPath();x.moveTo(0,wl);
+    for(let i=0;i<=W;i+=24)x.lineTo(i,wl+Math.sin(i*.03+this.t*2.4)*4);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+    const cols=["#2f6fb3","#9b4d8f","#8fae8b","#e8742a","#f5a623"];
+    cols.forEach((col,i)=>{const fx=W*.36+P.familyX*14+i*34,fy=H*.6+Math.abs(Math.sin(this.t*6+i))*(P.walk>.1?5:1.5);
+      x.fillStyle=col;x.beginPath();x.arc(fx,fy-34,10,0,7);x.fill();x.fillRect(fx-8,fy-26,16,30);
+      x.strokeStyle="#33404f";x.lineWidth=5;x.beginPath();x.moveTo(fx,fy+4);x.lineTo(fx+Math.sin(this.t*6+i)*(P.walk>.1?11:3),fy+24);x.moveTo(fx,fy+4);x.lineTo(fx-Math.sin(this.t*6+i)*(P.walk>.1?11:3),fy+24);x.stroke()});
+    if(P.rain>.05){x.strokeStyle="rgba(90,150,190,.65)";x.lineWidth=2;for(let i=0;i<110*P.rain;i++){const rx=(i*97+this.t*420)%W,ry=(i*61+this.t*640)%H;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-5,ry+15);x.stroke()}}
+    if(P.snow>.05){x.fillStyle="rgba(255,255,255,.95)";for(let i=0;i<130*P.snow;i++){x.beginPath();x.arc((i*83+this.t*26)%W,(i*47+this.t*55)%H,2.6,0,7);x.fill()}}
+    if(P.fog>.05){x.fillStyle=`rgba(207,196,168,${P.fog*.55})`;x.fillRect(0,0,W,H)}
+    if(P.smoke>.05){x.fillStyle=`rgba(80,72,64,${P.smoke*.5})`;x.fillRect(0,0,W,H*.14+P.smoke*H*.3)}
+    if(P.heat>.05){x.fillStyle=`rgba(255,190,90,${P.heat*.16})`;x.fillRect(0,0,W,H);x.fillStyle="#ffd76a";x.beginPath();x.arc(W*.86,H*.16,34+P.heat*22,0,7);x.fill()}
+  }
+}
+let heroScene=null,stageScene=null,lastT=performance.now(),fpsN=0,fpsT=0,fps=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  fpsN++;fpsT+=dt;if(fpsT>=1){fps=fpsN;fpsN=0;fpsT=0}
+  if(document.hidden)return;
+  const inApp=$("#app").style.display==="block";
+  if(heroScene&&!inApp&&scrollY<innerHeight*1.15)heroScene.update(dt);
+  if(stageScene&&inApp)stageScene.update(dt);
+  if(DEBUG){const d=$("#debug");d.style.display="block";d.textContent=`Tayyar debug\nfps ${fps} · scenes ${SCENES.length}\nscore ${totalScore()} · calm ${S.calm} · lite ${S.lite}\ntheme ${stageScene?stageScene.theme:"-"} · trauma ${stageScene?stageScene.trauma.toFixed(2):"-"} · quality ${stageScene?stageScene.quality.toFixed(2):"-"}`}}
+requestAnimationFrame(loop);
+addEventListener("resize",()=>SCENES.forEach(s=>s.resize()));
+addEventListener("scroll",()=>{const p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);$("#riverbar").style.width=(p*100)+"%";},{passive:true});
+
+/* ---------- app navigation & gameplay ---------- */
+let view="home",cur=null;
+function openApp(v,arg){audio();startMusic();$("#landing").style.display="none";$("#app").style.display="block";scrollTo(0,0);renderScore();
+  if(v==="menu")return menuView();if(v==="hazard")return hazardIntro(arg);if(v==="story")return storyView();
+  if(v==="gobag")return gobagView();if(v==="hunt")return huntView();if(v==="plan")return planView();
+  if(v==="myths")return mythsView();if(v==="alerts")return alertsView();if(v==="hero")return heroView();
+  if(v==="learn")return learnView();menuView()}
+function goHome(){$("#app").style.display="none";$("#landing").style.display="block";renderLanding();scrollTo(0,0)}
+function stageHTML(hud){return `<div id="stage-wrap"><canvas id="stage"></canvas>
+  <div class="stage-hud tl"><span class="hud-chip">${esc(hud||"")}</span></div>
+  <div class="stage-hud tr"><button onclick="togglePause()" id="pauseBtn">⏸ Pause</button><button onclick="skipScene()">⏭ Skip scene</button></div>
+  <div id="subtitle" aria-live="polite"></div></div>`}
+function mountStage(theme,hud){const wrap=$("#stage-wrap");if(!wrap)return null;
+  if(!stageScene||stageScene.canvas!==$("#stage"))stageScene=new TayyarScene($("#stage"),theme);
+  else stageScene.setTheme(theme);
+  stageScene.paused=false;stageScene.trauma=0;stageScene.params={water:.12,rain:0,snow:0,fog:0,smoke:0,heat:0,dark:0,familyX:-3,walk:0,shakeAmp:1,turn:-1};
+  stageScene.targets=Object.assign({},stageScene.params);stageScene.resize();if(stageScene.phasePush)stageScene.phasePush();
+  applyThemeFX(theme);return stageScene}
+function applyThemeFX(theme){if(!stageScene)return;const d=cur&&cur.diff==="calm"||S.calm;
+  const fx={flood:{rain:.85,water:1.05,dark:.4},urban:{rain:1,water:.8,dark:.35},quake:{},heat:{heat:1},fire:{smoke:.75,dark:.65},slide:{rain:.8,dark:.4},smog:{fog:.9},cold:{snow:.9,dark:.25}}[theme]||{};
+  stageScene.set(fx);
+  if(theme==="quake"){subtitle("[low rumble builds] Drop, cover, hold on.");sfx.rumble();
+    setTimeout(()=>{if(stageScene&&cur&&cur.hazard&&(cur.hazard.theme||cur.hazard.scene)==="quake"){stageScene.trauma=d?.45:.95;subtitle("[shaking] Stay under cover until it stops.")}},S.calm?600:2200)}
+  if(theme==="flood"||theme==="urban"||theme==="slide")subtitle("[rain on roofs] Water is rising — act early.");
+  if(theme==="fire")subtitle("[smoke alarm beeps] Get low, get out, stay out.");
+  if(theme==="heat")subtitle("[hot wind] Shade, water, rest.");
+  if(theme==="smog")subtitle("[hazy quiet] Poor air today — protect little lungs.");
+  if(theme==="cold")subtitle("[winter wind] Warm, dry, and ventilated.");
+}
+function togglePause(){if(stageScene){stageScene.paused=!stageScene.paused;$("#pauseBtn").textContent=stageScene.paused?"▶ Resume":"⏸ Pause";subtitle(stageScene.paused?"Paused. Take your time.":"Resumed.")}}
+function skipScene(){if(stageScene){stageScene.set({rain:0,snow:0,smoke:0,fog:0,heat:0,dark:0,water:.25,walk:0});stageScene.trauma=0;subtitle("Scene skipped. The choices are what matter.")}sfx.click()}
+function menuView(){view="menu";cur=null;$("#appBody").innerHTML=`
+  <p class="eyebrow">Readiness Journey</p><h2>Where shall we practice?</h2>
+  <div class="notice" style="margin-bottom:20px"><span style="font-size:26px">💛</span><div>Simulated emergencies, shown calmly. Skip or pause any scene; Calm Mode removes timers and softens shaking and sound. <strong>Educational guide — follow official warnings and instructions from authorities.</strong></div></div>
+  <div class="grid g3">${MODULES.map(m=>`<div class="card"><h3>${m[1]}</h3><p>${m[2]}</p><button class="btn btn-small" onclick="openApp('${m[0]}')">Open</button></div>`).join("")}</div>
+  <h3 style="margin-top:30px">Quick Drill — pick a hazard</h3>
+  <div class="grid g4">${DATA.hazards.map(h=>`<button class="hazard-card" onclick="openApp('hazard','${h.id}')"><div class="body"><h3>${h.emoji||""} ${esc(h.title)}</h3><p>${esc(h.tagline||"")}</p><p style="margin-top:8px"><span class="chip ${S.done[h.id]?"done":""}">${S.done[h.id]?"✓ Completed":"▶ Play"}</span></p></div></button>`).join("")}</div>`}
+function storyView(){const next=DATA.hazards.find(h=>!S.done[h.id]);
+  $("#appBody").innerHTML=`<p class="eyebrow">Story Mode</p><h2>The Rashid Family Year</h2>
+  <p>Eight chapters across one year. What the family packs and learns carries with them — and with you.</p>
+  <div class="grid g2">${DATA.hazards.map((h,i)=>`<div class="card"><p class="chip ${S.done[h.id]?"done":""}">Chapter ${i+1}${S.done[h.id]?" · ✓ done":""}</p><h3>${h.emoji||""} ${esc(h.title)}</h3><p>${esc(h.tagline||"")}</p><button class="btn btn-small" onclick="openApp('hazard','${h.id}')">${S.done[h.id]?"Replay":"Play chapter"}</button></div>`).join("")}</div>
+  ${next?`<p style="margin-top:20px"><button class="btn-warm" onclick="openApp('hazard','${next.id}')">▶ Continue: ${esc(next.title)}</button></p>`:`<div class="feedback good">🌟 The Rashids completed their year — and so did you. Download your certificate from the home page.</div>`}`}
+const INTRO_ART={flood:"assets/ui/cards/scene_flood_shelter.webp",urban:"assets/ui/cards/hazard_h02_urban_flood.png",quake:"assets/ui/cards/scene_quake_home.webp",heat:"assets/ui/cards/scene_heat_courtyard.webp",fire:"assets/ui/cards/scene_fire_escape.webp",slide:"assets/ui/cards/hazard_h06_landslide.png",smog:"assets/ui/cards/hazard_h07_smog.png",cold:"assets/ui/cards/hazard_h08_cold_wave.png"};
+function hazardIntro(id){const h=DATA.hazards.find(x=>x.id===id)||DATA.hazards[0];
+  cur={hazard:h,diff:S.calm?"calm":"standard",phase:0,step:0,learns:0};
+  $("#appBody").innerHTML=`<p class="eyebrow">Quick Drill</p><h2>${h.emoji||""} ${esc(h.title)}</h2><p style="font-size:20px">${esc(h.tagline||"")}</p>
+  <figure class="intro-art"><img src="${INTRO_ART[h.theme]||INTRO_ART.flood}" alt="" onerror="this.parentElement.remove()"><figcaption>${esc(h.title)} — ${esc(h.tagline||"")}</figcaption></figure>
+  ${stageHTML(h.title)}
+  <div class="card" style="margin-top:18px"><h3>Choose your pace</h3>
+  <div class="diff-row" role="group" aria-label="Difficulty">
+    ${[["calm","🌿 Calm — no timers, gentler scene"],["standard","⭐ Standard"],["challenge","🔥 Challenge — extra twists"]].map(d=>`<button aria-pressed="${cur.diff===d[0]}" onclick="setDiff('${d[0]}',this)">${d[1]}</button>`).join("")}
+  </div>
+  <p>Four phases: <strong>Prepare → Warning → Event → Recovery</strong>. A risky choice never fails you — it pauses, teaches, and lets you choose again.</p>
+  <p style="color:#5a6a82;font-weight:700">Verified on ${esc(h.verifiedOn||"—")} · Sources: ${esc((h.sources||[]).join("; "))}. Verify details with official sources.</p>
+  <button class="btn-warm" style="font-size:19px" onclick="startHazard()">▶ Begin: Prepare</button>
+  <button class="btn-ghost" onclick="openApp('menu')">All modules</button></div>`;
+  mountStage(h.theme||h.scene,h.title);subtitle(h.tagline||"")}
+function setDiff(d,btn){cur.diff=d;$$(".diff-row button").forEach(b=>b.setAttribute("aria-pressed","false"));btn.setAttribute("aria-pressed","true");sfx.click()}
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startHazard(){cur.phase=0;cur.step=0;cur.learns=0;renderStep()}
+function renderStep(){const h=cur.hazard,ph=h.phases[cur.phase];
+  if(!ph)return hazardDone();
+  const st=ph.steps[cur.step];
+  if(!st){cur.phase++;cur.step=0;return renderStep()}
+  const choices=shuffled(st.choices||[]);
+  $("#appBody").innerHTML=`<p class="eyebrow">${esc(h.title)} · ${esc(cur.diff)}</p><h2>${PHASES[cur.phase]?PHASES[cur.phase][2]:""} ${esc(ph.title)}</h2>
+  ${stageHTML(h.title+" — "+ph.title)}
+  <div class="phase-track">${h.phases.map((p,i)=>`<div class="phase-pill ${i<cur.phase?"done":i===cur.phase?"now":""}">${i<cur.phase?"✓ ":""}${esc(p.title)}</div>`).join("")}</div>
+  <div class="card"><p style="color:#5a6a82;font-weight:800">${esc(ph.intro||"")}</p>
+  <p class="quiz-q">${esc(st.prompt)}</p>
+  <div class="choices">${choices.map((c,i)=>`<button class="choice" onclick="answerStep(${i})" data-i="${i}"><strong>${i+1}.</strong> ${esc(c.text)}</button>`).join("")}</div>
+  <div id="stepFeedback"></div></div>`;
+  cur.choices=choices;mountStage(h.theme||h.scene,h.title+" — "+ph.title);
+  if(stageScene){stageScene.set({walk:ph.id==="event"?1:0,familyX:ph.id==="recovery"?6:ph.id==="event"?2:-3});
+    if((h.theme||h.scene)==="quake"&&ph.id==="event")stageScene.trauma=S.calm||cur.diff==="calm"?.45:.95;
+    if((h.theme||h.scene)==="fire")stageScene.set({smoke:ph.id==="event"?.85:ph.id==="warning"?.4:.1,dark:.65});
+    if(((h.theme||h.scene)==="flood"||(h.theme||h.scene)==="urban")&&ph.id==="recovery")stageScene.set({water:.3,rain:.15,dark:.1});
+  }
+  subtitle(ph.intro||st.prompt);
+}
+function answerStep(i){const h=cur.hazard,ph=h.phases[cur.phase],st=ph.steps[cur.step],c=cur.choices[i];
+  const btns=$$("#appBody .choice");btns.forEach(b=>b.disabled=true);
+  if(btns[i])btns[i].classList.add(c.safe?"safe-picked":"unsafe-picked");
+  const fb=$("#stepFeedback");
+  if(c.safe){sfx.good();Object.entries(c.score||{}).forEach(([k,v])=>addScore(k,v));
+    if(stageScene)stageScene.set({walk:1,familyX:(stageScene.targets.familyX||0)+2.2});
+    subtitle("The family moves together, safely.");
+    fb.innerHTML=`<div class="feedback good">✅ ${esc(c.feedback||st.learn||"")}</div>
+    <p style="margin-top:16px"><button class="btn" onclick="nextStep()">Continue →</button></p>`;
+  }else{sfx.learn();cur.learns++;
+    fb.innerHTML=`<div class="feedback learn">💛 <strong>Pause and Learn.</strong> ${esc(c.feedback||st.learn||"")} No harm done — this is exactly what practice is for.</div>
+    <p style="margin-top:16px"><button class="btn-warm" onclick="renderStep()">↻ Try this moment again</button></p>`;
+    subtitle("Pause and learn — then try again.")}
+  save();
+}
+function nextStep(){cur.step++;renderStep()}
+function hazardDone(){const h=cur.hazard;const first=!S.done[h.id];S.done[h.id]=1;
+  if(first&&cur.learns===0)addScore("acted",2);
+  unlock("first_drill","First Drill");save();sfx.stamp();
+  const cards=h.learnCards||[];
+  $("#appBody").innerHTML=`<p class="eyebrow">${esc(h.title)} complete</p><h2>🌅 The family is safe — and so is the lesson.</h2>
+  ${stageHTML(h.title+" — Recovery")}
+  <div class="grid g2" style="margin-top:18px">${cards.map(c=>`<div class="card learn-card"><p class="chip">${esc(c.phase)}</p><h3>${esc(c.title)}</h3><p>${esc(c.what)}</p><p><em>${esc(c.why)}</em></p></div>`).join("")}</div>
+  <div class="card" style="margin-top:18px"><h3>Readiness Score: ${totalScore()}/100 · ${rating(totalScore())}</h3>
+  <p>${cur.learns?`You paused to learn ${cur.learns} time${cur.learns>1?"s":""} — that is learning working as designed.`:"A flawless run — the Rashids are impressed."}</p>
+  <button class="btn-warm" onclick="openApp('story')">📖 Story Mode</button>
+  <button class="btn" onclick="openApp('menu')">All modules</button>
+  <button class="btn-ghost" onclick="goHome()">Home</button></div>`;
+  mountStage(h.theme||h.scene,h.title+" — Recovery");
+  if(stageScene)stageScene.set({rain:0,snow:0,smoke:0,fog:0,heat:0,dark:0,water:.25,walk:0,familyX:6});
+  subtitle("[birds at dawn] Everyone is safe. Well practiced.");sfx.chime();
+}
+/* ---------- Go-Bag ---------- */
+let bag={picked:new Set(),timer:null,left:120};
+function gobagView(){bag={picked:new Set((S.gobag&&S.gobag.picked)||[]),timer:null,left:120};
+  $("#appBody").innerHTML=`<p class="eyebrow">Go-Bag Challenge</p><h2>🎒 Pack for the whole family</h2>
+  <p>Tap items to pack them. Limits: <strong>weight ≤ 16</strong> and <strong>space ≤ 18</strong> (game units). Dadi's medicine, Hamza's inhaler and Zoya's supplies matter. Some items are traps.</p>
+  <div class="card" style="margin-bottom:16px"><div class="score-row"><span>Weight</span><div class="meter"><i id="bagW"></i></div><span id="bagWt"></span></div>
+  <div class="score-row" style="margin-top:8px"><span>Space</span><div class="meter"><i id="bagS"></i></div><span id="bagSt"></span></div>
+  <p id="bagTimer" style="font-weight:900"></p></div>
+  <div class="item-grid">${DATA.gobag.map(it=>`<button class="item ${bag.picked.has(it.id)?"in-bag":""}" id="item-${it.id}" onclick="toggleItem('${it.id}')" aria-pressed="${bag.picked.has(it.id)}"><span class="ic">${itemIcon(it)}</span>${esc(it.name)}<br><small>weight ${it.weight} · space ${it.space}</small></button>`).join("")}</div>
+  <div id="bagFeedback"></div>
+  <p style="margin-top:18px"><button class="btn-warm" style="font-size:18px" onclick="finishBag()">✓ Zip the bag</button>
+  <button class="btn-ghost" onclick="openApp('menu')">Back</button></p>`;
+  updateBag();
+  if(!S.calm){bag.timer=setInterval(()=>{bag.left--;const el=$("#bagTimer");if(!el){clearInterval(bag.timer);return}
+    el.textContent="⏱ "+Math.floor(bag.left/60)+":"+String(bag.left%60).padStart(2,"0")+" — no pressure, the bag waits for you.";
+    if(bag.left<=0){clearInterval(bag.timer);finishBag()}},1000)}
+  else $("#bagTimer").textContent="🌿 Calm Mode: no timer.";
+}
+function bagTotals(){let w=0,s=0,imp=0,traps=[];DATA.gobag.forEach(it=>{if(bag.picked.has(it.id)){w+=it.weight;s+=it.space;imp+=it.importance;if(it.trap)traps.push(it)}});return{w,s,imp,traps}}
+function updateBag(){const t=bagTotals();
+  const bw=$("#bagW");if(!bw)return;bw.style.width=clamp(t.w/16*100,0,100)+"%";bw.style.background=t.w>16?"var(--red)":"";
+  $("#bagS").style.width=clamp(t.s/18*100,0,100)+"%";$("#bagS").style.background=t.s>18?"var(--red)":"";
+  $("#bagWt").textContent=t.w+"/16";$("#bagSt").textContent=t.s+"/18"}
+function toggleItem(id){sfx.click();bag.picked.has(id)?bag.picked.delete(id):bag.picked.add(id);
+  const el=$("#item-"+id);if(el){el.classList.toggle("in-bag",bag.picked.has(id));el.setAttribute("aria-pressed",bag.picked.has(id))}updateBag()}
+function finishBag(){if(bag.timer)clearInterval(bag.timer);const t=bagTotals();const over=t.w>16||t.s>18;
+  const maxImp=DATA.gobag.filter(i=>!i.trap).reduce((a,i)=>a+i.importance,0);
+  const pct=over?0:Math.min(100,Math.round(t.imp/100*100));
+  const pts=over?0:Math.round(pct/100*10);
+  if(!S.gobag||pts>(S.gobag.pts||0)){addScore("prepared",pts-(S.gobag?S.gobag.pts||0:0))}
+  S.gobag={picked:[...bag.picked],pts,pct};save();
+  if(pct>=70&&!t.traps.length)unlock("gobag_pro","Go-Bag Pro");
+  sfx.stamp();
+  $("#bagFeedback").innerHTML=`<div class="feedback ${over?"learn":"good"}">${over?"💛 Too heavy or too full to carry safely — a go-bag must be grabbable by one person. Remove something bulky and zip again.":
+    `🎒 Bag readiness <strong>${pct}%</strong>. ${pct>=80?"Excellent packing — the Rashids could leave in minutes.":pct>=55?"A solid bag. Check the notes below for what was missed.":"A start! Essentials like water, medicine and documents matter most."}`}
+    ${t.traps.length?`<br><br><strong>Trap items packed:</strong><ul>${t.traps.map(x=>`<li>${itemIcon(x)} ${esc(x.name)} — ${esc(x.note||"")}</li>`).join("")}</ul>`:""}
+    <br><strong>Packed well:</strong> ${DATA.gobag.filter(i=>bag.picked.has(i.id)&&!i.trap).map(i=>esc(i.name)).join(", ")||"nothing yet"}.
+    </div><p style="margin-top:14px"><button class="btn" onclick="gobagView()">↻ Repack</button> <button class="btn-ghost" onclick="openApp('menu')">All modules</button></p>`;
+  subtitle("Go-bag zipped. Readiness "+pct+" percent.");
+}
+/* ---------- Hazard Hunt ---------- */
+function huntView(){const fixed=Object.keys(S.hunt).length;
+  $("#appBody").innerHTML=`<p class="eyebrow">Home Hazard Hunt</p><h2>🔍 Find it. Fix it. Before it matters.</h2>
+  ${stageHTML("The Rashid home")}
+  <p style="margin-top:14px">Walk the home room by room. Tap a hazard to fix it. Fixed: <strong id="huntCount">${fixed}/${DATA.hunt.length}</strong></p>
+  <div class="grid g2">${DATA.hunt.map(h=>`<div class="card" id="hunt-${h.id}"><p class="chip">${esc(h.room||"Home")}</p><h3>${esc(h.name||h.hazard)}</h3>
+    <p>${S.hunt[h.id]?`✅ <strong>Fixed:</strong> ${esc(h.fix)}`:`Something here could hurt someone in an emergency…`}</p>
+    ${S.hunt[h.id]?"":`<button class="btn btn-small" onclick="fixHazard('${h.id}')">🛠️ Fix it</button>`}</div>`).join("")}</div>
+  <div id="huntFeedback"></div><p style="margin-top:16px"><button class="btn-ghost" onclick="openApp('menu')">Back</button></p>`;
+  mountStage("quake","The Rashid home");if(stageScene)stageScene.set({walk:1,familyX:-2});subtitle("A calm home, full of small fixable hazards.");
+}
+function fixHazard(id){const h=DATA.hunt.find(x=>x.id===id);if(!h||S.hunt[id])return;S.hunt[id]=1;addScore("prepared",1);sfx.good();save();huntView();
+  if(Object.keys(S.hunt).length>=DATA.hunt.length){unlock("hazard_hunter","Hazard Hunter");toast("🏠 Every home hazard fixed!")}}
+/* ---------- Family Plan Builder ---------- */
+function planView(){const p=S.plan||{};
+  const field=(id,label,ph,val)=>`<label for="plan-${id}">${label}</label><input id="plan-${id}" placeholder="${ph}" value="${esc(val||"")}">`;
+  $("#appBody").innerHTML=`<p class="eyebrow">Family Plan Builder</p><h2>🪪 Your Family Emergency Card</h2>
+  <p>Fill what you can. Emergency numbers stay <strong>blank on purpose</strong> — look up your local numbers and write them in by hand. Nothing you type leaves this device.</p>
+  <div class="grid g2"><div class="card">
+  ${field("family","Family name","e.g. The Rashid Family",p.family)}
+  ${field("meet1","Meeting point near home","e.g. The big tree by the school gate",p.meet1)}
+  ${field("meet2","Meeting point if we cannot return home","e.g. Relatives' home / community shelter",p.meet2)}
+  ${field("roles","Who does what","e.g. Ammi: documents · Abbu: go-bag · Sana: alerts",p.roles)}
+  </div><div class="card">
+  ${field("medical","Medical needs & medicines","e.g. Dadi: daily medicine · Hamza: inhaler",p.medical)}
+  ${field("neighbours","Neighbours to check on","e.g. Chacha Rafiq next door",p.neighbours)}
+  ${field("bag","Go-bag location","e.g. By the front door, top shelf",p.bag)}
+  ${field("notes","Anything else","Pets, documents location, routes…",p.notes)}
+  </div></div>
+  <p style="margin-top:18px"><button class="btn-warm" style="font-size:18px" onclick="makeCard()">⬇ Download Family Emergency Card (PNG)</button>
+  <button class="btn-ghost" onclick="openApp('menu')">Back</button></p>
+  <div id="planFeedback"></div>`;
+}
+function readPlan(){const p={};["family","meet1","meet2","roles","medical","neighbours","bag","notes"].forEach(k=>{const el=$("#plan-"+k);p[k]=el?el.value.trim():""});S.plan=p;return p}
+function wrapText(x,text,maxW){const words=String(text||"—").split(/\s+/);const lines=[];let line="";
+  words.forEach(w=>{if(x.measureText(line+" "+w).width>maxW&&line){lines.push(line);line=w}else line=line?line+" "+w:w});if(line)lines.push(line);return lines}
+function makeCard(){const p=readPlan();const filled=Object.values(p).filter(Boolean).length;
+  if(!S.planDone){S.planDone=1;addScore("prepared",6)}unlock("plan_maker","Plan Maker");save();sfx.stamp();
+  const c=document.createElement("canvas");c.width=1080;c.height=1527;const x=c.getContext("2d");
+  x.fillStyle="#fbf7ee";x.fillRect(0,0,1080,1527);
+  x.fillStyle="#1d6a8c";x.fillRect(0,0,1080,210);
+  x.fillStyle="#fff";x.font="800 64px Fraunces, Georgia, serif";x.fillText("Family Emergency Card",60,100);
+  x.font="700 34px Nunito, sans-serif";x.fillText("Tayyar — Be ready before it rises.",60,158);
+  x.fillStyle="#f5a623";x.fillRect(0,210,1080,14);
+  let y=300;const row=(label,val)=>{x.fillStyle="#1d6a8c";x.font="900 30px Nunito, sans-serif";x.fillText(label.toUpperCase(),60,y);y+=14;
+    x.strokeStyle="#ddd0b4";x.lineWidth=3;x.beginPath();x.moveTo(60,y+52);x.lineTo(1020,y+52);x.stroke();
+    x.fillStyle="#1b2430";x.font="600 40px Caveat, cursive";wrapText(x,val||"",920).slice(0,2).forEach((ln,i)=>x.fillText(ln,66,y+44+i*0));y+=108};
+  row("Family",p.family);row("Meeting point near home",p.meet1);row("If we cannot return home",p.meet2);
+  row("Who does what",p.roles);row("Medical needs & medicines",p.medical);row("Neighbours to check on",p.neighbours);row("Go-bag location",p.bag);
+  x.fillStyle="#c0392b";x.font="900 32px Nunito, sans-serif";x.fillText("LOCAL EMERGENCY NUMBERS — look up & write in:",60,y+6);y+=40;
+  ["Rescue / emergency:","Hospital:","Police:","Family contact:"].forEach(l=>{x.fillStyle="#1b2430";x.font="800 32px Nunito, sans-serif";x.fillText(l,60,y+44);
+    x.strokeStyle="#c9b18c";x.beginPath();x.moveTo(430,y+50);x.lineTo(1020,y+50);x.stroke();y+=78});
+  x.fillStyle="#5a6a82";x.font="700 27px Nunito, sans-serif";
+  x.fillText("Educational guide. Follow official warnings and instructions",60,1430);
+  x.fillText("from authorities. Verify details with official sources.",60,1470);
+  download(c,"tayyar-family-emergency-card.png");
+  $("#planFeedback").innerHTML=`<div class="feedback good">🪪 Card downloaded (${filled}/8 sections filled). Print it, write in your local emergency numbers, and put it where everyone can find it.</div>`;
+}
+function download(canvas,name){const a=document.createElement("a");a.download=name;a.href=canvas.toDataURL("image/png");a.click()}
+/* ---------- Myth vs Fact / Alert Reader / Hero / Learn ---------- */
+let quiz=null;
+function quizView(kind,items,title,intro,onDone){quiz={kind,items:shuffled(items),i:0,right:0,onDone};
+  $("#appBody").innerHTML=`<p class="eyebrow">${esc(title)}</p><h2>${esc(title)}</h2><p>${esc(intro)}</p><div class="card" id="quizCard"></div>
+  <p style="margin-top:14px"><button class="btn-ghost" onclick="openApp('menu')">Back</button></p>`;renderQuiz()}
+function renderQuiz(){const c=$("#quizCard");if(!c)return;
+  if(quiz.i>=quiz.items.length){c.innerHTML=`<h3>🌟 ${quiz.right}/${quiz.items.length} safer answers</h3><p>Every correction here is a habit that protects someone.</p>
+    <button class="btn-warm" onclick="openApp('menu')">All modules</button>`;if(quiz.onDone)quiz.onDone(quiz.right,quiz.items.length);return}
+  const it=quiz.items[quiz.i];
+  if(quiz.kind==="myths"){c.innerHTML=`<p class="chip">Myth ${quiz.i+1} of ${quiz.items.length}</p><p class="quiz-q">“${esc(it.myth)}”</p>
+    <div class="choices"><button class="choice" onclick="answerMyth(true)">🤔 Sounds true</button><button class="choice" onclick="answerMyth(false)">🧠 That's a myth</button></div><div id="quizFb"></div>`}
+  else if(quiz.kind==="alerts"){const ch=shuffled(it.choices||[]);quiz.choices=ch;
+    c.innerHTML=`<div class="alert-banner alert-${esc(it.level)}">${esc(it.title)}<br><span style="font-weight:700">${esc(it.message)}</span></div>
+    <p class="quiz-q" style="margin-top:16px">What should the family do?</p>
+    <div class="choices">${ch.map((x,i)=>`<button class="choice" onclick="answerAlert(${i})"><strong>${i+1}.</strong> ${esc(x.text)}</button>`).join("")}</div><div id="quizFb"></div>`}
+  else{const ch=shuffled(it.choices);quiz.choices=ch;
+    c.innerHTML=`<p class="chip">Task ${quiz.i+1} of ${quiz.items.length}</p><p class="quiz-q">${esc(it.prompt)}</p>
+    <div class="choices">${ch.map((x,i)=>`<button class="choice" onclick="answerHero(${i})"><strong>${i+1}.</strong> ${esc(x.text)}</button>`).join("")}</div><div id="quizFb"></div>`}
+}
+function quizFeedback(good,html){const fb=$("#quizFb");if(fb)fb.innerHTML=`<div class="feedback ${good?"good":"learn"}">${html}</div>
+  <p style="margin-top:14px"><button class="btn" onclick="quiz.i++;renderQuiz()">Next →</button></p>`;
+  $$("#quizCard .choice").forEach(b=>b.disabled=true)}
+function answerMyth(saidTrue){const it=quiz.items[quiz.i];const good=!saidTrue;if(good){quiz.right++;addScore("informed",1);sfx.good()}else sfx.learn();save();
+  quizFeedback(good,`${good?"✅ Correct — that is a myth.":"💛 Pause and Learn — that one is a myth."}<br><strong>${esc(it.fact)}</strong><br>${esc(it.why||"")}`)}
+function answerAlert(i){const c=quiz.choices[i];if(c.safe){quiz.right++;addScore("informed",1);sfx.good()}else sfx.learn();save();
+  quizFeedback(c.safe,`${c.safe?"✅":"💛"} ${esc(c.feedback||"")}`)}
+function answerHero(i){const c=quiz.choices[i];if(c.safe){quiz.right++;addScore("cared",2);sfx.good()}else sfx.learn();save();
+  quizFeedback(c.safe,`${c.safe?"🤝":"💛"} ${esc(c.feedback||"")}`)}
+function mythsView(){quizView("myths",DATA.myths,"🧠 Myth vs Fact","Eight common beliefs, kindly corrected. Is each statement true, or a myth?",
+  ()=>unlock("myth_buster","Myth Buster"))}
+function alertsView(){quizView("alerts",DATA.alerts,"🚦 Alert Reader","Green, yellow, orange, red — match the action to the alert level, like reading a river gauge.",
+  ()=>unlock("alert_reader","Alert Reader"))}
+const HERO_TASKS=[
+{prompt:"Chacha Rafiq lives alone and a flood warning has arrived. The kind, safe move?",choices:[{text:"Visit early, help him pack medicine, and walk with him to high ground",safe:true,feedback:"Early help, together, by a safe route — that is neighbourhood care."},{text:"Wait until water reaches his door, then wade in",safe:false,feedback:"Pause and Learn: help early, before water arrives — never wade in."}]},
+{prompt:"A family at the shelter has no drinking water. You have extra stored water.",choices:[{text:"Share safe water and tell organisers who needs more",safe:true,feedback:"Sharing plus telling organisers gets help to everyone."},{text:"Keep it all; your family might need it next week",safe:false,feedback:"Pause and Learn: shared safe water prevents illness today."}]},
+{prompt:"Children are scared during a storm at the shelter. You can…",choices:[{text:"Sit with them, tell a story, keep routines calm and familiar",safe:true,feedback:"Calm presence is real help for children."},{text:"Tell them frightening stories about past floods",safe:false,feedback:"Pause and Learn: hope and calm protect children's hearts."}]},
+{prompt:"You hear an official warning that your street has not heard yet.",choices:[{text:"Share it clearly with neighbours and check elders understood",safe:true,feedback:"A warning shared is time given to everyone."},{text:"Keep it to yourself to avoid panic",safe:false,feedback:"Pause and Learn: calm, clear sharing prevents panic."}]},
+{prompt:"After a heat wave day, an elderly neighbour's curtains are still closed at noon.",choices:[{text:"Knock, check on them, offer water and help if needed",safe:true,feedback:"A simple knock can save a life in heat."},{text:"Assume they are enjoying a long sleep",safe:false,feedback:"Pause and Learn: unusual quiet in heat deserves a check."}]}];
+function heroView(){quizView("hero",HERO_TASKS,"🤝 Neighborhood Hero","Small helping tasks, done early and safely.",
+  ()=>unlock("kind_neighbour","Kind Neighbour"))}
+function learnView(){const cards=[];DATA.hazards.forEach(h=>(h.learnCards||[]).forEach(c=>cards.push({hazard:h.title,icon:h.icon,...c})));
+  $("#appBody").innerHTML=`<p class="eyebrow">Learn Library</p><h2>📚 Before, during, after</h2>
+  <p>Plain-language cards for every hazard. Guidance is educational — verify details with official sources.</p>
+  <div class="diff-row">${["all","before","during","after","prepare","warning","event","recovery"].map(p=>`<button aria-pressed="${p==="all"}" onclick="filterLearn('${p}',this)">${p==="all"?"All phases":p[0].toUpperCase()+p.slice(1)}</button>`).join("")}</div>
+  <div class="grid g3" id="learnGrid">${cards.map(c=>`<div class="card learn-card" data-phase="${esc(c.phase)}"><p class="chip">${c.icon||""} ${esc(c.hazard)} · ${esc(c.phase)}</p><h3>${esc(c.title)}</h3><p>${esc(c.what)}</p><p><em>${esc(c.why)}</em></p></div>`).join("")}</div>
+  <h3 style="margin-top:34px">Glossary</h3>
+  <div class="grid g3">${DATA.glossary.map(g=>`<div class="card"><h3>${esc(g.term)}</h3><p>${esc(g.definition)}</p></div>`).join("")}</div>
+  <h3 style="margin-top:34px">Official sources to verify with</h3>
+  <div class="card">${DATA.sources.map(s=>`<p><strong>${esc(s.name)}</strong> — ${esc(s.what||"")}${s.url?` · <a href="${esc(s.url)}" target="_blank" rel="noopener">official site</a>`:""}</p>`).join("")}
+  <p><strong>Educational guide. Follow official warnings and instructions from authorities.</strong></p></div>
+  <p style="margin-top:16px"><button class="btn-ghost" onclick="openApp('menu')">Back</button></p>`}
+function filterLearn(p,btn){$$(".diff-row button").forEach(b=>b.setAttribute("aria-pressed","false"));btn.setAttribute("aria-pressed","true");
+  $$("#learnGrid .learn-card").forEach(c=>c.style.display=(p==="all"||c.dataset.phase===p)?"":"none")}
+/* ---------- certificate, share, passport ---------- */
+function certCanvas(){const t=totalScore();const c=document.createElement("canvas");c.width=1600;c.height=1131;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1600,1131);g.addColorStop(0,"#eaf5f9");g.addColorStop(1,"#fdf3e0");x.fillStyle=g;x.fillRect(0,0,1600,1131);
+  x.strokeStyle="#1d6a8c";x.lineWidth=10;x.strokeRect(46,46,1508,1039);
+  x.strokeStyle="#f5a623";x.lineWidth=4;x.strokeRect(72,72,1456,987);
+  x.textAlign="center";x.fillStyle="#1d6a8c";x.font="800 54px Fraunces, Georgia, serif";x.fillText("TAYYAR · DISASTER-READY PAKISTAN",800,190);
+  x.fillStyle="#1b2430";x.font="800 92px Fraunces, Georgia, serif";x.fillText("Certificate of Readiness",800,330);
+  x.font="700 40px Nunito, sans-serif";x.fillStyle="#46536a";x.fillText("Awarded for practicing preparedness with the Rashid family",800,410);
+  x.beginPath();x.arc(800,620,150,0,7);x.fillStyle="#fffdf7";x.fill();x.lineWidth=20;x.strokeStyle="#2e9e6b";x.stroke();
+  x.fillStyle="#1b2430";x.font="800 120px Fraunces, Georgia, serif";x.fillText(String(t),800,660);
+  x.font="900 34px Nunito, sans-serif";x.fillStyle="#1d6a8c";x.fillText("/ 100",800,716);
+  x.fillStyle="#e8742a";x.font="800 56px Fraunces, Georgia, serif";x.fillText(rating(t),800,860);
+  x.save();x.translate(1280,880);x.rotate(-.18);x.strokeStyle="#c0392b";x.lineWidth=7;x.strokeRect(-190,-62,380,124);
+  x.fillStyle="#c0392b";x.font="900 52px Nunito, sans-serif";x.fillText("TAYYAR ✓",0,18);x.restore();
+  x.fillStyle="#5a6a82";x.font="700 30px Nunito, sans-serif";
+  x.fillText("Be ready before it rises. · Educational guide — follow official warnings and instructions from authorities.",800,1000);
+  x.textAlign="left";return c}
+function shareScore(){const t=totalScore();const text=`My Tayyar Readiness Score is ${t}/100 (${rating(t)}). Be ready before it rises — practice floods, earthquakes, heat waves and more, and build your family plan.`;
+  if(navigator.share){navigator.share({title:"Tayyar Readiness Score",text}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>toast("📋 Score copied — share it with your family group."))}
+  else toast(text)}
+function passportView(){openApp("menu");const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  $("#appBody").innerHTML=`<p class="eyebrow">Passport code</p><h2>🔑 Save or restore your progress</h2>
+  <div class="card"><label for="passportOut">Your code (copy and keep it safe)</label>
+  <textarea id="passportOut" rows="4" readonly>${code}</textarea>
+  <button class="btn btn-small" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('passportOut').value);toast('📋 Passport code copied.')">Copy code</button>
+  <hr style="margin:24px 0;border:1px solid #eee4cf">
+  <label for="passportIn">Restore from a code</label><textarea id="passportIn" rows="4" placeholder="Paste a passport code…"></textarea>
+  <button class="btn-warm btn-small" onclick="restorePassport()">Restore progress</button>
+  <p style="color:#5a6a82;font-weight:700">The code contains only game progress and settings. Nothing is uploaded.</p></div>
+  <p style="margin-top:14px"><button class="btn-ghost" onclick="goHome()">Home</button></p>`}
+function restorePassport(){try{const v=$("#passportIn").value.trim();const obj=JSON.parse(decodeURIComponent(escape(atob(v))));
+  S=Object.assign(S,obj);save();applySettings();toast("✅ Progress restored. Readiness "+totalScore()+"/100.");openApp("menu")}
+  catch(e){toast("That code could not be read — check it and try again.")}}
+/* ---------- settings & wiring ---------- */
+function applySettings(){
+  $("#calmToggle").setAttribute("aria-pressed",S.calm);$("#soundToggle").setAttribute("aria-pressed",S.sound);$("#liteToggle").setAttribute("aria-pressed",S.lite);
+  $("#soundToggle").textContent=S.sound?"🔊 Sound":"🔇 Muted";
+  if(!S.sound&&musicEl){musicEl.pause();musicEl=null}
+}
+$("#calmToggle").onclick=()=>{S.calm=!S.calm;save();applySettings();toast(S.calm?"🌿 Calm Mode on — no timers, gentler scenes.":"Calm Mode off.")};
+$("#soundToggle").onclick=()=>{S.sound=!S.sound;save();applySettings();if(S.sound){audio();startMusic();sfx.chime()}};
+$("#liteToggle").onclick=()=>{S.lite=!S.lite;save();applySettings();toast(S.lite?"🪶 Lite mode — 2.5D scenes, same choices.":"Full 3D mode.");location.reload()};
+$("#startBtn").onclick=()=>openApp("menu");
+$("#startBtn2").onclick=()=>openApp("menu");
+$("#checkBtn").onclick=()=>{$("#check").scrollIntoView({behavior:REDUCED?"auto":"smooth"})};
+$("#homeBtn").onclick=goHome;
+$("#certBtn").onclick=()=>{download(certCanvas(),"tayyar-certificate.png");sfx.stamp();toast("🏅 Certificate downloaded.")};
+$("#shareBtn").onclick=shareScore;
+$("#passportBtn").onclick=passportView;
+document.addEventListener("keydown",e=>{
+  if($("#app").style.display!=="block")return;
+  if(/^[1-9]$/.test(e.key)){const btns=$$("#appBody .choice:not([disabled])");const b=btns[+e.key-1];if(b)b.click()}
+  if(e.key==="Escape")goHome();
+});
+/* hero scene + the turn */
+function initHero(){
+  heroScene=new TayyarScene($("#gl"),"flood");
+  heroScene.set({water:.14,familyX:-4,walk:1});
+  const hero=$("#hero");
+  hero.addEventListener("pointermove",e=>{if(heroScene)heroScene.mouseX=(e.clientX/innerWidth-.5)*2});
+  let turned=false;
+  const startTurn=()=>{if(turned||!heroScene||S.calm||REDUCED)return;turned=true;heroScene.params.turn=0;heroScene.targets.turn=16;
+    subtitle("[clouds gather, rain begins] The river rises — the family walks to high ground.")};
+  setTimeout(startTurn,4000);
+  $("#skipTurn").onclick=()=>{turned=true;if(heroScene){heroScene.params.turn=-1;heroScene.targets.turn=-1;
+    heroScene.set({rain:0,dark:0,water:.3,walk:0,familyX:5})}subtitle("[dawn] Safe on high ground.");$("#skipTurn").style.display="none"};
+  const art=$("#heroArt");if(art)art.onload=()=>{if(heroScene)art.style.opacity=heroScene.lite?.55:0};
+}
+applySettings();renderLanding();initHero();loadData();
+</script>
+</body>
+</html>

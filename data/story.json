@@ -1,0 +1,124 @@
+{
+  "title": "The Rashid Family Year",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area. All characters and places are fictional.",
+  "family": [
+    {
+      "id": "tariq",
+      "name": "Tariq (Abbu)",
+      "role": "Father, a driver",
+      "desc": "Practical and optimistic, sometimes overconfident; learning that turning back early is strength.",
+      "need": "A clear plan he can follow under pressure"
+    },
+    {
+      "id": "nasreen",
+      "name": "Nasreen (Ammi)",
+      "role": "Mother, a school teacher",
+      "desc": "Organized keeper of the family documents folder; calm voice of the plan.",
+      "need": "Documents, medicines and baby supplies ready to grab"
+    },
+    {
+      "id": "dadi",
+      "name": "Dadi",
+      "role": "Grandmother",
+      "desc": "Wise and funny storyteller who uses a cane and takes daily medicine.",
+      "need": "Daily medicine, mobility support, warmth and shade"
+    },
+    {
+      "id": "sana",
+      "name": "Sana",
+      "role": "Daughter, 16",
+      "desc": "Tech-savvy reader of official alerts; a natural helper.",
+      "need": "Charged phone and official information sources"
+    },
+    {
+      "id": "hamza",
+      "name": "Hamza",
+      "role": "Son, 8",
+      "desc": "Curious question-asker with mild asthma.",
+      "need": "Inhaler accessible, used as prescribed by his doctor"
+    },
+    {
+      "id": "zoya",
+      "name": "Zoya",
+      "role": "Baby daughter",
+      "desc": "Smallest Rashid; needs milk, diapers and a blanket.",
+      "need": "Baby supplies, warmth, safe water and close care"
+    },
+    {
+      "id": "mitho",
+      "name": "Mitho",
+      "role": "The family cat",
+      "desc": "Comic relief who hides in the worst places at the worst times.",
+      "need": "A carrier and a plan that never sends people back into danger"
+    },
+    {
+      "id": "rafiq",
+      "name": "Chacha Rafiq",
+      "role": "Neighbour, elderly shopkeeper",
+      "desc": "Lives alone; proud, kind, and sometimes reluctant to ask for help.",
+      "need": "Regular check-ins, especially in heat, cold and floods"
+    },
+    {
+      "id": "shehnaz",
+      "name": "Baji Shehnaz",
+      "role": "Neighbour, a nurse",
+      "desc": "Calm health knowledge for the lane; always says seek medical help when in doubt.",
+      "need": "A lane that listens to health advice early"
+    },
+    {
+      "id": "khan_family",
+      "name": "The Khan Family",
+      "role": "Neighbours",
+      "desc": "Warm neighbours whose child uses a wheelchair; experts in accessible routes.",
+      "need": "Step-free routes, help on muddy paths, and being included in plans"
+    }
+  ],
+  "chapters": [
+    {
+      "hazard": "h01_river_flood",
+      "title": "Chapter 1: The River Rises",
+      "intro": "Monsoon rain swells the river by the village. The Rashids pack their go-bag, heed the warning, and walk together to the school on higher ground."
+    },
+    {
+      "hazard": "h02_urban_flood",
+      "title": "Chapter 2: Rain in the City",
+      "intro": "Visiting cousins in the city, the family learns why underpasses, drains and electric poles in floodwater are best avoided."
+    },
+    {
+      "hazard": "h03_earthquake",
+      "title": "Chapter 3: The Morning the Cups Rattled",
+      "intro": "A calm breakfast, a sudden rumble, and Drop, Cover and Hold On — then the meeting point and an aftershock."
+    },
+    {
+      "hazard": "h04_heat_wave",
+      "title": "Chapter 4: The Hottest Afternoon",
+      "intro": "Extreme heat, a power cut, and a lane that learns shade, water, rest and checking on elders."
+    },
+    {
+      "hazard": "h05_house_fire",
+      "title": "Chapter 5: The Alarm at Night",
+      "intro": "A smoke alarm wakes the family. Low under smoke, out the second exit, and a head-count at the meeting point."
+    },
+    {
+      "hazard": "h06_landslide",
+      "title": "Chapter 6: Signs on the Slope",
+      "intro": "On a hill road in heavy rain, Sana spots a crack and a tilted pole — and the family turns back in time."
+    },
+    {
+      "hazard": "h07_smog",
+      "title": "Chapter 7: The Hazy Week",
+      "intro": "Brown-grey air settles over the city. Masks, indoor games, and extra care for Hamza's breathing."
+    },
+    {
+      "hazard": "h08_cold_wave",
+      "title": "Chapter 8: The Coldest Night",
+      "intro": "In a hill town, layers, blankets and safe heating carry the family — and Chacha Rafiq — through bitter cold."
+    }
+  ]
+}

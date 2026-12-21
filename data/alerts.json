@@ -1,0 +1,550 @@
+{
+  "title": "Alert Reader — practice alerts",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch"
+  ],
+  "note": "All alerts are fictional teaching examples with generic design and no real agency branding. Follow official warnings in real life.",
+  "levels": [
+    {
+      "level": "yellow",
+      "meaning": "Be aware: conditions may develop; check official updates and prepare."
+    },
+    {
+      "level": "orange",
+      "meaning": "Be ready: hazardous conditions likely; prepare to act and follow official advice."
+    },
+    {
+      "level": "red",
+      "meaning": "Act now: dangerous conditions expected or happening; follow official instructions immediately."
+    }
+  ],
+  "alerts": [
+    {
+      "id": "a01",
+      "hazard": "h01_river_flood",
+      "level": "orange",
+      "title": "River Flood Warning (practice)",
+      "message": "Heavy rain is raising the river. Families near the bank should prepare to move to higher ground.",
+      "action": "Pack the go-bag and prepare to leave early.",
+      "choices": [
+        {
+          "text": "Pack documents, medicines and baby supplies, and prepare to leave",
+          "safe": true,
+          "feedback": "Yes — early preparation makes early departure calm."
+        },
+        {
+          "text": "Wait to see how high the water gets",
+          "safe": false,
+          "feedback": "Pause and learn: leaving early on warnings is safest."
+        },
+        {
+          "text": "Go to the bridge to watch the river",
+          "safe": false,
+          "feedback": "Pause and learn: banks and bridges are dangerous in flood warnings."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a02",
+      "hazard": "h01_river_flood",
+      "level": "red",
+      "title": "River Flood Emergency (practice)",
+      "message": "River water is entering low-lying areas. Move to higher ground now and avoid floodwater.",
+      "action": "Move to higher ground immediately; never cross floodwater.",
+      "choices": [
+        {
+          "text": "Take the dry path to the school on higher ground",
+          "safe": true,
+          "feedback": "Yes — dry path, higher ground, together."
+        },
+        {
+          "text": "Wade through the flooded field as a shortcut",
+          "safe": false,
+          "feedback": "Pause and learn: never walk through floodwater."
+        },
+        {
+          "text": "Stay home and move furniture upstairs",
+          "safe": false,
+          "feedback": "Pause and learn: a red alert means move to safety now."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a03",
+      "hazard": "h02_urban_flood",
+      "level": "orange",
+      "title": "Heavy Rain Warning (practice)",
+      "message": "Very heavy rain is expected in the city. Low-lying streets and underpasses may flood.",
+      "action": "Delay travel and avoid underpasses.",
+      "choices": [
+        {
+          "text": "Delay the trip and keep phones charged",
+          "safe": true,
+          "feedback": "Yes — waiting out heavy rain is a strong decision."
+        },
+        {
+          "text": "Drive through the underpass before it fills",
+          "safe": false,
+          "feedback": "Pause and learn: underpasses flood fast. Avoid them."
+        },
+        {
+          "text": "Park in the lowest street to save walking",
+          "safe": false,
+          "feedback": "Pause and learn: park on higher ground in heavy rain."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a04",
+      "hazard": "h02_urban_flood",
+      "level": "red",
+      "title": "Urban Flooding Alert (practice)",
+      "message": "Streets are flooded in several areas. Avoid travel and keep away from electric poles and cables in water.",
+      "action": "Stay on dry ground; keep away from electricity in water.",
+      "choices": [
+        {
+          "text": "Wait on raised dry ground and phone family",
+          "safe": true,
+          "feedback": "Yes — patience and a phone call beat a risky crossing."
+        },
+        {
+          "text": "Hold a pole to cross the flooded lane",
+          "safe": false,
+          "feedback": "Pause and learn: never touch poles or cables in floodwater."
+        },
+        {
+          "text": "Let children play in the flooded street",
+          "safe": false,
+          "feedback": "Pause and learn: open drains hide under floodwater."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a05",
+      "hazard": "h03_earthquake",
+      "level": "yellow",
+      "title": "Earthquake Preparedness Reminder (practice)",
+      "message": "Earthquakes cannot be predicted. Secure tall furniture and practise Drop, Cover and Hold On.",
+      "action": "Secure furniture and practise the drill.",
+      "choices": [
+        {
+          "text": "Fix the tall cupboard and practise with the family",
+          "safe": true,
+          "feedback": "Yes — preparation today protects tomorrow."
+        },
+        {
+          "text": "Wait for a prediction before preparing",
+          "safe": false,
+          "feedback": "Pause and learn: earthquakes cannot be predicted; prepare in advance."
+        },
+        {
+          "text": "Move heavy items to top shelves",
+          "safe": false,
+          "feedback": "Pause and learn: heavy items belong low."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a06",
+      "hazard": "h03_earthquake",
+      "level": "red",
+      "title": "Aftershock Advisory (practice)",
+      "message": "Aftershocks may follow the earthquake. Stay in open areas and re-enter buildings only when officials say it is safe.",
+      "action": "Stay in the open; wait for official clearance.",
+      "choices": [
+        {
+          "text": "Wait at the open meeting point",
+          "safe": true,
+          "feedback": "Yes — open ground until officials clear buildings."
+        },
+        {
+          "text": "Go back inside for valuables",
+          "safe": false,
+          "feedback": "Pause and learn: aftershocks and hidden damage make return risky."
+        },
+        {
+          "text": "Shelter under a balcony",
+          "safe": false,
+          "feedback": "Pause and learn: balconies can shed debris. Choose open ground."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a07",
+      "hazard": "h04_heat_wave",
+      "level": "orange",
+      "title": "Heat Wave Warning (practice)",
+      "message": "Extreme heat is expected. Drink water regularly, rest in shade, and check on elderly neighbours.",
+      "action": "Hydrate, rest in shade, check on neighbours.",
+      "choices": [
+        {
+          "text": "Store water and ORS, plan errands for cooler hours",
+          "safe": true,
+          "feedback": "Yes — water, shade and cooler hours."
+        },
+        {
+          "text": "Schedule outdoor work at midday",
+          "safe": false,
+          "feedback": "Pause and learn: midday heat is most dangerous."
+        },
+        {
+          "text": "Leave the baby in the parked car briefly",
+          "safe": false,
+          "feedback": "Pause and learn: never leave anyone in a parked car in heat."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a08",
+      "hazard": "h04_heat_wave",
+      "level": "red",
+      "title": "Extreme Heat Emergency (practice)",
+      "message": "Dangerous heat continues. Confusion, vomiting or fainting in heat needs immediate medical help.",
+      "action": "Cool anyone unwell and seek medical help immediately.",
+      "choices": [
+        {
+          "text": "Move an unwell neighbour to shade, cool with wet cloths, seek medical help",
+          "safe": true,
+          "feedback": "Yes — shade, cooling and medical help."
+        },
+        {
+          "text": "Wrap them in a blanket to rest",
+          "safe": false,
+          "feedback": "Pause and learn: blankets trap heat. Cool the body instead."
+        },
+        {
+          "text": "Wait until evening to see if they improve",
+          "safe": false,
+          "feedback": "Pause and learn: danger signs in heat need help immediately."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a09",
+      "hazard": "h05_house_fire",
+      "level": "yellow",
+      "title": "Fire Safety Reminder (practice)",
+      "message": "Test smoke alarms and keep two ways out of your home clear.",
+      "action": "Test alarms; clear exits.",
+      "choices": [
+        {
+          "text": "Test alarms and clear the blocked exit",
+          "safe": true,
+          "feedback": "Yes — working alarms and clear exits save lives."
+        },
+        {
+          "text": "Store boxes in front of the second exit",
+          "safe": false,
+          "feedback": "Pause and learn: exits must stay clear, always."
+        },
+        {
+          "text": "Remove alarm batteries to stop beeping",
+          "safe": false,
+          "feedback": "Pause and learn: fix the cause; never disable alarms."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a10",
+      "hazard": "h05_house_fire",
+      "level": "red",
+      "title": "House Fire — Act Now (practice)",
+      "message": "Smoke is filling the home. Get low under smoke, get out, stay out, and call emergency services from outside.",
+      "action": "Get out, stay out, call from outside.",
+      "choices": [
+        {
+          "text": "Wake everyone, crawl low, leave, call from outside",
+          "safe": true,
+          "feedback": "Yes — low, out, and call from safety."
+        },
+        {
+          "text": "Gather valuables before leaving",
+          "safe": false,
+          "feedback": "Pause and learn: people before things, always."
+        },
+        {
+          "text": "Go back in for the cat",
+          "safe": false,
+          "feedback": "Pause and learn: never go back in; tell firefighters about pets."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a11",
+      "hazard": "h06_landslide",
+      "level": "orange",
+      "title": "Landslide Risk Warning (practice)",
+      "message": "Heavy rain on steep slopes may trigger landslides. Avoid mountain roads and watch for cracks, tilts and muddy streams.",
+      "action": "Avoid slope roads; watch for warning signs.",
+      "choices": [
+        {
+          "text": "Delay the hill journey and check official road reports",
+          "safe": true,
+          "feedback": "Yes — delayed journeys are safe journeys."
+        },
+        {
+          "text": "Take the steep valley shortcut",
+          "safe": false,
+          "feedback": "Pause and learn: steep shortcuts are risky in heavy rain."
+        },
+        {
+          "text": "Stop under the slope to rest",
+          "safe": false,
+          "feedback": "Pause and learn: never stop beneath a wet steep slope."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a12",
+      "hazard": "h06_landslide",
+      "level": "red",
+      "title": "Landslide Alert (practice)",
+      "message": "Debris has covered the mountain road. Do not cross debris; turn back or wait in a safe place away from slopes.",
+      "action": "Turn back; never cross debris.",
+      "choices": [
+        {
+          "text": "Turn back to a safe place and report the debris",
+          "safe": true,
+          "feedback": "Yes — turn back and report; more may follow."
+        },
+        {
+          "text": "Drive slowly over the debris",
+          "safe": false,
+          "feedback": "Pause and learn: debris can shift without warning."
+        },
+        {
+          "text": "Walk across to test it",
+          "safe": false,
+          "feedback": "Pause and learn: keep off fresh debris entirely."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a13",
+      "hazard": "h07_smog",
+      "level": "orange",
+      "title": "Poor Air Quality Warning (practice)",
+      "message": "Air quality is poor. Limit outdoor exertion, especially for children, elders and people with breathing problems.",
+      "action": "Limit outdoor exertion; mask up for essential trips.",
+      "choices": [
+        {
+          "text": "Move children's play indoors and mask up outside",
+          "safe": true,
+          "feedback": "Yes — indoor play and well-fitting masks."
+        },
+        {
+          "text": "Send children for outdoor races",
+          "safe": false,
+          "feedback": "Pause and learn: exertion in smog harms lungs."
+        },
+        {
+          "text": "Burn garden waste to clear it",
+          "safe": false,
+          "feedback": "Pause and learn: burning adds to smog."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a14",
+      "hazard": "h07_smog",
+      "level": "red",
+      "title": "Very Poor Air Alert (practice)",
+      "message": "Air quality is very poor. Stay indoors where possible, keep windows closed during the worst periods, and seek medical help for breathing trouble.",
+      "action": "Stay indoors; seek medical help for breathing trouble.",
+      "choices": [
+        {
+          "text": "Keep Hamza indoors with his inhaler accessible, used as prescribed by his doctor",
+          "safe": true,
+          "feedback": "Yes — indoors, inhaler as prescribed, medical help if trouble continues."
+        },
+        {
+          "text": "Open all windows wide all day",
+          "safe": false,
+          "feedback": "Pause and learn: closed windows during the worst periods keep some pollution out."
+        },
+        {
+          "text": "Exercise hard outdoors to clear lungs",
+          "safe": false,
+          "feedback": "Pause and learn: exertion in smog worsens breathing."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a15",
+      "hazard": "h08_cold_wave",
+      "level": "orange",
+      "title": "Cold Wave Warning (practice)",
+      "message": "Extreme cold is expected. Layer up, store blankets and supplies, and check on elderly neighbours.",
+      "action": "Layers, supplies, neighbour check-ins.",
+      "choices": [
+        {
+          "text": "Prepare blankets, warm clothes and check on Chacha Rafiq",
+          "safe": true,
+          "feedback": "Yes — warmth, supplies and check-ins."
+        },
+        {
+          "text": "Plan to seal rooms tight with heaters inside",
+          "safe": false,
+          "feedback": "Pause and learn: heaters need ventilation; sealed rooms risk carbon monoxide."
+        },
+        {
+          "text": "Store nothing; shops are always open",
+          "safe": false,
+          "feedback": "Pause and learn: cold can close roads and shops."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    },
+    {
+      "id": "a16",
+      "hazard": "h08_cold_wave",
+      "level": "red",
+      "title": "Extreme Cold Emergency (practice)",
+      "message": "Dangerous cold with possible power cuts. Never run gas, coal or engine heat in closed or sleeping rooms. Confusion or cold skin needs immediate medical help.",
+      "action": "Safe warmth only; seek medical help for danger signs.",
+      "choices": [
+        {
+          "text": "Layers, blankets, one room together, heaters ventilated and off before sleep",
+          "safe": true,
+          "feedback": "Yes — safe warmth and ventilation."
+        },
+        {
+          "text": "Light coal in the sealed bedroom",
+          "safe": false,
+          "feedback": "Pause and learn: coal in closed rooms produces carbon monoxide."
+        },
+        {
+          "text": "Run the car engine in the closed garage",
+          "safe": false,
+          "feedback": "Pause and learn: engine exhaust indoors is deadly."
+        }
+      ],
+      "fictional": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch"
+      ],
+      "note": "Fictional practice alert with generic design. Real alerts come from authorities in your area."
+    }
+  ]
+}

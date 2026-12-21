@@ -1,0 +1,720 @@
+{
+  "id": "h02_urban_flood",
+  "title": "Urban Flooding",
+  "tagline": "Rain in the city: slow down, stay out of the water.",
+  "icon": "city_rain",
+  "scene": "scene_urban_flood",
+  "timeOfDay": "afternoon",
+  "weather": "rain_heavy",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Monsoon",
+      "intro": "The Rashids are visiting cousins in the city. Dark clouds gather over the lane.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What is a smart preparation for city rain?",
+          "choices": [
+            {
+              "text": "Keep phones charged and know a route home that avoids underpasses",
+              "safe": true,
+              "feedback": "Yes — charged phones and a route that avoids low spots are simple, strong preparation.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Park the motorbike in the underpass to keep it dry",
+              "safe": false,
+              "feedback": "Pause and learn: underpasses fill quickly in heavy rain. Park on higher ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Store valuables and documents on the floor",
+              "safe": false,
+              "feedback": "Pause and learn: move valuables and documents up high, away from water that may enter.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Charged phones and a known safe route help in sudden city flooding."
+        },
+        {
+          "id": "s2",
+          "prompt": "At home, where should important things go before heavy rain?",
+          "choices": [
+            {
+              "text": "Up on shelves and beds, away from the floor",
+              "safe": true,
+              "feedback": "Right — up and away from the floor keeps documents and electronics safer.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "In a pile by the front door",
+              "safe": false,
+              "feedback": "Pause and learn: water enters at doors first. Move important things up and inward.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Outside in the courtyard under a sheet",
+              "safe": false,
+              "feedback": "Pause and learn: courtyards collect rainwater. Keep important things inside and raised.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Moving things upward protects them from water entering the home."
+        },
+        {
+          "id": "s3",
+          "prompt": "Sana checks the weather. What should she look for?",
+          "choices": [
+            {
+              "text": "Official weather warnings and advice for the city",
+              "safe": true,
+              "feedback": "Yes — official warnings are the ones to act on.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A viral video from another country",
+              "safe": false,
+              "feedback": "Pause and learn: videos from elsewhere do not describe your street. Check official local warnings.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; city rain is never a problem",
+              "safe": false,
+              "feedback": "Pause and learn: city streets can flood quickly when drains cannot cope. Warnings help you plan.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Official warnings tell you what is expected and what to do."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "Heavy Rain Warning",
+      "intro": "An official warning says heavy rain is expected and low-lying streets may flood.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Tariq planned to drive across the city. What is wisest?",
+          "choices": [
+            {
+              "text": "Delay the trip until the rain eases and roads are reported clear",
+              "safe": true,
+              "feedback": "Yes — waiting is a strong, safe decision in heavy rain.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Drive faster to beat the rain",
+              "safe": false,
+              "feedback": "Pause and learn: speed on wet, flooded roads is dangerous. Delay or slow right down.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Take the underpass route; it is usually quicker",
+              "safe": false,
+              "feedback": "Pause and learn: underpasses are among the first places to flood. Avoid them in heavy rain.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Delaying travel in heavy rain avoids flooded roads and underpasses."
+        },
+        {
+          "id": "s2",
+          "prompt": "Water is rising in the lane. What about the electric poles?",
+          "choices": [
+            {
+              "text": "Keep well away from poles, cables and anything electrical in the water",
+              "safe": true,
+              "feedback": "Exactly. Fallen or damaged cables in water can be deadly — keep distance and report them.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Hold the pole to steady yourself while crossing",
+              "safe": false,
+              "feedback": "Pause and learn: never touch poles or cables in floodwater. Keep away and choose dry ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Move a fallen cable aside with a stick",
+              "safe": false,
+              "feedback": "Pause and learn: never touch fallen cables. Keep people away and inform the authorities or utility.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Electricity and floodwater are a dangerous mix."
+        },
+        {
+          "id": "s3",
+          "prompt": "Children want to play in the flooded street. What does Nasreen say?",
+          "choices": [
+            {
+              "text": "Stay inside or on dry ground; flooded streets hide open drains and germs",
+              "safe": true,
+              "feedback": "Right — what looks like fun water can hide an open drain.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Go ahead, but only in the middle of the road",
+              "safe": false,
+              "feedback": "Pause and learn: drains and debris hide anywhere under floodwater. Keep children out of it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Play near the drain where the water swirls",
+              "safe": false,
+              "feedback": "Pause and learn: swirling water near drains is especially dangerous. Keep well away.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Flooded streets hide open drains, sharp debris and dirty water."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Water in the Street",
+      "intro": "The lane is flooded, traffic is stuck, and the family is safe on a raised doorstep.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "A driver tries to push a stalled car through deep-looking water. What should he do?",
+          "choices": [
+            {
+              "text": "Leave the car, move to higher dry ground, and wait for help",
+              "safe": true,
+              "feedback": "Yes — a car can be repaired; people cannot be replaced.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep pushing; the other side looks close",
+              "safe": false,
+              "feedback": "Pause and learn: water strength is deceptive. Move people to safety first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Open the doors and sit inside until it drains",
+              "safe": false,
+              "feedback": "Pause and learn: sitting in a flooded vehicle is risky. Move to higher ground if it is safe to do so.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Vehicles can stall, float or be swept; people should move to safety."
+        },
+        {
+          "id": "s2",
+          "prompt": "The family needs to reach the cousins' home nearby. The only street is flooded.",
+          "choices": [
+            {
+              "text": "Wait on dry, raised ground and phone the cousins to say you are safe",
+              "safe": true,
+              "feedback": "Yes — a phone call and patience beat a risky crossing.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Link arms and wade across together",
+              "safe": false,
+              "feedback": "Pause and learn: linked arms do not protect against hidden drains or currents. Wait instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Carry the children across one by one",
+              "safe": false,
+              "feedback": "Pause and learn: carrying children through floodwater risks everyone. Stay on dry ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Waiting on dry ground is safer than crossing floodwater."
+        },
+        {
+          "id": "s3",
+          "prompt": "An elderly neighbour is worried at her doorway. How can Sana help safely?",
+          "choices": [
+            {
+              "text": "Call out reassurance from dry ground and help her phone her family",
+              "safe": true,
+              "feedback": "Lovely — calm contact helps without anyone entering the water.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wade over to sit with her",
+              "safe": false,
+              "feedback": "Pause and learn: help from dry ground where you can. Entering floodwater puts two people at risk.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell her the water will definitely be gone soon",
+              "safe": false,
+              "feedback": "Pause and learn: nobody knows exactly when water will fall. Share official updates instead of promises.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Kind words and information help, from a safe place."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "After the Rain",
+      "intro": "The rain has stopped and the street is slowly draining.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family watch for as they walk home?",
+          "choices": [
+            {
+              "text": "Open drains, slippery mud, debris and any fallen cables",
+              "safe": true,
+              "feedback": "Yes — the street stays hazardous after the water falls. Walk carefully and report dangers.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Nothing; wet streets are just wet",
+              "safe": false,
+              "feedback": "Pause and learn: hidden drains and damaged cables can still hurt people after rain.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only puddles, which are fun to splash in",
+              "safe": false,
+              "feedback": "Pause and learn: floodwater left behind can carry germs and sharp debris. Keep feet protected and wash after.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "After flooding, drains, debris and damaged wiring remain hazardous."
+        },
+        {
+          "id": "s2",
+          "prompt": "Their shoes and clothes got wet with street water. What is sensible?",
+          "choices": [
+            {
+              "text": "Wash hands and feet with clean water and soap; seek medical help for any cuts or illness",
+              "safe": true,
+              "feedback": "Right — clean water and soap, and medical help for cuts or if anyone feels unwell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Let everything dry and wear it again tomorrow",
+              "safe": false,
+              "feedback": "Pause and learn: street floodwater is dirty. Wash skin and clothes before reuse.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Use the leftover street water to rinse",
+              "safe": false,
+              "feedback": "Pause and learn: rinsing with floodwater adds germs. Use clean water.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Washing after contact with floodwater protects health."
+        },
+        {
+          "id": "s3",
+          "prompt": "What can the lane do together before the next rain?",
+          "choices": [
+            {
+              "text": "Keep litter out of drains and agree who checks on elderly neighbours",
+              "safe": true,
+              "feedback": "Yes — small shared habits make the whole lane safer.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 3,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Block the drain so water stays in the street",
+              "safe": false,
+              "feedback": "Pause and learn: blocked drains make flooding worse. Keep drains clear.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; flooding is only the city's problem",
+              "safe": false,
+              "feedback": "Pause and learn: official work matters, and so do neighbourhood habits like clear drains.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Community habits, like keeping drains clear of litter, reduce flooding."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Charge and Plan Routes",
+      "what": "Keep phones charged and know routes that avoid underpasses and low streets.",
+      "why": "Sudden rain is easier to handle with a charged phone and a safe route.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Move Valuables Up",
+      "what": "Raise documents, medicines and electronics off the floor before heavy rain.",
+      "why": "Water enters at floor level first.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Follow Official Warnings",
+      "what": "Check official weather warnings for your city.",
+      "why": "Local official warnings describe your area, not somewhere else.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Avoid Underpasses",
+      "what": "Never enter a flooded underpass on foot or in a vehicle.",
+      "why": "Underpasses fill fast and trap people and cars.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Keep Away From Electricity",
+      "what": "Stay away from poles, cables and electrical boxes in floodwater; report fallen cables.",
+      "why": "Electricity in water can kill without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Wait on Dry Ground",
+      "what": "If streets are flooded, wait on raised dry ground and phone family.",
+      "why": "Patience is safer than crossing floodwater.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Watch for Hidden Hazards",
+      "what": "Look out for open drains, debris, slippery mud and damaged wiring.",
+      "why": "Dangers remain after water falls.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Wash After Contact",
+      "what": "Wash hands and feet with clean water and soap; seek medical help for cuts or illness.",
+      "why": "Street floodwater carries germs.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Keep Drains Clear",
+      "what": "Do not throw litter into drains; report blocked drains to the local authority.",
+      "why": "Clear drains help streets drain faster.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

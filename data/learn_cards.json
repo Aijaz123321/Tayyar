@@ -1,0 +1,1258 @@
+{
+  "title": "Learn Library — Before, During, After cards",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "World Health Organization guidance — verify before launch",
+    "Recognized fire and rescue service guidance — verify before launch"
+  ],
+  "note": "Aggregate index of the learn cards embedded in each hazard file; ids are stable for deep-linking.",
+  "cards": [
+    {
+      "id": "lc_h01_river_flood_1",
+      "hazard": "h01_river_flood",
+      "phase": "before",
+      "title": "Pack the Go-Bag Early",
+      "what": "Keep documents, medicines, baby supplies and a torch in one bag, ready before the rains.",
+      "why": "Calm packing now means a calm, early departure later.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_2",
+      "hazard": "h01_river_flood",
+      "phase": "before",
+      "title": "Know Your Higher Ground",
+      "what": "Agree a meeting point on higher ground and the safest dry route to it.",
+      "why": "Everyone knowing the plan prevents confusion and delay.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_3",
+      "hazard": "h01_river_flood",
+      "phase": "before",
+      "title": "Check on Neighbours",
+      "what": "Visit elderly neighbours and anyone who may need help moving.",
+      "why": "Preparedness includes everyone on the street.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_4",
+      "hazard": "h01_river_flood",
+      "phase": "during",
+      "title": "Leave Early on Warnings",
+      "what": "When officials warn of rising water, move to higher ground straight away.",
+      "why": "Paths are safest before water arrives.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_5",
+      "hazard": "h01_river_flood",
+      "phase": "during",
+      "title": "Never Cross Floodwater",
+      "what": "Do not walk, ride or drive through floodwater, however shallow it looks.",
+      "why": "Currents, holes and open drains hide beneath the surface.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_6",
+      "hazard": "h01_river_flood",
+      "phase": "during",
+      "title": "Stay Together",
+      "what": "Keep children close, hold hands, and help neighbours who need support.",
+      "why": "Together is safer and calmer for everyone.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_7",
+      "hazard": "h01_river_flood",
+      "phase": "after",
+      "title": "Wait for the All-Clear",
+      "what": "Return home only when authorities say it is safe.",
+      "why": "Hidden damage and contaminated water remain after rain stops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_8",
+      "hazard": "h01_river_flood",
+      "phase": "after",
+      "title": "Safe Water First",
+      "what": "Use stored safe water or treat water as health workers advise; seek medical help if anyone is unwell.",
+      "why": "Floodwater can carry germs into wells and taps.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h01_river_flood_9",
+      "hazard": "h01_river_flood",
+      "phase": "after",
+      "title": "Review and Restock",
+      "what": "Note what worked, restock the go-bag, and update the family plan.",
+      "why": "Each season, the family gets readier.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_1",
+      "hazard": "h02_urban_flood",
+      "phase": "before",
+      "title": "Charge and Plan Routes",
+      "what": "Keep phones charged and know routes that avoid underpasses and low streets.",
+      "why": "Sudden rain is easier to handle with a charged phone and a safe route.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_2",
+      "hazard": "h02_urban_flood",
+      "phase": "before",
+      "title": "Move Valuables Up",
+      "what": "Raise documents, medicines and electronics off the floor before heavy rain.",
+      "why": "Water enters at floor level first.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_3",
+      "hazard": "h02_urban_flood",
+      "phase": "before",
+      "title": "Follow Official Warnings",
+      "what": "Check official weather warnings for your city.",
+      "why": "Local official warnings describe your area, not somewhere else.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_4",
+      "hazard": "h02_urban_flood",
+      "phase": "during",
+      "title": "Avoid Underpasses",
+      "what": "Never enter a flooded underpass on foot or in a vehicle.",
+      "why": "Underpasses fill fast and trap people and cars.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_5",
+      "hazard": "h02_urban_flood",
+      "phase": "during",
+      "title": "Keep Away From Electricity",
+      "what": "Stay away from poles, cables and electrical boxes in floodwater; report fallen cables.",
+      "why": "Electricity in water can kill without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_6",
+      "hazard": "h02_urban_flood",
+      "phase": "during",
+      "title": "Wait on Dry Ground",
+      "what": "If streets are flooded, wait on raised dry ground and phone family.",
+      "why": "Patience is safer than crossing floodwater.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_7",
+      "hazard": "h02_urban_flood",
+      "phase": "after",
+      "title": "Watch for Hidden Hazards",
+      "what": "Look out for open drains, debris, slippery mud and damaged wiring.",
+      "why": "Dangers remain after water falls.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_8",
+      "hazard": "h02_urban_flood",
+      "phase": "after",
+      "title": "Wash After Contact",
+      "what": "Wash hands and feet with clean water and soap; seek medical help for cuts or illness.",
+      "why": "Street floodwater carries germs.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h02_urban_flood_9",
+      "hazard": "h02_urban_flood",
+      "phase": "after",
+      "title": "Keep Drains Clear",
+      "what": "Do not throw litter into drains; report blocked drains to the local authority.",
+      "why": "Clear drains help streets drain faster.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_1",
+      "hazard": "h03_earthquake",
+      "phase": "before",
+      "title": "Secure Tall Furniture",
+      "what": "Fix cupboards and shelves to walls; keep heavy items low.",
+      "why": "Toppling furniture is a leading cause of injury in shaking.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_2",
+      "hazard": "h03_earthquake",
+      "phase": "before",
+      "title": "Agree a Meeting Point",
+      "what": "Choose open ground away from buildings and practise reaching it.",
+      "why": "Everyone accounted for, quickly and calmly.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_3",
+      "hazard": "h03_earthquake",
+      "phase": "before",
+      "title": "Practise the Drill",
+      "what": "Practise Drop, Cover and Hold On at home and school.",
+      "why": "Practised actions happen automatically under stress.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_4",
+      "hazard": "h03_earthquake",
+      "phase": "during",
+      "title": "Drop, Cover, Hold On",
+      "what": "Drop down, cover head and neck under sturdy furniture, hold on until shaking stops.",
+      "why": "Protects you from falling objects, the main danger.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_5",
+      "hazard": "h03_earthquake",
+      "phase": "during",
+      "title": "Stay Away From Glass",
+      "what": "Keep away from windows, mirrors and tall furniture during shaking.",
+      "why": "Glass and toppling items cause most injuries.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_6",
+      "hazard": "h03_earthquake",
+      "phase": "during",
+      "title": "Help Those Nearby",
+      "what": "Help elders and children cover head and neck where they are.",
+      "why": "Moving during shaking is more dangerous than covering in place.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_7",
+      "hazard": "h03_earthquake",
+      "phase": "after",
+      "title": "Leave by Stairs",
+      "what": "When shaking stops, leave calmly by stairs, not lifts, to the meeting point.",
+      "why": "Lifts can fail; aftershocks can follow.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_8",
+      "hazard": "h03_earthquake",
+      "phase": "after",
+      "title": "Watch for Gas Leaks",
+      "what": "If you smell gas, leave, avoid switches and flames, and report it from outside.",
+      "why": "Leaks can cause fires after earthquakes.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h03_earthquake_9",
+      "hazard": "h03_earthquake",
+      "phase": "after",
+      "title": "Wait for Clearance",
+      "what": "Re-enter buildings only when officials say they are safe.",
+      "why": "Hidden structural damage is not visible to untrained eyes.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_1",
+      "hazard": "h04_heat_wave",
+      "phase": "before",
+      "title": "Store Water and ORS",
+      "what": "Keep safe drinking water and oral rehydration salts ready before hot days.",
+      "why": "Hydration is the body's first defence in heat.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_2",
+      "hazard": "h04_heat_wave",
+      "phase": "before",
+      "title": "Plan Cooler Hours",
+      "what": "Shift errands and outdoor work to cooler hours where possible.",
+      "why": "Midday heat strains the body most.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_3",
+      "hazard": "h04_heat_wave",
+      "phase": "before",
+      "title": "Dress Light and Loose",
+      "what": "Wear loose, light clothing and a hat in the sun.",
+      "why": "Loose light fabric lets heat escape.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_4",
+      "hazard": "h04_heat_wave",
+      "phase": "during",
+      "title": "Drink Before Thirst",
+      "what": "Drink water regularly through the day; use ORS if advised.",
+      "why": "Thirst lags behind the body's need in extreme heat.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_5",
+      "hazard": "h04_heat_wave",
+      "phase": "during",
+      "title": "Rest in Shade",
+      "what": "Rest in shade or the coolest room; use wet cloths and fanning.",
+      "why": "Shade and cooling lower body temperature.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_6",
+      "hazard": "h04_heat_wave",
+      "phase": "during",
+      "title": "Never a Parked Car",
+      "what": "Never leave a child, elder or pet in a parked car.",
+      "why": "Cars heat up dangerously fast, even with windows ajar.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_7",
+      "hazard": "h04_heat_wave",
+      "phase": "after",
+      "title": "Know Danger Signs",
+      "what": "Confusion, very hot skin, vomiting or fainting in heat mean seek medical help immediately.",
+      "why": "These can signal heat stroke, which is an emergency.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_8",
+      "hazard": "h04_heat_wave",
+      "phase": "after",
+      "title": "Check on Neighbours",
+      "what": "Visit elderly neighbours and anyone living alone during hot spells.",
+      "why": "Elders are at highest risk and may not ask for help.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h04_heat_wave_9",
+      "hazard": "h04_heat_wave",
+      "phase": "after",
+      "title": "Write the Heat Plan",
+      "what": "Record water stores, coolest room, check-ins and danger signs.",
+      "why": "A written plan makes the next heat wave calmer.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_1",
+      "hazard": "h05_house_fire",
+      "phase": "before",
+      "title": "Fit Smoke Alarms",
+      "what": "Install smoke alarms near sleeping areas and test them regularly.",
+      "why": "Early warning saves lives, especially at night.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_2",
+      "hazard": "h05_house_fire",
+      "phase": "before",
+      "title": "Two Ways Out",
+      "what": "Know two ways out of every room where possible and practise them.",
+      "why": "One route may be blocked by smoke or fire.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_3",
+      "hazard": "h05_house_fire",
+      "phase": "before",
+      "title": "Clear Exits Always",
+      "what": "Keep doors, hallways and exits free of stored items.",
+      "why": "A blocked exit is no exit.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_4",
+      "hazard": "h05_house_fire",
+      "phase": "during",
+      "title": "Get Low Under Smoke",
+      "what": "Crawl low under smoke and close doors behind you.",
+      "why": "Cleaner air stays near the floor; closed doors slow fire.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_5",
+      "hazard": "h05_house_fire",
+      "phase": "during",
+      "title": "Feel Doors First",
+      "what": "Feel doors with the back of your hand; if hot, use another way out.",
+      "why": "A hot door can mean fire on the other side.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_6",
+      "hazard": "h05_house_fire",
+      "phase": "during",
+      "title": "People Before Things",
+      "what": "Leave belongings behind; wake everyone and get out.",
+      "why": "Smoke spreads faster than people expect.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_7",
+      "hazard": "h05_house_fire",
+      "phase": "after",
+      "title": "Stay Out",
+      "what": "Never go back inside; tell firefighters about anyone or any pet inside.",
+      "why": "Smoke can overcome a person in moments.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_8",
+      "hazard": "h05_house_fire",
+      "phase": "after",
+      "title": "Call From Outside",
+      "what": "Call your local emergency number from a safe place outside.",
+      "why": "Save the number in your family plan in advance.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h05_house_fire_9",
+      "hazard": "h05_house_fire",
+      "phase": "after",
+      "title": "Stop, Drop, Roll",
+      "what": "If clothing catches fire: stop, drop and roll, then seek medical help.",
+      "why": "Rolling smothers flames; burns need medical care.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_1",
+      "hazard": "h06_landslide",
+      "phase": "before",
+      "title": "Check Warnings Before Travel",
+      "what": "Check official weather and road warnings before mountain journeys.",
+      "why": "Delaying travel in heavy rain is a safe, strong choice.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_2",
+      "hazard": "h06_landslide",
+      "phase": "before",
+      "title": "Know the Warning Signs",
+      "what": "New cracks, tilted trees or poles, muddy streams and rumbling sounds warn of sliding ground.",
+      "why": "Early signs give time to move away.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_3",
+      "hazard": "h06_landslide",
+      "phase": "before",
+      "title": "Choose Safer Stays",
+      "what": "In heavy hill rain, stay on flatter ground away from steep slopes and streams.",
+      "why": "Debris lands at the foot of slopes.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_4",
+      "hazard": "h06_landslide",
+      "phase": "during",
+      "title": "Move Away, Then Report",
+      "what": "At warning signs, move away from the slope and inform authorities.",
+      "why": "Distance first protects you; reports protect others.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_5",
+      "hazard": "h06_landslide",
+      "phase": "during",
+      "title": "Never Cross Debris",
+      "what": "Do not walk or drive across debris-covered roads.",
+      "why": "More material can follow without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_6",
+      "hazard": "h06_landslide",
+      "phase": "during",
+      "title": "Move Sideways to Safety",
+      "what": "If debris falls, move sideways out of its path to flatter ground.",
+      "why": "Debris follows the fall line downhill.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_7",
+      "hazard": "h06_landslide",
+      "phase": "after",
+      "title": "Wait for Clearance",
+      "what": "Use the road again only when officials declare it safe.",
+      "why": "Slopes can slide again after rain stops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_8",
+      "hazard": "h06_landslide",
+      "phase": "after",
+      "title": "Report What You Saw",
+      "what": "Tell authorities about cracks, tilts, muddy water and debris.",
+      "why": "Reports help protect the next travellers.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h06_landslide_9",
+      "hazard": "h06_landslide",
+      "phase": "after",
+      "title": "Agree a Turn-Back Rule",
+      "what": "Decide in advance: warning signs mean turn back, no debate.",
+      "why": "Rules made in calm weather hold in bad weather.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_1",
+      "hazard": "h07_smog",
+      "phase": "before",
+      "title": "Stock Well-Fitting Masks",
+      "what": "Keep well-fitting protective masks ready for everyone before smog season.",
+      "why": "Masks reduce particle exposure outdoors when they fit well.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_2",
+      "hazard": "h07_smog",
+      "phase": "before",
+      "title": "Plan for Asthma",
+      "what": "Keep inhalers accessible and use them as prescribed by your doctor; know when to seek medical help.",
+      "why": "Prepared medicine access prevents emergencies.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_3",
+      "hazard": "h07_smog",
+      "phase": "before",
+      "title": "Know Where to Check Air",
+      "what": "Learn where official air-quality reports for your city are published.",
+      "why": "Daily decisions need reliable local information.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_4",
+      "hazard": "h07_smog",
+      "phase": "during",
+      "title": "Limit Outdoor Exertion",
+      "what": "On poor-air days, move exercise and play indoors.",
+      "why": "Exertion makes people breathe in more polluted air.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_5",
+      "hazard": "h07_smog",
+      "phase": "during",
+      "title": "Mask Up Outside",
+      "what": "Wear a well-fitting mask covering nose and mouth for essential trips.",
+      "why": "Fit is what makes a mask work.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_6",
+      "hazard": "h07_smog",
+      "phase": "during",
+      "title": "Keep Indoor Air Cleaner",
+      "what": "Close windows during the worst periods and never burn waste.",
+      "why": "Indoor smoke adds to the harm.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_7",
+      "hazard": "h07_smog",
+      "phase": "after",
+      "title": "Air the Home",
+      "what": "When reports improve, open windows and ventilate the home.",
+      "why": "Fresh air refreshes indoor spaces.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_8",
+      "hazard": "h07_smog",
+      "phase": "after",
+      "title": "Protect the Vulnerable",
+      "what": "Children, elders and people with breathing problems need extra care on poor-air days.",
+      "why": "Their lungs and hearts are most at risk.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h07_smog_9",
+      "hazard": "h07_smog",
+      "phase": "after",
+      "title": "Grow Cleaner Air",
+      "what": "Plant trees and agree no waste burning in your lane.",
+      "why": "Shared habits improve everyone's air.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_1",
+      "hazard": "h08_cold_wave",
+      "phase": "before",
+      "title": "Layer Up Dry",
+      "what": "Wear several dry layers with hat, gloves and warm socks in extreme cold.",
+      "why": "Layers trap warm air; wet clothing chills fast.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_2",
+      "hazard": "h08_cold_wave",
+      "phase": "before",
+      "title": "Ventilate Heaters",
+      "what": "Gas and coal heaters need flowing air; never use them in closed rooms.",
+      "why": "Carbon monoxide is colourless, odourless and deadly.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_3",
+      "hazard": "h08_cold_wave",
+      "phase": "before",
+      "title": "Store Winter Supplies",
+      "what": "Keep blankets, warm clothes, safe water, food and medicines ready.",
+      "why": "Cold can close roads and shops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_4",
+      "hazard": "h08_cold_wave",
+      "phase": "during",
+      "title": "Gather and Conserve Warmth",
+      "what": "In power cuts, layer up, share blankets and gather in one room.",
+      "why": "Shared warmth needs no risky heating.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_5",
+      "hazard": "h08_cold_wave",
+      "phase": "during",
+      "title": "Never Heat Sealed Rooms",
+      "what": "Do not run gas, coal or engine heat in closed or sleeping rooms.",
+      "why": "Carbon monoxide overcomes sleepers without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_6",
+      "hazard": "h08_cold_wave",
+      "phase": "during",
+      "title": "Check on Elders",
+      "what": "Visit elderly neighbours daily during cold waves.",
+      "why": "Elders lose heat faster and may not ask for help.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_7",
+      "hazard": "h08_cold_wave",
+      "phase": "after",
+      "title": "Know Hypothermia Signs",
+      "what": "Confusion, extreme sleepiness, slurred speech or cold skin in cold mean seek medical help immediately.",
+      "why": "Hypothermia is a medical emergency.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_8",
+      "hazard": "h08_cold_wave",
+      "phase": "after",
+      "title": "Warm Gradually",
+      "what": "Warm cold hands and feet gradually with dry layers; avoid very hot water.",
+      "why": "Rapid heating can burn cold skin.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "lc_h08_cold_wave_9",
+      "hazard": "h08_cold_wave",
+      "phase": "after",
+      "title": "Check Pipes and Heaters",
+      "what": "After extreme cold, check pipes for leaks and heater connections.",
+      "why": "Cold damage shows up during the thaw.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    }
+  ]
+}

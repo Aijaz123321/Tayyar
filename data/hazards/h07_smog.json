@@ -1,0 +1,730 @@
+{
+  "id": "h07_smog",
+  "title": "Smog",
+  "tagline": "Clear choices on hazy days.",
+  "icon": "haze",
+  "scene": "scene_smog_city",
+  "timeOfDay": "morning",
+  "weather": "smog",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "World Health Organization guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Hazy Season",
+      "intro": "Winter is coming to the city. Last year the air turned brown-grey for days.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family keep ready for smog days?",
+          "choices": [
+            {
+              "text": "Well-fitting protective masks for everyone, including Hamza",
+              "safe": true,
+              "feedback": "Yes — masks ready before the haze, sized to fit each face.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Sunglasses for everyone",
+              "safe": false,
+              "feedback": "Pause and learn: sunglasses do not protect lungs. Well-fitting masks help outdoors.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; smog is just fog",
+              "safe": false,
+              "feedback": "Pause and learn: smog carries harmful particles. Preparation protects breathing.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Well-fitting protective masks help reduce exposure outdoors."
+        },
+        {
+          "id": "s2",
+          "prompt": "Hamza has asthma. What is essential in the family plan?",
+          "choices": [
+            {
+              "text": "His inhaler kept accessible, used as prescribed by his doctor, and a plan to seek medical help if breathing trouble continues",
+              "safe": true,
+              "feedback": "Exactly — inhaler accessible, used as prescribed by his doctor, and seek medical help if trouble continues.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A neighbour's inhaler, borrowed when needed",
+              "safe": false,
+              "feedback": "Pause and learn: medicines are personal. Hamza's own inhaler, used as prescribed by his doctor, is the safe plan.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Extra exercise outdoors to strengthen his lungs",
+              "safe": false,
+              "feedback": "Pause and learn: exertion in smog worsens breathing trouble. Gentle indoor activity is safer.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Inhalers should be used as prescribed by a doctor, and kept accessible."
+        },
+        {
+          "id": "s3",
+          "prompt": "How can the family know how bad the air is?",
+          "choices": [
+            {
+              "text": "Check official air-quality reports and advice for the city",
+              "safe": true,
+              "feedback": "Yes — official air-quality information, checked daily in smog season.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Guess from how the sky looks at noon",
+              "safe": false,
+              "feedback": "Pause and learn: looks can mislead. Official air-quality reports are more reliable.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Ask the cat; Mitho knows",
+              "safe": false,
+              "feedback": "Pause and learn: Mitho is wise about naps, not air quality. Check official reports.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Official air-quality information guides daily decisions."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "Air Quality Warning",
+      "intro": "Official reports say air quality is poor today and outdoor exertion should be limited.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Sana's school plans an outdoor sports day. What is sensible?",
+          "choices": [
+            {
+              "text": "Ask the school to move activities indoors or postpone outdoor exertion",
+              "safe": true,
+              "feedback": "Yes — indoor or postponed activities protect everyone's lungs.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Send Hamza to run races; fresh air is healthy",
+              "safe": false,
+              "feedback": "Pause and learn: smoggy air is not fresh air. Limit outdoor exertion on poor-air days.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep children home without telling the school why",
+              "safe": false,
+              "feedback": "Pause and learn: telling the school helps them protect all children. Share the official advice.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Limiting outdoor exertion on poor-air days protects lungs, especially children's."
+        },
+        {
+          "id": "s2",
+          "prompt": "The family must go out for essentials. How should they go?",
+          "choices": [
+            {
+              "text": "Short trip, well-fitting masks on, quieter streets where possible",
+              "safe": true,
+              "feedback": "Right — brief, masked, and away from heavy traffic where you can.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Long walk along the busiest road for exercise",
+              "safe": false,
+              "feedback": "Pause and learn: traffic adds to pollution exposure. Keep trips short and masked.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Masks pulled down under the chin for comfort",
+              "safe": false,
+              "feedback": "Pause and learn: masks only help when they cover nose and mouth with a good fit.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Short trips, well-fitting masks and avoiding busy roads reduce exposure."
+        },
+        {
+          "id": "s3",
+          "prompt": "At home, what helps keep indoor air cleaner?",
+          "choices": [
+            {
+              "text": "Keep windows closed during the worst periods and avoid burning anything indoors",
+              "safe": true,
+              "feedback": "Yes — closed windows at the worst times, and no indoor burning.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 5,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Burn waste in the courtyard to clear it",
+              "safe": false,
+              "feedback": "Pause and learn: burning waste adds to smog. Never burn waste, especially on poor-air days.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Open every window wide all day",
+              "safe": false,
+              "feedback": "Pause and learn: during the worst periods, closed windows keep some pollution out.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Closed windows during the worst periods and no indoor smoke help."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "A Hazy Day",
+      "intro": "The lane is brown-grey. Eyes sting a little and the school bell sounds muffled.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Hamza is coughing and says breathing feels harder. What does Nasreen do?",
+          "choices": [
+            {
+              "text": "Bring him indoors, keep him calm and seated, help him use his inhaler as prescribed by his doctor, and seek medical help if breathing trouble continues",
+              "safe": true,
+              "feedback": "Right — indoors, calm, inhaler as prescribed by his doctor, and seek medical help if trouble continues.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Send him out to play until he feels better",
+              "safe": false,
+              "feedback": "Pause and learn: smog worsens breathing trouble. Indoors and calm, with medical help if it continues.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Give him a strong herbal smoke to clear his chest",
+              "safe": false,
+              "feedback": "Pause and learn: smoke of any kind harms breathing. Keep air clean and seek medical help if trouble continues.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Breathing trouble needs calm help, prescribed medicine, and medical help if it continues."
+        },
+        {
+          "id": "s2",
+          "prompt": "Dadi wants her morning walk. What is kind and safe?",
+          "choices": [
+            {
+              "text": "Gentle indoor movement today, and a walk when air improves",
+              "safe": true,
+              "feedback": "Yes — gentle movement indoors today protects her lungs and heart.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A long walk by the main road as usual",
+              "safe": false,
+              "feedback": "Pause and learn: poor air plus exertion strains elders. Indoor movement today.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "No movement at all for the whole season",
+              "safe": false,
+              "feedback": "Pause and learn: gentle indoor activity keeps strength up while air is poor.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Elders should limit outdoor exertion on poor-air days."
+        },
+        {
+          "id": "s3",
+          "prompt": "A neighbour is burning leaves in the lane. How can Tariq help?",
+          "choices": [
+            {
+              "text": "Politely explain the air-quality warning and offer help bagging leaves instead",
+              "safe": true,
+              "feedback": "Lovely — kind words plus offered help protect everyone's air.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Add your own waste to the fire to finish faster",
+              "safe": false,
+              "feedback": "Pause and learn: more burning means more smog. Bag waste instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Shout at him from the roof",
+              "safe": false,
+              "feedback": "Pause and learn: kindness works better than shouting. Explain and offer help.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Kind conversation can stop a source of smoke for the whole lane."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Clearer Skies",
+      "intro": "A breeze clears the haze. The family opens windows and breathes easier.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family do when air improves?",
+          "choices": [
+            {
+              "text": "Open windows to air the home, and enjoy gentle outdoor time",
+              "safe": true,
+              "feedback": "Yes — fresh air in, gentle outdoor time, while reports stay good.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Keep everything sealed forever",
+              "safe": false,
+              "feedback": "Pause and learn: when air clears, ventilating the home is healthy.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Celebrate by burning the garden waste",
+              "safe": false,
+              "feedback": "Pause and learn: burning waste brings smog back. Bag or compost it instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Ventilating the home when air clears refreshes indoor air."
+        },
+        {
+          "id": "s2",
+          "prompt": "What community step helps next smog season?",
+          "choices": [
+            {
+              "text": "Plant and care for trees, agree no waste burning in the lane, and share air-quality updates",
+              "safe": true,
+              "feedback": "Yes — trees, no burning, and shared updates help the whole lane breathe.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 3,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Cut lane trees to widen parking",
+              "safe": false,
+              "feedback": "Pause and learn: trees help clean and cool air. Protect them.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep air-quality news to yourselves",
+              "safe": false,
+              "feedback": "Pause and learn: shared information protects neighbours with asthma and elders.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Trees, no waste burning and shared information improve local air."
+        },
+        {
+          "id": "s3",
+          "prompt": "Sana updates the family smog plan. What belongs in it?",
+          "choices": [
+            {
+              "text": "Masks stocked, indoor activity ideas, Hamza's inhaler accessible, and where to check air quality",
+              "safe": true,
+              "feedback": "Exactly — supplies, indoor plans, medicine access and information.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only a list of outdoor games",
+              "safe": false,
+              "feedback": "Pause and learn: a smog plan centres on masks, indoor options and medicine access.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A promise to ignore warnings next year",
+              "safe": false,
+              "feedback": "Pause and learn: warnings protect lungs. Plan to follow them.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Masks, indoor activities, inhaler access and official information sources."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Stock Well-Fitting Masks",
+      "what": "Keep well-fitting protective masks ready for everyone before smog season.",
+      "why": "Masks reduce particle exposure outdoors when they fit well.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Plan for Asthma",
+      "what": "Keep inhalers accessible and use them as prescribed by your doctor; know when to seek medical help.",
+      "why": "Prepared medicine access prevents emergencies.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Know Where to Check Air",
+      "what": "Learn where official air-quality reports for your city are published.",
+      "why": "Daily decisions need reliable local information.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Limit Outdoor Exertion",
+      "what": "On poor-air days, move exercise and play indoors.",
+      "why": "Exertion makes people breathe in more polluted air.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Mask Up Outside",
+      "what": "Wear a well-fitting mask covering nose and mouth for essential trips.",
+      "why": "Fit is what makes a mask work.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Keep Indoor Air Cleaner",
+      "what": "Close windows during the worst periods and never burn waste.",
+      "why": "Indoor smoke adds to the harm.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Air the Home",
+      "what": "When reports improve, open windows and ventilate the home.",
+      "why": "Fresh air refreshes indoor spaces.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Protect the Vulnerable",
+      "what": "Children, elders and people with breathing problems need extra care on poor-air days.",
+      "why": "Their lungs and hearts are most at risk.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Grow Cleaner Air",
+      "what": "Plant trees and agree no waste burning in your lane.",
+      "why": "Shared habits improve everyone's air.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

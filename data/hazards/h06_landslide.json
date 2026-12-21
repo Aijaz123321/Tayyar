@@ -1,0 +1,720 @@
+{
+  "id": "h06_landslide",
+  "title": "Landslide",
+  "tagline": "Read the slope, respect the rain, turn back early.",
+  "icon": "slope",
+  "scene": "scene_landslide_road",
+  "timeOfDay": "afternoon",
+  "weather": "rain_heavy",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Journey",
+      "intro": "The family is visiting relatives in the hills. Rain has fallen for days.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should Tariq check before driving the mountain road?",
+          "choices": [
+            {
+              "text": "Official weather warnings and road condition reports for the route",
+              "safe": true,
+              "feedback": "Yes — check official warnings first; delaying a journey is a safe decision.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only the fuel level; roads are always fine",
+              "safe": false,
+              "feedback": "Pause and learn: heavy rain can loosen slopes above roads. Check warnings before travelling.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Whether the shortcut through the steep valley is open",
+              "safe": false,
+              "feedback": "Pause and learn: steep valley shortcuts are risky in heavy rain. Prefer official advice and safer routes.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Official warnings and road reports help decide whether to travel."
+        },
+        {
+          "id": "s2",
+          "prompt": "What warning signs on a slope should the family learn to spot?",
+          "choices": [
+            {
+              "text": "New cracks in soil or road, tilted trees and poles, muddy streams, rumbling sounds",
+              "safe": true,
+              "feedback": "Exactly — those signs mean move away and report the hazard.",
+              "score": {
+                "prepared": 0,
+                "informed": 6,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Birds singing and clear streams",
+              "safe": false,
+              "feedback": "Pause and learn: the warning signs are cracks, tilting, muddy water and strange sounds.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Fresh paint on roadside signs",
+              "safe": false,
+              "feedback": "Pause and learn: look at the slope itself — cracks, tilts, muddy water, sounds.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "New cracks, tilted trees or poles, muddy streams and unusual sounds can warn of sliding ground."
+        },
+        {
+          "id": "s3",
+          "prompt": "Where is a safer place to stay during heavy hill rain?",
+          "choices": [
+            {
+              "text": "A building on flatter ground, away from steep slopes and stream banks",
+              "safe": true,
+              "feedback": "Right — flat ground, away from slopes and streams, is safer in heavy rain.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A hut right at the foot of a steep slope",
+              "safe": false,
+              "feedback": "Pause and learn: the foot of a steep slope is where debris lands. Choose flatter ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A tent beside a swollen stream",
+              "safe": false,
+              "feedback": "Pause and learn: streams rise and slopes slide in heavy rain. Keep away from both.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Staying away from steep slopes and stream banks reduces landslide risk."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "Signs on the Slope",
+      "intro": "On the road, Sana notices a new crack across the hillside and a pole leaning oddly.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Sana spots a new crack and a tilted pole above the road. What should the family do?",
+          "choices": [
+            {
+              "text": "Move away from the slope to a safe place and report it to authorities",
+              "safe": true,
+              "feedback": "Yes — distance first, then report. You may protect many travellers.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Stop under the slope to take photos",
+              "safe": false,
+              "feedback": "Pause and learn: never stop beneath a cracking slope. Move away first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Drive faster to get past it quickly",
+              "safe": false,
+              "feedback": "Pause and learn: speed does not outrun falling debris. Turn back or wait in a safe place.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Warning signs mean move away from the slope and report the hazard."
+        },
+        {
+          "id": "s2",
+          "prompt": "A stream beside the road has turned muddy and is carrying branches. What does that suggest?",
+          "choices": [
+            {
+              "text": "The slope above may be moving; keep away from the stream and slope",
+              "safe": true,
+              "feedback": "Right — muddy surging water is a warning sign. Move to safer ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "The water is good for washing the car",
+              "safe": false,
+              "feedback": "Pause and learn: muddy surging streams warn of moving ground. Keep away.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "It is a good place for children to play",
+              "safe": false,
+              "feedback": "Pause and learn: swollen muddy streams are dangerous. Keep children well away.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Suddenly muddy water can mean ground is moving upstream."
+        },
+        {
+          "id": "s3",
+          "prompt": "Other drivers are waiting near the slope, unsure what to do. How can Tariq help?",
+          "choices": [
+            {
+              "text": "Calmly tell them about the crack and suggest waiting away from the slope",
+              "safe": true,
+              "feedback": "Lovely — calm information, from a safe place, helps everyone.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wave them through quickly under the slope",
+              "safe": false,
+              "feedback": "Pause and learn: sending others under a cracking slope risks their lives. Warn them instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Say nothing; it is not your problem",
+              "safe": false,
+              "feedback": "Pause and learn: a kind warning can prevent harm. Share what you saw.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Calmly sharing what you saw helps others stay safe."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Debris on the Road",
+      "intro": "A rumble rolls down the hillside. Rocks and mud spill across the road ahead.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Debris blocks the road. What is the safe choice?",
+          "choices": [
+            {
+              "text": "Turn back or wait in a safe place away from the slope; do not cross the debris",
+              "safe": true,
+              "feedback": "Yes — debris can move again without warning. Turn back or wait safely.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Drive over the debris slowly; it looks solid",
+              "safe": false,
+              "feedback": "Pause and learn: debris can shift, hide holes, or be followed by more. Never cross it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Walk across to check if it is safe for the car",
+              "safe": false,
+              "feedback": "Pause and learn: walking on fresh debris is dangerous. Keep off it entirely.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Never cross debris-covered roads; more material may follow."
+        },
+        {
+          "id": "s2",
+          "prompt": "A rumble starts and small stones bounce down near the family. Which way should they move?",
+          "choices": [
+            {
+              "text": "Sideways, away from the slope's fall line, toward flatter safe ground",
+              "safe": true,
+              "feedback": "Right — sideways out of the debris path, not along it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Straight downhill ahead of the debris",
+              "safe": false,
+              "feedback": "Pause and learn: debris follows the fall line downhill. Move sideways out of its path.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Back toward the slope to shelter against it",
+              "safe": false,
+              "feedback": "Pause and learn: the slope itself is the danger. Move away from it.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Move sideways away from the path of debris, not down its line."
+        },
+        {
+          "id": "s3",
+          "prompt": "Hamza is frightened by the noise. What helps most?",
+          "choices": [
+            {
+              "text": "Hold his hand, speak calmly, and give him a small job like holding the torch",
+              "safe": true,
+              "feedback": "Yes — contact, calm words and a job help children feel safer.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him big boys are never scared",
+              "safe": false,
+              "feedback": "Pause and learn: fear is normal. Comfort helps more than teasing.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave him in the car alone while adults explore",
+              "safe": false,
+              "feedback": "Pause and learn: children should stay with trusted adults in emergencies.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Calm voices and a clear job help children in frightening moments."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "The Road Home",
+      "intro": "The rain eases. Officials arrive to inspect the slope and clear the road.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "When should the family use the road again?",
+          "choices": [
+            {
+              "text": "When officials have inspected and declared the road safe",
+              "safe": true,
+              "feedback": "Yes — slopes can slide again after rain. Official clearance matters.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "As soon as the debris looks dry",
+              "safe": false,
+              "feedback": "Pause and learn: dry-looking debris can still move. Wait for official clearance.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "At night when traffic is light",
+              "safe": false,
+              "feedback": "Pause and learn: darkness hides cracks and falling stones. Wait for clearance and daylight.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Use mountain roads again only when officials declare them safe."
+        },
+        {
+          "id": "s2",
+          "prompt": "What should the family report to authorities?",
+          "choices": [
+            {
+              "text": "The crack, tilted pole, muddy stream and where debris fell",
+              "safe": true,
+              "feedback": "Right — clear reports help officials warn and protect others.",
+              "score": {
+                "prepared": 0,
+                "informed": 4,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; officials will find it eventually",
+              "safe": false,
+              "feedback": "Pause and learn: early reports can prevent the next incident. Share what you saw.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only complaints about the delay",
+              "safe": false,
+              "feedback": "Pause and learn: hazard details help most — cracks, tilts, water, debris.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Reporting cracks, tilts and blocked drains helps officials protect the road."
+        },
+        {
+          "id": "s3",
+          "prompt": "At home, what lesson goes into the family plan?",
+          "choices": [
+            {
+              "text": "Check warnings before hill journeys and agree to turn back at warning signs",
+              "safe": true,
+              "feedback": "Yes — a turn-back rule agreed in calm weather is easy to follow in rain.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Always travel in heavy rain to save time",
+              "safe": false,
+              "feedback": "Pause and learn: delayed journeys are safe journeys. Warnings first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Never visit the hills again",
+              "safe": false,
+              "feedback": "Pause and learn: hills are beautiful with preparation — warnings, signs and turn-back rules.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Travel plans in hill rain need warning checks and turn-back rules."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Check Warnings Before Travel",
+      "what": "Check official weather and road warnings before mountain journeys.",
+      "why": "Delaying travel in heavy rain is a safe, strong choice.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Know the Warning Signs",
+      "what": "New cracks, tilted trees or poles, muddy streams and rumbling sounds warn of sliding ground.",
+      "why": "Early signs give time to move away.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Choose Safer Stays",
+      "what": "In heavy hill rain, stay on flatter ground away from steep slopes and streams.",
+      "why": "Debris lands at the foot of slopes.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Move Away, Then Report",
+      "what": "At warning signs, move away from the slope and inform authorities.",
+      "why": "Distance first protects you; reports protect others.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Never Cross Debris",
+      "what": "Do not walk or drive across debris-covered roads.",
+      "why": "More material can follow without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Move Sideways to Safety",
+      "what": "If debris falls, move sideways out of its path to flatter ground.",
+      "why": "Debris follows the fall line downhill.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Wait for Clearance",
+      "what": "Use the road again only when officials declare it safe.",
+      "why": "Slopes can slide again after rain stops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Report What You Saw",
+      "what": "Tell authorities about cracks, tilts, muddy water and debris.",
+      "why": "Reports help protect the next travellers.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Agree a Turn-Back Rule",
+      "what": "Decide in advance: warning signs mean turn back, no debate.",
+      "why": "Rules made in calm weather hold in bad weather.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

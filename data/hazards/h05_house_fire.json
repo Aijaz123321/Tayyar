@@ -1,0 +1,720 @@
+{
+  "id": "h05_house_fire",
+  "title": "House Fire",
+  "tagline": "Get out, stay out, meet outside.",
+  "icon": "flame",
+  "scene": "scene_fire_home",
+  "timeOfDay": "night",
+  "weather": "clear",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "Recognized fire and rescue service guidance — verify before launch",
+    "Your local rescue service guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "A Safe Home",
+      "intro": "Evening at home. Tariq checks the kitchen while Nasreen puts Zoya to sleep.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What simple device warns a family about smoke, even at night?",
+          "choices": [
+            {
+              "text": "Smoke alarms, tested regularly, near sleeping areas and the kitchen",
+              "safe": true,
+              "feedback": "Yes — working smoke alarms, tested often, are a family's early warning.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A louder television",
+              "safe": false,
+              "feedback": "Pause and learn: smoke alarms detect smoke early, including while everyone sleeps.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keeping a window open all night",
+              "safe": false,
+              "feedback": "Pause and learn: open windows do not warn you. Smoke alarms do.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Working smoke alarms give early warning, especially while people sleep."
+        },
+        {
+          "id": "s2",
+          "prompt": "How many ways out of the home should the family know?",
+          "choices": [
+            {
+              "text": "Two ways out where possible, practised with everyone including children",
+              "safe": true,
+              "feedback": "Right — two ways out, practised together, so nobody has to think in the dark.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "One way is enough; doors never block",
+              "safe": false,
+              "feedback": "Pause and learn: smoke or fire can block a door. A second way out can save lives.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Through the kitchen, past the stove, always",
+              "safe": false,
+              "feedback": "Pause and learn: kitchens are a common fire source. Know a route that avoids it too.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Two ways out matter if one route is blocked by smoke or fire."
+        },
+        {
+          "id": "s3",
+          "prompt": "Where should the gas cylinder and heater be used safely?",
+          "choices": [
+            {
+              "text": "Upright, ventilated, away from curtains and bedding, with connections checked",
+              "safe": true,
+              "feedback": "Yes — upright, ventilated, away from anything that can burn, and checked regularly.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Next to the curtains to save space",
+              "safe": false,
+              "feedback": "Pause and learn: curtains near heat or flame can catch fire. Keep clear space around heaters and stoves.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Lying on its side in a closed room",
+              "safe": false,
+              "feedback": "Pause and learn: cylinders belong upright in ventilated places. Closed rooms trap leaking gas.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Gas appliances need ventilation, distance from flammable items, and careful checking."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "The Alarm Sounds",
+      "intro": "A smoke alarm beeps sharply. A smell of smoke drifts from the kitchen.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "The alarm sounds at night. What does the family do first?",
+          "choices": [
+            {
+              "text": "Wake everyone, get low under smoke, and leave by the safest exit",
+              "safe": true,
+              "feedback": "Yes — wake everyone, stay low under smoke, and get out. Belongings stay behind.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Gather documents, jewellery and the television first",
+              "safe": false,
+              "feedback": "Pause and learn: smoke spreads fast. People first, things never.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Open all windows wide to clear the smoke, then look for the fire",
+              "safe": false,
+              "feedback": "Pause and learn: searching for fire wastes escape time. Get out and call for help from outside.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Get out quickly and calmly; do not stop for belongings."
+        },
+        {
+          "id": "s2",
+          "prompt": "A bedroom door feels hot to the back of Tariq's hand. What now?",
+          "choices": [
+            {
+              "text": "Do not open it; use the second way out and keep the door closed",
+              "safe": true,
+              "feedback": "Right — a hot door warns of fire beyond it. Keep it closed and use the other exit.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Open it quickly to check",
+              "safe": false,
+              "feedback": "Pause and learn: opening a hot door can let fire and smoke rush in. Use another way out.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Pour water on the door and wait inside",
+              "safe": false,
+              "feedback": "Pause and learn: waiting inside is dangerous. Leave by the second exit.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "A hot door can mean fire on the other side; use another way out."
+        },
+        {
+          "id": "s3",
+          "prompt": "Smoke fills the hallway from above. How should the family move?",
+          "choices": [
+            {
+              "text": "Stay low, crawl under the smoke, and close doors behind you",
+              "safe": true,
+              "feedback": "Yes — low under smoke, doors closed behind you to slow fire and smoke.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Stand tall and run through the smoke",
+              "safe": false,
+              "feedback": "Pause and learn: smoke is thickest up high and can overcome people quickly. Stay low.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Hide in a cupboard until it clears",
+              "safe": false,
+              "feedback": "Pause and learn: hiding traps people where rescuers cannot find them. Get out if you can.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Smoke rises; cleaner air is low near the floor."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Outside at the Meeting Point",
+      "intro": "The family gathers at their meeting point across the lane, coughing a little, holding each other.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Everyone is out except Mitho the cat. Tariq wants to go back in.",
+          "choices": [
+            {
+              "text": "Stay out and tell the fire service that a cat may be inside",
+              "safe": true,
+              "feedback": "Hard but right — never go back in. Firefighters have equipment and training; tell them about Mitho.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run back in quickly; cats are family",
+              "safe": false,
+              "feedback": "Pause and learn: smoke can overcome a person in moments. Stay out and tell firefighters.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Send Sana in because she is fastest",
+              "safe": false,
+              "feedback": "Pause and learn: nobody goes back in, especially not children. Stay out and inform firefighters.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Never go back inside a burning building; tell firefighters who or what is inside."
+        },
+        {
+          "id": "s2",
+          "prompt": "How should the family call for help?",
+          "choices": [
+            {
+              "text": "From outside, using the local emergency number saved in the family plan",
+              "safe": true,
+              "feedback": "Yes — call from safety outside, and guide responders to the right house.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "From the kitchen phone before leaving",
+              "safe": false,
+              "feedback": "Pause and learn: leave first, call from outside. Smoke does not wait.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Shout from the roof so the whole lane hears",
+              "safe": false,
+              "feedback": "Pause and learn: get down and out, then call from a safe place.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Call emergency services from outside, from a safe place."
+        },
+        {
+          "id": "s3",
+          "prompt": "Hamza's sleeve caught a spark earlier and is smouldering. What does Nasreen do?",
+          "choices": [
+            {
+              "text": "Stop, drop and roll him gently on the ground, then seek medical help for any burn",
+              "safe": true,
+              "feedback": "Right — stop, drop and roll to smother flames, then seek medical help for burns.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Fan the sleeve with a newspaper",
+              "safe": false,
+              "feedback": "Pause and learn: fanning feeds flames. Stop, drop and roll instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him to run to the water tap",
+              "safe": false,
+              "feedback": "Pause and learn: running fans flames. Stop, drop and roll, then seek medical help.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Stop, drop and roll smothers flames on clothing."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "After the Fire",
+      "intro": "The fire is out. The family stands with neighbours, wrapped in blankets, grateful and shaken.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "When can the family go back inside?",
+          "choices": [
+            {
+              "text": "Only when firefighters say the home is safe to enter",
+              "safe": true,
+              "feedback": "Yes — hidden hot spots and damaged wiring need expert checking.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "As soon as flames are no longer visible",
+              "safe": false,
+              "feedback": "Pause and learn: smouldering material can flare again. Wait for the fire service all-clear.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "At night to collect bedding",
+              "safe": false,
+              "feedback": "Pause and learn: darkness plus damage is dangerous. Wait for official clearance.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Re-enter only when the fire service says it is safe."
+        },
+        {
+          "id": "s2",
+          "prompt": "What helps children after a frightening night?",
+          "choices": [
+            {
+              "text": "Comfort, honest simple explanations, familiar routines, and medical help if anyone is unwell",
+              "safe": true,
+              "feedback": "Yes — comfort and routine, and seek medical help for coughs, burns or distress that does not ease.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell them it was nothing and never mention it",
+              "safe": false,
+              "feedback": "Pause and learn: children do better with gentle honesty than silence.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Show them videos of house fires to teach them",
+              "safe": false,
+              "feedback": "Pause and learn: frightening images do not teach safety. Practise the escape plan instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Calm routines, honest talk and comfort help children recover."
+        },
+        {
+          "id": "s3",
+          "prompt": "Before the next night at home, what should be checked?",
+          "choices": [
+            {
+              "text": "Smoke alarms working, exits clear, gas and electrical items checked by qualified people",
+              "safe": true,
+              "feedback": "Right — alarms, clear exits, and qualified checks of gas and wiring.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; lightning does not strike twice",
+              "safe": false,
+              "feedback": "Pause and learn: checking alarms and exits is how families stay safe every night.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Block the second exit with stored boxes",
+              "safe": false,
+              "feedback": "Pause and learn: exits must stay clear, always. Two ways out only work if both are open.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Alarms, exits and appliances should be checked after any fire scare."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Fit Smoke Alarms",
+      "what": "Install smoke alarms near sleeping areas and test them regularly.",
+      "why": "Early warning saves lives, especially at night.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Two Ways Out",
+      "what": "Know two ways out of every room where possible and practise them.",
+      "why": "One route may be blocked by smoke or fire.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Clear Exits Always",
+      "what": "Keep doors, hallways and exits free of stored items.",
+      "why": "A blocked exit is no exit.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Get Low Under Smoke",
+      "what": "Crawl low under smoke and close doors behind you.",
+      "why": "Cleaner air stays near the floor; closed doors slow fire.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Feel Doors First",
+      "what": "Feel doors with the back of your hand; if hot, use another way out.",
+      "why": "A hot door can mean fire on the other side.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "People Before Things",
+      "what": "Leave belongings behind; wake everyone and get out.",
+      "why": "Smoke spreads faster than people expect.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Stay Out",
+      "what": "Never go back inside; tell firefighters about anyone or any pet inside.",
+      "why": "Smoke can overcome a person in moments.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Call From Outside",
+      "what": "Call your local emergency number from a safe place outside.",
+      "why": "Save the number in your family plan in advance.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Stop, Drop, Roll",
+      "what": "If clothing catches fire: stop, drop and roll, then seek medical help.",
+      "why": "Rolling smothers flames; burns need medical care.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "Recognized fire and rescue service guidance — verify before launch",
+        "Your local rescue service guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

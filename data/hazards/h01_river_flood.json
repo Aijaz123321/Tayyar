@@ -1,0 +1,720 @@
+{
+  "id": "h01_river_flood",
+  "title": "River Flood",
+  "tagline": "Leave early, stay high, stay together.",
+  "icon": "river",
+  "scene": "scene_flood_village",
+  "timeOfDay": "dusk",
+  "weather": "rain_heavy",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Rains",
+      "intro": "The Rashids live in a village by a wide river. The monsoon is coming, and Nasreen opens the family folder.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family pack first in their go-bag?",
+          "choices": [
+            {
+              "text": "Documents in a waterproof bag, Dadi's medicine, Hamza's inhaler and Zoya's supplies",
+              "safe": true,
+              "feedback": "Exactly right. The things your family cannot easily replace go in first.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "The television and the good dinner plates",
+              "safe": false,
+              "feedback": "Pause and learn: heavy valuables slow you down and can be replaced. Documents, medicines and baby supplies matter most.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing yet — there will be time later",
+              "safe": false,
+              "feedback": "Pause and learn: packing early, in calm weather, is what makes leaving early possible.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Documents, medicines and baby supplies are hard to replace in a hurry."
+        },
+        {
+          "id": "s2",
+          "prompt": "Where should the family agree to meet if they must leave home?",
+          "choices": [
+            {
+              "text": "The school on higher ground by the embankment, agreed in advance",
+              "safe": true,
+              "feedback": "Yes — a meeting point everyone knows, on higher ground, agreed before it is needed.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Down by the riverbank to watch the water",
+              "safe": false,
+              "feedback": "Pause and learn: riverbanks are dangerous when water rises. Choose higher ground away from the river.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Each person decides on the day",
+              "safe": false,
+              "feedback": "Pause and learn: deciding in advance saves precious time and worry later.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "A known meeting point on higher ground keeps everyone together."
+        },
+        {
+          "id": "s3",
+          "prompt": "Chacha Rafiq lives alone nearby. What is a kind, useful step now?",
+          "choices": [
+            {
+              "text": "Visit him, share the plan, and agree how to check on each other",
+              "safe": true,
+              "feedback": "Lovely. Checking on neighbours early is part of being ready.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wait and see if he asks for help",
+              "safe": false,
+              "feedback": "Pause and learn: a friendly visit now means nobody is forgotten later.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him floods never reach this village",
+              "safe": false,
+              "feedback": "Pause and learn: honest, calm information helps people prepare. False reassurance does not.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Preparedness includes everyone, especially neighbours who live alone."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "The Warning",
+      "intro": "Sana's phone chimes. An official warning says the river is rising and families near the bank should move to higher ground.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "The warning has arrived. What does the family do first?",
+          "choices": [
+            {
+              "text": "Gather the go-bag, medicines and children, and prepare to leave now",
+              "safe": true,
+              "feedback": "Yes. Leaving early, while paths are still dry, is the safest move.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wait to see how high the water gets",
+              "safe": false,
+              "feedback": "Pause and learn: water can rise faster than expected and cut off paths. Early is safe.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Go to the bridge to watch the river",
+              "safe": false,
+              "feedback": "Pause and learn: bridges and banks are dangerous in a flood warning. Move away from the river.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Acting on warnings early is the safest choice."
+        },
+        {
+          "id": "s2",
+          "prompt": "Before leaving, what about electricity and gas at home?",
+          "choices": [
+            {
+              "text": "Switch them off only if it can be done quickly and safely, without touching anything wet",
+              "safe": true,
+              "feedback": "Right — only if it is quick and safe. Never touch electrical fittings with wet hands or while standing in water.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 5,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave everything on; it does not matter",
+              "safe": false,
+              "feedback": "Pause and learn: switching off safely can prevent fires and shocks later — but only if it is safe to do.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wade through water to reach the switch",
+              "safe": false,
+              "feedback": "Pause and learn: never go through floodwater for a switch. Your safety comes first.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Switching off utilities can prevent further harm — only if it can be done safely."
+        },
+        {
+          "id": "s3",
+          "prompt": "Sana wants to share the warning. What is the best way?",
+          "choices": [
+            {
+              "text": "Share the official warning with neighbours and family, calmly and clearly",
+              "safe": true,
+              "feedback": "Yes — clear, calm sharing helps everyone leave in time.",
+              "score": {
+                "prepared": 0,
+                "informed": 5,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Forward a scary rumour about a dam breaking",
+              "safe": false,
+              "feedback": "Pause and learn: rumours cause panic. Share only official warnings.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep it to yourselves so the path stays empty",
+              "safe": false,
+              "feedback": "Pause and learn: warnings work best when everyone hears them. There is room for all on higher ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Sharing official warnings helps the whole street act early."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "The Walk to Higher Ground",
+      "intro": "Rain is falling and water is spreading across the fields. The family walks together toward the embankment.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "A shortcut crosses a flooded field. The longer path stays dry. Which way?",
+          "choices": [
+            {
+              "text": "Take the longer dry path, even though it takes more time",
+              "safe": true,
+              "feedback": "Yes. Floodwater can hide deep holes and pull strongly. Dry and slow beats wet and risky.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wade through the flooded field to save time",
+              "safe": false,
+              "feedback": "Pause and learn: even shallow-looking floodwater can knock a person over and hide dangers below.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Send Hamza ahead to test how deep it is",
+              "safe": false,
+              "feedback": "Pause and learn: children should never test floodwater. Keep everyone together on dry ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Never walk through floodwater — it can hide holes, drains and strong currents."
+        },
+        {
+          "id": "s2",
+          "prompt": "The Khan family's wheelchair is stuck on the muddy path. What helps most?",
+          "choices": [
+            {
+              "text": "Stop together, help push and steady the chair, and walk with them",
+              "safe": true,
+              "feedback": "Beautifully done. Nobody gets left behind on the way to safety.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Walk past quickly; your own family comes first",
+              "safe": false,
+              "feedback": "Pause and learn: a few moments of help can keep a neighbour safe. Preparedness includes everyone.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell them to wait for the water to go down",
+              "safe": false,
+              "feedback": "Pause and learn: waiting in a flooding area is dangerous. Help them reach higher ground now.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Helping neighbours with mobility needs is part of everyone's safety."
+        },
+        {
+          "id": "s3",
+          "prompt": "Mitho the cat is hiding under a charpai at home. The water is rising outside.",
+          "choices": [
+            {
+              "text": "Call Mitho from the doorway; if she does not come, leave and keep people safe",
+              "safe": true,
+              "feedback": "Hard but right. Call from safety — never go back into rising water. Cats are good climbers and often find high places.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 5,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run back inside through the water to fetch her",
+              "safe": false,
+              "feedback": "Pause and learn: going back into floodwater risks a life. Call from a safe place instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave the door wide open so water flows through",
+              "safe": false,
+              "feedback": "Pause and learn: open doors let water and debris in. Close up and move to higher ground.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Pets matter, but people must not go back into danger for them."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "After the Water",
+      "intro": "The family is safe at the school shelter. The rain has eased, but the village is still wet.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "The water looks lower. When should the family go home?",
+          "choices": [
+            {
+              "text": "When officials say the area is safe to return to",
+              "safe": true,
+              "feedback": "Yes. Officials check for hidden dangers like damaged buildings and contaminated water.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "As soon as the rain stops",
+              "safe": false,
+              "feedback": "Pause and learn: dangers remain after rain stops. Wait for the official all-clear.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "At night, quietly, to check the house",
+              "safe": false,
+              "feedback": "Pause and learn: darkness hides holes, debris and damaged wiring. Wait for daylight and official advice.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Return only when authorities say it is safe."
+        },
+        {
+          "id": "s2",
+          "prompt": "Back home, the drinking water looks cloudy. What should they do?",
+          "choices": [
+            {
+              "text": "Use stored safe water, or treat water as advised by health workers",
+              "safe": true,
+              "feedback": "Right. When in doubt, ask health workers how to make water safe, and seek medical help if anyone feels unwell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Drink it anyway; it looks almost clear",
+              "safe": false,
+              "feedback": "Pause and learn: floodwater carries germs you cannot see. Use safe or treated water.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Give it to the baby first to test it",
+              "safe": false,
+              "feedback": "Pause and learn: babies are most at risk from unsafe water. Use the safest water for Zoya.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Floodwater can contaminate drinking water. Treat water or use a safe source."
+        },
+        {
+          "id": "s3",
+          "prompt": "What is a hopeful, useful first step in recovery?",
+          "choices": [
+            {
+              "text": "Check on neighbours, share what you can, and note what to improve in the family plan",
+              "safe": true,
+              "feedback": "Yes — kindness plus learning makes the whole village readier next time.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 3,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Blame the neighbours for the damage",
+              "safe": false,
+              "feedback": "Pause and learn: floods are nobody's fault. Working together helps everyone recover.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Throw away the go-bag; it will not happen again",
+              "safe": false,
+              "feedback": "Pause and learn: keeping the go-bag ready is a gift to your future selves.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Recovery is easier together, and small steps count."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Pack the Go-Bag Early",
+      "what": "Keep documents, medicines, baby supplies and a torch in one bag, ready before the rains.",
+      "why": "Calm packing now means a calm, early departure later.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Know Your Higher Ground",
+      "what": "Agree a meeting point on higher ground and the safest dry route to it.",
+      "why": "Everyone knowing the plan prevents confusion and delay.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Check on Neighbours",
+      "what": "Visit elderly neighbours and anyone who may need help moving.",
+      "why": "Preparedness includes everyone on the street.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Leave Early on Warnings",
+      "what": "When officials warn of rising water, move to higher ground straight away.",
+      "why": "Paths are safest before water arrives.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Never Cross Floodwater",
+      "what": "Do not walk, ride or drive through floodwater, however shallow it looks.",
+      "why": "Currents, holes and open drains hide beneath the surface.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Stay Together",
+      "what": "Keep children close, hold hands, and help neighbours who need support.",
+      "why": "Together is safer and calmer for everyone.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Wait for the All-Clear",
+      "what": "Return home only when authorities say it is safe.",
+      "why": "Hidden damage and contaminated water remain after rain stops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Safe Water First",
+      "what": "Use stored safe water or treat water as health workers advise; seek medical help if anyone is unwell.",
+      "why": "Floodwater can carry germs into wells and taps.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Review and Restock",
+      "what": "Note what worked, restock the go-bag, and update the family plan.",
+      "why": "Each season, the family gets readier.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

@@ -1,0 +1,730 @@
+{
+  "id": "h08_cold_wave",
+  "title": "Cold Wave",
+  "tagline": "Warm layers, safe heat, kind check-ins.",
+  "icon": "snow",
+  "scene": "scene_cold_home",
+  "timeOfDay": "evening",
+  "weather": "cold",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "World Health Organization guidance — verify before launch",
+    "National disaster management authority guidance — verify before launch",
+    "Provincial disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "Pakistan Meteorological Department warnings guidance — verify before launch"
+  ],
+  "difficulty": {
+    "calm": {
+      "timers": false,
+      "shake": 0.4
+    },
+    "standard": {
+      "timers": true
+    },
+    "challenge": {
+      "extraTwists": true
+    }
+  },
+  "phases": [
+    {
+      "id": "prepare",
+      "title": "Before the Cold Snap",
+      "intro": "The family is staying with relatives in a cold hill town. Frost edges the windows.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What clothing keeps people warmest in bitter cold?",
+          "choices": [
+            {
+              "text": "Several dry layers, a hat, gloves and warm socks",
+              "safe": true,
+              "feedback": "Yes — dry layers, hat, gloves and warm socks trap body heat.",
+              "score": {
+                "prepared": 6,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "One thin shirt and a stylish jacket",
+              "safe": false,
+              "feedback": "Pause and learn: layers trap warm air far better than one thin layer.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Wet clothes, which cool slowly",
+              "safe": false,
+              "feedback": "Pause and learn: wet clothing chills the body fast. Keep layers dry.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Layers trap warm air; dry layers work best."
+        },
+        {
+          "id": "s2",
+          "prompt": "The room has a gas heater. What must the family remember?",
+          "choices": [
+            {
+              "text": "Keep air flowing with ventilation and never run it in a closed room, especially while sleeping",
+              "safe": true,
+              "feedback": "Exactly — ventilation always, and never a heater running in a closed sleeping room.",
+              "score": {
+                "prepared": 7,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Seal every gap so no warm air escapes",
+              "safe": false,
+              "feedback": "Pause and learn: sealed rooms with gas or coal heaters can fill with carbon monoxide. Keep air flowing.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run it all night beside the beds for warmth",
+              "safe": false,
+              "feedback": "Pause and learn: heaters in closed sleeping rooms are dangerous. Ventilate and switch off before sleep.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Gas and coal heaters need ventilation; carbon monoxide is colourless and deadly."
+        },
+        {
+          "id": "s3",
+          "prompt": "What supplies should be ready before extreme cold?",
+          "choices": [
+            {
+              "text": "Blankets, warm clothes, safe water, food and Dadi's medicine",
+              "safe": true,
+              "feedback": "Right — warmth, water, food and medicine ready before the coldest days.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only a television and snacks",
+              "safe": false,
+              "feedback": "Pause and learn: blankets, water, food and medicine matter most in extreme cold.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Nothing; shops are always open",
+              "safe": false,
+              "feedback": "Pause and learn: cold and snow can close roads and shops. Prepare in advance.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Warm blankets, safe water, food and medicines prevent risky trips in cold."
+        }
+      ]
+    },
+    {
+      "id": "warning",
+      "title": "Cold Wave Warning",
+      "intro": "An official warning says extreme cold is expected, with possible power cuts.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "The power goes out in the evening. How does the family stay warm safely?",
+          "choices": [
+            {
+              "text": "Layer up, share blankets, gather in one room, and use hot drinks if safely made",
+              "safe": true,
+              "feedback": "Yes — layers, blankets, one room, warm drinks made safely.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Light a coal fire in the closed bedroom",
+              "safe": false,
+              "feedback": "Pause and learn: coal in a closed room produces carbon monoxide. Never do this.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Run the car engine in the closed garage for heat",
+              "safe": false,
+              "feedback": "Pause and learn: engine exhaust in enclosed spaces is deadly. Never run engines indoors.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Layers, blankets and gathering in one room conserve warmth without risky heating."
+        },
+        {
+          "id": "s2",
+          "prompt": "Zoya the baby needs care in the cold. What is safest?",
+          "choices": [
+            {
+              "text": "Keep her warmly wrapped, close to caregivers, and check her often; seek medical help if she seems unwell",
+              "safe": true,
+              "feedback": "Right — warm, close, checked often, and seek medical help if she seems unwell.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Pile heavy quilts over her face to keep heat in",
+              "safe": false,
+              "feedback": "Pause and learn: never cover a baby's face. Warm wrapping with face clear, checked often.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Leave her in the coldest room to toughen her",
+              "safe": false,
+              "feedback": "Pause and learn: babies lose heat quickly. Keep her warm and close.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Babies need warmth without overheating, and close watching."
+        },
+        {
+          "id": "s3",
+          "prompt": "Chacha Rafiq is alone in a cold house nearby. What can the family do?",
+          "choices": [
+            {
+              "text": "Visit with a warm drink and blanket, check his heating is ventilated, and agree daily check-ins",
+              "safe": true,
+              "feedback": "Lovely — warmth, a ventilation check, and daily check-ins.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 4,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Assume he is fine; elders feel cold less",
+              "safe": false,
+              "feedback": "Pause and learn: elders are at high risk in cold. Check on them daily.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell him to seal his room and light coal",
+              "safe": false,
+              "feedback": "Pause and learn: that advice is dangerous. Ventilation and safe warmth instead.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Checking on elderly neighbours in cold waves saves lives."
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "title": "The Coldest Night",
+      "intro": "Wind rattles the windows. The family huddles in blankets, telling stories.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "Hamza's hands and feet are very cold and he is shivering hard. What helps?",
+          "choices": [
+            {
+              "text": "Dry warm layers, a blanket, a warm drink, and gentle movement; seek medical help if shivering or numbness continues",
+              "safe": true,
+              "feedback": "Right — gradual warming, dry layers, warm drink, and seek medical help if it continues.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 6,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Put his hands in very hot water",
+              "safe": false,
+              "feedback": "Pause and learn: very hot water can burn cold skin. Warm gradually and seek medical help if needed.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Send him outside to run until he warms up",
+              "safe": false,
+              "feedback": "Pause and learn: exertion in extreme cold is risky for children. Warm him indoors gradually.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Warming gradually with dry layers and warm drinks; seek medical help if it does not improve."
+        },
+        {
+          "id": "s2",
+          "prompt": "Dadi seems confused, very sleepy and her skin feels cold. What now?",
+          "choices": [
+            {
+              "text": "Treat it seriously: wrap her warmly, move to the warmest room, give warm sips if she can drink, and seek medical help immediately",
+              "safe": true,
+              "feedback": "Yes — these can be signs of hypothermia. Warm her gently and seek medical help immediately.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Let her sleep it off in the cold room",
+              "safe": false,
+              "feedback": "Pause and learn: confusion in extreme cold is a danger sign. Warm her and seek medical help immediately.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Give her a cold drink to wake her up",
+              "safe": false,
+              "feedback": "Pause and learn: she needs gentle warming and medical help, not cold drinks.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Confusion and cold skin in extreme cold can signal hypothermia — seek medical help."
+        },
+        {
+          "id": "s3",
+          "prompt": "Someone suggests bringing the gas heater into the sealed sleeping room. What does Nasreen say?",
+          "choices": [
+            {
+              "text": "No — heaters need ventilation and must not run in closed sleeping rooms; blankets and layers instead",
+              "safe": true,
+              "feedback": "Exactly right. Carbon monoxide has no smell and no colour. Ventilation and blankets keep everyone safe.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 7,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Yes, if everyone promises to wake up early",
+              "safe": false,
+              "feedback": "Pause and learn: carbon monoxide can overcome sleepers without warning. Never heat a sealed sleeping room.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Yes, with the door locked to keep heat in",
+              "safe": false,
+              "feedback": "Pause and learn: locked, sealed rooms with heaters are deadly. Keep air flowing and heaters out of sleeping rooms.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Heaters in closed sleeping rooms risk carbon monoxide poisoning."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Thaw and Sunshine",
+      "intro": "Sunlight returns and frost melts from the windows. The lane comes back to life.",
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "What should the family check as things warm up?",
+          "choices": [
+            {
+              "text": "Water pipes for leaks, heater connections, and that food and water are still safe",
+              "safe": true,
+              "feedback": "Yes — gentle checks after cold prevent new problems.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 5
+              }
+            },
+            {
+              "text": "Nothing; cold leaves no damage",
+              "safe": false,
+              "feedback": "Pause and learn: frozen pipes and strained heaters need checking after cold snaps.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only the television signal",
+              "safe": false,
+              "feedback": "Pause and learn: pipes, heating and supplies matter more than signals.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Pipes, heaters and stored food and water may need checking after extreme cold."
+        },
+        {
+          "id": "s2",
+          "prompt": "What community step helps before the next cold wave?",
+          "choices": [
+            {
+              "text": "Agree a neighbour check-in list for cold spells, especially for elders living alone",
+              "safe": true,
+              "feedback": "Lovely — a simple list means nobody faces cold alone.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 3,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Keep warm supplies secret so they last",
+              "safe": false,
+              "feedback": "Pause and learn: shared plans and check-ins protect everyone.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Tell elders to manage alone",
+              "safe": false,
+              "feedback": "Pause and learn: elders are most at risk in cold. Check-ins save lives.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Shared check-in lists protect elderly and isolated neighbours."
+        },
+        {
+          "id": "s3",
+          "prompt": "Sana writes the family cold plan. What belongs in it?",
+          "choices": [
+            {
+              "text": "Layers and blankets ready, heater ventilation rules, supplies stored, and neighbour check-ins",
+              "safe": true,
+              "feedback": "Exactly — warmth, safe heating, supplies and people.",
+              "score": {
+                "prepared": 5,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "Only a list of favourite winter foods",
+              "safe": false,
+              "feedback": "Pause and learn: a cold plan covers warmth, safe heating, supplies and check-ins.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            },
+            {
+              "text": "A note to seal rooms tightly next time",
+              "safe": false,
+              "feedback": "Pause and learn: sealed rooms with heaters are dangerous. Ventilation belongs in the plan.",
+              "score": {
+                "prepared": 0,
+                "informed": 0,
+                "acted": 0,
+                "cared": 0,
+                "recovered": 0
+              }
+            }
+          ],
+          "learn": "Layers, blankets, safe heating rules, supplies and check-ins."
+        }
+      ]
+    }
+  ],
+  "learnCards": [
+    {
+      "phase": "before",
+      "title": "Layer Up Dry",
+      "what": "Wear several dry layers with hat, gloves and warm socks in extreme cold.",
+      "why": "Layers trap warm air; wet clothing chills fast.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Ventilate Heaters",
+      "what": "Gas and coal heaters need flowing air; never use them in closed rooms.",
+      "why": "Carbon monoxide is colourless, odourless and deadly.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "before",
+      "title": "Store Winter Supplies",
+      "what": "Keep blankets, warm clothes, safe water, food and medicines ready.",
+      "why": "Cold can close roads and shops.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Gather and Conserve Warmth",
+      "what": "In power cuts, layer up, share blankets and gather in one room.",
+      "why": "Shared warmth needs no risky heating.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Never Heat Sealed Rooms",
+      "what": "Do not run gas, coal or engine heat in closed or sleeping rooms.",
+      "why": "Carbon monoxide overcomes sleepers without warning.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "during",
+      "title": "Check on Elders",
+      "what": "Visit elderly neighbours daily during cold waves.",
+      "why": "Elders lose heat faster and may not ask for help.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Know Hypothermia Signs",
+      "what": "Confusion, extreme sleepiness, slurred speech or cold skin in cold mean seek medical help immediately.",
+      "why": "Hypothermia is a medical emergency.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Warm Gradually",
+      "what": "Warm cold hands and feet gradually with dry layers; avoid very hot water.",
+      "why": "Rapid heating can burn cold skin.",
+      "regionDependent": false,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    },
+    {
+      "phase": "after",
+      "title": "Check Pipes and Heaters",
+      "what": "After extreme cold, check pipes for leaks and heater connections.",
+      "why": "Cold damage shows up during the thaw.",
+      "regionDependent": true,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "World Health Organization guidance — verify before launch",
+        "National disaster management authority guidance — verify before launch",
+        "Provincial disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Pakistan Meteorological Department warnings guidance — verify before launch"
+      ]
+    }
+  ],
+  "scoring": {
+    "prepared": 30,
+    "informed": 20,
+    "acted": 30,
+    "cared": 10,
+    "recovered": 10
+  },
+  "disclaimer": "Educational guide. Follow official warnings and instructions from authorities in your area."
+}

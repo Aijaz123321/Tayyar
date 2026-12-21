@@ -1,0 +1,222 @@
+{
+  "title": "Home Hazard Hunt",
+  "verifiedOn": "2026-12-20",
+  "sources": [
+    "National disaster management authority guidance — verify before launch",
+    "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+    "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+    "Recognized fire and rescue service guidance — verify before launch"
+  ],
+  "items": [
+    {
+      "id": "tall_cupboard",
+      "name": "Tall cupboard not fixed to the wall",
+      "room": "living_room",
+      "hazard": "h03_earthquake",
+      "fix": "Fix it to the wall with a bracket; move heavy items to low shelves.",
+      "points": 10,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "blocked_exit",
+      "name": "Boxes blocking the exit door",
+      "room": "hallway",
+      "hazard": "h05_house_fire",
+      "fix": "Clear the exit and keep both ways out open at all times.",
+      "points": 10,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "exposed_wiring",
+      "name": "Exposed electrical wiring",
+      "room": "living_room",
+      "hazard": "h05_house_fire",
+      "fix": "Keep people away and have a qualified electrician repair it.",
+      "points": 10,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "gas_heater_no_vent",
+      "name": "Gas heater in a closed room without ventilation",
+      "room": "bedroom",
+      "hazard": "h08_cold_wave",
+      "fix": "Ventilate the room and never run the heater in a closed sleeping room.",
+      "points": 10,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "medicines_reach",
+      "name": "Medicines within children's reach",
+      "room": "kitchen",
+      "hazard": "general",
+      "fix": "Store medicines up high, locked away from children.",
+      "points": 8,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "no_smoke_alarm",
+      "name": "No smoke alarm near bedrooms",
+      "room": "hallway",
+      "hazard": "h05_house_fire",
+      "fix": "Install smoke alarms near sleeping areas and test them regularly.",
+      "points": 10,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "heavy_top_shelf",
+      "name": "Heavy books and pots on the top shelf",
+      "room": "living_room",
+      "hazard": "h03_earthquake",
+      "fix": "Move heavy items to low shelves where they cannot fall far.",
+      "points": 8,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "curtains_heater",
+      "name": "Curtains hanging beside the heater",
+      "room": "bedroom",
+      "hazard": "h05_house_fire",
+      "fix": "Move curtains and bedding well away from heaters and stoves.",
+      "points": 9,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "cylinder_indoors",
+      "name": "Gas cylinder stored lying down indoors",
+      "room": "kitchen",
+      "hazard": "h05_house_fire",
+      "fix": "Keep cylinders upright in a ventilated place, connections checked.",
+      "points": 9,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "valuables_floor",
+      "name": "Documents and electronics stored on the floor",
+      "room": "bedroom",
+      "hazard": "h02_urban_flood",
+      "fix": "Raise documents and electronics onto shelves before heavy rain.",
+      "points": 7,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "no_torch",
+      "name": "No torch by the beds",
+      "room": "bedroom",
+      "hazard": "general",
+      "fix": "Keep a working torch within reach of each bed.",
+      "points": 7,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "blocked_drain",
+      "name": "Litter blocking the street drain outside",
+      "room": "street",
+      "hazard": "h02_urban_flood",
+      "fix": "Clear litter from the drain and report blockages to the local authority.",
+      "points": 7,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "waste_burning",
+      "name": "Pile of waste ready to burn in the courtyard",
+      "room": "courtyard",
+      "hazard": "h07_smog",
+      "fix": "Bag waste for collection instead of burning it.",
+      "points": 7,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    },
+    {
+      "id": "no_water_store",
+      "name": "No stored safe drinking water",
+      "room": "kitchen",
+      "hazard": "h04_heat_wave",
+      "fix": "Store safe drinking water and oral rehydration salts before hot days.",
+      "points": 8,
+      "verifiedOn": "2026-12-20",
+      "sources": [
+        "National disaster management authority guidance — verify before launch",
+        "Pakistan Red Crescent Society preparedness guidance — verify before launch",
+        "IFRC / Red Cross and Red Crescent preparedness guidance — verify before launch",
+        "Recognized fire and rescue service guidance — verify before launch"
+      ]
+    }
+  ]
+}
